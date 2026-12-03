@@ -1,0 +1,3825 @@
+[
+ {
+  "id": "D001",
+  "type": "single",
+  "stem": "中国移动的核心价值观（核心价值理念）是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "正德厚生 臻于至善"
+   },
+   {
+    "key": "B",
+    "text": "奋斗为本 担当先行"
+   },
+   {
+    "key": "C",
+    "text": "协同高效 爱拼共赢"
+   },
+   {
+    "key": "D",
+    "text": "客户为根 服务为本"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "核心价值观"
+  ],
+  "explanation": "核心价值观是“正德厚生 臻于至善”。“奋斗为本 担当先行”是理念共识，“协同高效 爱拼共赢 敬业有为 敢为人先”是行为共识，“客户为根 服务为本”是服务理念，三者不可与核心价值观混淆。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P199 P201",
+   "quote": "核心价值观内涵/核心价值理念：正德厚生 臻于至善"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P199 P201）"
+  }
+ },
+ {
+  "id": "D002",
+  "type": "single",
+  "stem": "中国移动的企业使命是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "移动改变生活"
+   },
+   {
+    "key": "B",
+    "text": "创无限通信世界 做信息社会栋梁"
+   },
+   {
+    "key": "C",
+    "text": "正德厚生 臻于至善"
+   },
+   {
+    "key": "D",
+    "text": "办人民满意的服务企业"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "使命"
+  ],
+  "explanation": "使命是“创无限通信世界 做信息社会栋梁”；“移动改变生活”是愿景；“正德厚生 臻于至善”是核心价值观。使命回答“企业为什么存在”，愿景回答“要成为什么”。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P199",
+   "quote": "使命：创无限通信世界 做信息社会栋梁"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P199）"
+  }
+ },
+ {
+  "id": "D003",
+  "type": "single",
+  "stem": "中国移动的企业愿景是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "移动改变生活"
+   },
+   {
+    "key": "B",
+    "text": "创无限通信世界"
+   },
+   {
+    "key": "C",
+    "text": "做信息社会栋梁"
+   },
+   {
+    "key": "D",
+    "text": "成为行业第一品牌"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "愿景"
+  ],
+  "explanation": "愿景是“移动改变生活”。“创无限通信世界 做信息社会栋梁”整体是使命，不能拆分当愿景。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P199",
+   "quote": "愿景：移动改变生活"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P199）"
+  }
+ },
+ {
+  "id": "D004",
+  "type": "multiple",
+  "stem": "公司文化理念的核心内涵包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "核心价值理念：正德厚生 臻于至善"
+   },
+   {
+    "key": "B",
+    "text": "理念共识：奋斗为本 担当先行"
+   },
+   {
+    "key": "C",
+    "text": "行为共识：协同高效 爱拼共赢 敬业有为 敢为人先"
+   },
+   {
+    "key": "D",
+    "text": "服务理念：客户为根 服务为本"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "理念体系"
+  ],
+  "explanation": "文化理念核心内涵包含三层：核心价值理念、理念共识、行为共识。“客户为根 服务为本”属于服务条线的服务理念，不属于企业文化理念体系的三层内涵。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P201 P208",
+   "quote": "核心价值观内涵：正德厚生 臻于至善；理念共识：奋斗为本 担当先行；行为共识：协同高效 爱拼共赢 敬业有为 敢为人先"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P201 P208）"
+  }
+ },
+ {
+  "id": "D005",
+  "type": "judge",
+  "stem": "中国移动企业文化的精神主线是“责任与卓越”，即踏实勤勉地承担责任、矢志不渝地追求卓越。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "精神主线"
+  ],
+  "explanation": "精神主线即“责任与卓越”：踏实勤勉地承担责任，矢志不渝地追求卓越。抓住“责任”“卓越”两个关键词即可判断。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P201",
+   "quote": "中国移动企业文化的精神主线。踏实勤勉地承担责任 矢志不渝地追求卓越"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P201）"
+  }
+ },
+ {
+  "id": "D006",
+  "type": "multiple",
+  "stem": "企业文化的“三不”底线是指（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "不违法"
+   },
+   {
+    "key": "B",
+    "text": "不做假"
+   },
+   {
+    "key": "C",
+    "text": "不损企业价值"
+   },
+   {
+    "key": "D",
+    "text": "不迟到早退"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "三不底线"
+  ],
+  "explanation": "“三不”底线为：不违法、不做假、不损企业价值，是对员工行为的刚性红线；“不迟到早退”属于日常考勤纪律，与“三不”底线无关。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P215",
+   "quote": "企业文化的“三不”底线。P215 不违法 不做假 不损企业价值"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P215）"
+  }
+ },
+ {
+  "id": "D007",
+  "type": "single",
+  "stem": "企业文化的“三个要求”是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "有情、有力、有术"
+   },
+   {
+    "key": "B",
+    "text": "有德、有能、有为"
+   },
+   {
+    "key": "C",
+    "text": "知责、担责、尽责"
+   },
+   {
+    "key": "D",
+    "text": "守正、创新、协同"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "三个要求"
+  ],
+  "explanation": "企业文化的三个要求是“有情、有力、有术”：有情强调温度与共情，有力强调执行与担当，有术强调方法与能力。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P213-214",
+   "quote": "企业文化的三个要求。P213-214 有情 有力 有术"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P213-214）"
+  }
+ },
+ {
+  "id": "D008",
+  "type": "judge",
+  "stem": "福建公司打造的“三红”文化教育模式是指“红色基地、红色党日、红色品牌”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "三红模式",
+   "福建"
+  ],
+  "explanation": "福建移动“三红”文化教育模式为红色基地、红色党日、红色品牌，三者共同构成红色教育的载体、活动与品牌抓手。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "P221（企业文化部分）",
+   "quote": "福建公司“三红”文化教育模式：红色基地、红色党日、红色品牌"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（P221（企业文化部分））"
+  }
+ },
+ {
+  "id": "D009",
+  "type": "single",
+  "stem": "第三届中国移动“最美移动人”评选出多少名（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "50名"
+   },
+   {
+    "key": "B",
+    "text": "100名"
+   },
+   {
+    "key": "C",
+    "text": "30名"
+   },
+   {
+    "key": "D",
+    "text": "11名"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "最美移动人"
+  ],
+  "explanation": "资料明确第三届“最美移动人”为50名。“11家”是2020年评选出的红色文化教育基地优秀单位数量，注意不要混用。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P218",
+   "quote": "中国移动“最美移动人”评选出的集体和个人具体数量。P218 第三届50名"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P218）"
+  }
+ },
+ {
+  "id": "D010",
+  "type": "multiple",
+  "stem": "2020年中国移动评选出的红色文化教育基地优秀单位中，福建入选的有（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "建宁红色无线电通信纪念馆"
+   },
+   {
+    "key": "B",
+    "text": "古田会议纪念馆"
+   },
+   {
+    "key": "C",
+    "text": "漳州谷文昌纪念馆"
+   },
+   {
+    "key": "D",
+    "text": "才溪乡调查纪念馆"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "企业文化",
+   "红色教育基地",
+   "福建"
+  ],
+  "explanation": "2020年共选出11家优秀单位，福建占3家：建宁红色无线电通信纪念馆、古田会议纪念馆、漳州谷文昌纪念馆。才溪乡调查纪念馆虽在福建，但不在本次入选名单中。",
+  "origin": "docs",
+  "source": {
+   "file": "企业文化与党建引领.docx",
+   "locator": "P217",
+   "quote": "2020年选出11家优秀单位 福建3家：（1）建宁红色无线电通信纪念馆（2）古田会议纪念馆（3）漳州谷文昌纪念馆"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：企业文化与党建引领.docx（P217）"
+  }
+ },
+ {
+  "id": "D011",
+  "type": "multiple",
+  "stem": "公司三大主业中，通信服务下细分（一级业务）包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "移动通信"
+   },
+   {
+    "key": "B",
+    "text": "宽带网络"
+   },
+   {
+    "key": "C",
+    "text": "蜂窝物联"
+   },
+   {
+    "key": "D",
+    "text": "卫星互联"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "主营业务",
+   "三大主业"
+  ],
+  "explanation": "通信服务细分为移动通信、宽带网络、蜂窝物联、卫星互联四项；数据中心、移动云、移动云应用属于算力服务；数据算法、具身智能等属于智能服务。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "P120",
+   "quote": "通信服务（移动通信、宽带网络、蜂窝物联、卫星互联）"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：一班复习资料(1).docx（P120）"
+  }
+ },
+ {
+  "id": "D012",
+  "type": "multiple",
+  "stem": "通信服务（服务产品）具备的属性包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "无形性"
+   },
+   {
+    "key": "B",
+    "text": "差异性"
+   },
+   {
+    "key": "C",
+    "text": "不可分离性"
+   },
+   {
+    "key": "D",
+    "text": "不可存储性"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "服务属性"
+  ],
+  "explanation": "通信服务具备无形性、差异性、不可分离性（生产与消费同时进行）、不可存储性四个属性。正因不可存储，服务产能无法像实物产品一样提前生产囤积。",
+  "origin": "docs",
+  "source": {
+   "file": "业务类：基于客户满意的服务运营体系.docx",
+   "locator": "服务属性",
+   "quote": "无形性：通信服务产业的产品是无形的；差异性；不可分离性：生产和消费是同时进行的；不可存储性"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：业务类：基于客户满意的服务运营体系.docx（服务属性）"
+  }
+ },
+ {
+  "id": "D013",
+  "type": "single",
+  "stem": "中国移动“心级服务”的品牌口号是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "心级服务、让爱连接"
+   },
+   {
+    "key": "B",
+    "text": "客户为根、服务为本"
+   },
+   {
+    "key": "C",
+    "text": "服务无止境"
+   },
+   {
+    "key": "D",
+    "text": "满意在移动"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-market",
+  "tags": [
+   "心级服务",
+   "口号"
+  ],
+  "explanation": "“心级服务、让爱连接”是心级服务的品牌口号；“客户为根、服务为本”是公司服务核心理念；“三个一”是服务举措体系，三者层级不同。",
+  "origin": "docs",
+  "source": {
+   "file": "业务类：基于客户满意的服务运营体系.docx",
+   "locator": "心级服务",
+   "quote": "“心级服务”的口号：心级服务、让爱连接"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：业务类：基于客户满意的服务运营体系.docx（心级服务）"
+  }
+ },
+ {
+  "id": "D014",
+  "type": "multiple",
+  "stem": "中国移动“三个一”服务举措包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "一套服务承诺"
+   },
+   {
+    "key": "B",
+    "text": "一个服务监督平台"
+   },
+   {
+    "key": "C",
+    "text": "一个大服务体系"
+   },
+   {
+    "key": "D",
+    "text": "一支服务队伍"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-market",
+  "tags": [
+   "三个一",
+   "服务举措"
+  ],
+  "explanation": "“三个一”即一套服务承诺、一个服务监督平台、一个大服务体系，核心是通过承诺、监督、体系三位一体提升服务显性化水平。",
+  "origin": "docs",
+  "source": {
+   "file": "业务类：基于客户满意的服务运营体系.docx",
+   "locator": "三个一服务",
+   "quote": "中国移动“三个一”服务。一套服务承诺 一个服务监督平台 一个大服务体系"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：业务类：基于客户满意的服务运营体系.docx（三个一服务）"
+  }
+ },
+ {
+  "id": "D015",
+  "type": "multiple",
+  "stem": "“七个即服务”包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "网络即服务"
+   },
+   {
+    "key": "B",
+    "text": "产品即服务"
+   },
+   {
+    "key": "C",
+    "text": "触点即服务"
+   },
+   {
+    "key": "D",
+    "text": "终端即服务"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "七个即服务"
+  ],
+  "explanation": "“七个即服务”为：网络即服务、产品即服务、触点即服务、终端即服务、权益即服务、平台即服务、安全即服务，强调服务融入全要素全流程。",
+  "origin": "docs",
+  "source": {
+   "file": "业务类：基于客户满意的服务运营体系.docx",
+   "locator": "七个即服务",
+   "quote": "“七个即服务”的定义范畴：网络即服务、产品即服务、触点即服务、终端即服务、权益即服务、平台即服务、安全即服务"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：业务类：基于客户满意的服务运营体系.docx（七个即服务）"
+  }
+ },
+ {
+  "id": "D016",
+  "type": "multiple",
+  "stem": "“清源行动”的主要内容包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "渠道触点全量纳管"
+   },
+   {
+    "key": "B",
+    "text": "业务全量报批授权"
+   },
+   {
+    "key": "C",
+    "text": "营销页面全面严管"
+   },
+   {
+    "key": "D",
+    "text": "风控技术全面升级"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "清源行动"
+  ],
+  "explanation": "清源行动从五个方面推进：渠道触点全量纳管、业务全量报批授权、营销页面全面严管、风控技术全面升级、问责处罚全面压实，四个选项均属其中。",
+  "origin": "docs",
+  "source": {
+   "file": "业务类：基于客户满意的服务运营体系.docx",
+   "locator": "清源行动",
+   "quote": "渠道触点全量纳管，业务全量报批授权，营销页面全面严管，风控技术全面升级，问责处罚全面压实"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：业务类：基于客户满意的服务运营体系.docx（清源行动）"
+  }
+ },
+ {
+  "id": "D017",
+  "type": "multiple",
+  "stem": "服务的4级管控手段包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "运营通报"
+   },
+   {
+    "key": "B",
+    "text": "优化督促"
+   },
+   {
+    "key": "C",
+    "text": "服务督办"
+   },
+   {
+    "key": "D",
+    "text": "整改约谈"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "服务管控"
+  ],
+  "explanation": "服务4级管控由轻到重：运营通报（过程数据通报）→优化督促（按周整改）→服务督办（风险升级部门督办）→整改约谈（现场约谈协同整改），形成逐级升级的闭环。",
+  "origin": "docs",
+  "source": {
+   "file": "业务类：基于客户满意的服务运营体系.docx",
+   "locator": "服务管控",
+   "quote": "运营通报；优化督促；服务督办；整改约谈"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：业务类：基于客户满意的服务运营体系.docx（服务管控）"
+  }
+ },
+ {
+  "id": "D018",
+  "type": "judge",
+  "stem": "2026年集团公司服务工作的总体目标是“办人民满意的服务企业，创世界一流的服务标杆”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-market",
+  "tags": [
+   "服务思路",
+   "2026"
+  ],
+  "explanation": "2026年是“十五五”开局之年，集团总体目标即“办人民满意的服务企业，创世界一流的服务标杆”，并纵深推进“三个一”服务举措、打造高品质“心级服务”。",
+  "origin": "docs",
+  "source": {
+   "file": "业务类：基于客户满意的服务运营体系.docx",
+   "locator": "2026服务思路",
+   "quote": "集团总体目标是“办人民满意的服务企业，创世界一流的服务标杆”"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：业务类：基于客户满意的服务运营体系.docx（2026服务思路）"
+  }
+ },
+ {
+  "id": "D019",
+  "type": "single",
+  "stem": "产品运营遵循的“铁三角”运营模式是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "“管战建”协同模式"
+   },
+   {
+    "key": "B",
+    "text": "“研产销”一体模式"
+   },
+   {
+    "key": "C",
+    "text": "“省专地”联动模式"
+   },
+   {
+    "key": "D",
+    "text": "“前中后”台模式"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "产品运营",
+   "管战建"
+  ],
+  "explanation": "“铁三角”即“管战建”协同：集团管“总”到位（管理、全网产品总体规划），省公司主“战”到底（区域产品精准运营），专业公司主“建”到家（产品能力建设）。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "P144",
+   "quote": "“管战建”协同模式。集团公司—>管“总”到位；省公司—>主“战”到底；专业公司—>主“建”到家"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：一班复习资料(1).docx（P144）"
+  }
+ },
+ {
+  "id": "D020",
+  "type": "judge",
+  "stem": "“三返市场”指的是返乡、返工、返校三类市场。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-market",
+  "tags": [
+   "三返市场",
+   "营销"
+  ],
+  "explanation": "“三返”即返乡、返工、返校，是节假日与开学季的重要营销窗口，对应不同客群与场景化产品组合。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "P143",
+   "quote": "“三返市场” 指的是哪三返？ 返乡，返工，返校"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：一班复习资料(1).docx（P143）"
+  }
+ },
+ {
+  "id": "D021",
+  "type": "multiple",
+  "stem": "FTTR 业务的三大卖点是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "全光纤连接（“快”）"
+   },
+   {
+    "key": "B",
+    "text": "全千兆覆盖（“爽”）"
+   },
+   {
+    "key": "C",
+    "text": "全屋无缝漫游（“稳”）"
+   },
+   {
+    "key": "D",
+    "text": "全屋智能控制（“智”）"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "FTTR",
+   "家庭宽带"
+  ],
+  "explanation": "FTTR 三大卖点为全光纤连接（快）、全千兆覆盖（爽）、全屋无缝漫游（稳）。实现方式是用主、从光猫把光纤延伸到每个房间，突破网线限制。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "P123",
+   "quote": "FTTR业务（Fiber to the room）：采用主、从光猫，突破网线的物理限制，直接将光纤延伸到每个房间……三大卖点：全光纤连接（“快”）、全千兆覆盖（“爽”）、全屋无缝漫游（“稳”）"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：一班复习资料(1).docx（P123）"
+  }
+ },
+ {
+  "id": "D022",
+  "type": "single",
+  "stem": "“福小伴”业务主要面向的目标客群是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "银发群体及其子女"
+   },
+   {
+    "key": "B",
+    "text": "高校学生"
+   },
+   {
+    "key": "C",
+    "text": "中小企业主"
+   },
+   {
+    "key": "D",
+    "text": "农村宽带用户"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "福小伴",
+   "银发"
+  ],
+  "explanation": "福小伴面向银发群体，以“守护”为核心卖点，服务“活力银发”和“中年子女”两类客群，服务内容包括定位防走失、线上寻医问诊、健康保险。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "P129",
+   "quote": "福小伴主要面向银发群体，以守护作为核心卖点，专注服务“活力银发”和“中年子女”两类目标客群"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：一班复习资料(1).docx（P129）"
+  }
+ },
+ {
+  "id": "D023",
+  "type": "single",
+  "stem": "中国移动统一大模型聚合调度平台的中英文名称是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "模型服务平台 MoMA"
+   },
+   {
+    "key": "B",
+    "text": "九天大模型 Jiutian"
+   },
+   {
+    "key": "C",
+    "text": "AI 中台 AI-Middle"
+   },
+   {
+    "key": "D",
+    "text": "算力调度平台 COSMO"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "MoMA",
+   "大模型平台"
+  ],
+  "explanation": "统一大模型聚合调度平台即“中国移动模型服务平台 MoMA”，负责多模型接入、调度与统一服务；九天是自研基础大模型，二者定位不同。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "P102",
+   "quote": "中国移动统一大模型聚合调度平台的定义，中英文的名称：中国移动模型服务平台MoMA"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（P102）"
+  }
+ },
+ {
+  "id": "D024",
+  "type": "single",
+  "stem": "按参考资料给出的计费换算，1 个中文汉字约等于多少 Token（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "1.5 个"
+   },
+   {
+    "key": "B",
+    "text": "1.3 个"
+   },
+   {
+    "key": "C",
+    "text": "1 个"
+   },
+   {
+    "key": "D",
+    "text": "2 个"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "Token",
+   "计费"
+  ],
+  "explanation": "计费换算为：1个中文汉字≈1.5个Token，1个英文单词≈1.3个Token。Token 是大模型处理文本的最小运算单元，也是计费与速度的标尺。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "P439",
+   "quote": "计费规则：1个中文汉字≈1.5个Token；1个英文单词≈1.3个Token"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（P439）"
+  }
+ },
+ {
+  "id": "D025",
+  "type": "multiple",
+  "stem": "大模型标准训练通常分为哪几个阶段（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "预训练"
+   },
+   {
+    "key": "B",
+    "text": "微调"
+   },
+   {
+    "key": "C",
+    "text": "人类反馈强化学习（RLHF）"
+   },
+   {
+    "key": "D",
+    "text": "人工数据标注"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "大模型",
+   "训练流程"
+  ],
+  "explanation": "训练三阶段：预训练（海量无标注数据形成通用大模型）→微调（少量标注数据形成行业大模型）→RLHF（人类反馈使模型可落地）。数据标注是微调前的数据准备环节，不是训练阶段。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "训练阶段",
+   "quote": "大模型训练流程主要分为三个阶段：预训练、微调、人工反馈强化学习（RLHF）"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（训练阶段）"
+  }
+ },
+ {
+  "id": "D026",
+  "type": "single",
+  "stem": "全球主流大模型的底层架构绝大多数建立在（   ）之上",
+  "options": [
+   {
+    "key": "A",
+    "text": "Transformer 架构"
+   },
+   {
+    "key": "B",
+    "text": "CNN 卷积架构"
+   },
+   {
+    "key": "C",
+    "text": "RNN 循环架构"
+   },
+   {
+    "key": "D",
+    "text": "决策树架构"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "Transformer",
+   "架构"
+  ],
+  "explanation": "全球主流大模型底层架构并非完全统一，但绝大多数建立在 Transformer 架构之上，其自注意力机制支持长距离依赖与并行训练，是大模型规模化训练的基础。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "大模型架构",
+   "quote": "全球主流大模型的底层架构并非单一、完全统一的，但绝大多数都建立在Transformer架构之上"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（大模型架构）"
+  }
+ },
+ {
+  "id": "D027",
+  "type": "single",
+  "stem": "全球运营商单体规模最大的智算中心位于（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "内蒙古呼和浩特"
+   },
+   {
+    "key": "B",
+    "text": "黑龙江哈尔滨"
+   },
+   {
+    "key": "C",
+    "text": "宁夏中卫"
+   },
+   {
+    "key": "D",
+    "text": "贵州贵安"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "智算中心",
+   "算力布局"
+  ],
+  "explanation": "全球运营商单体规模最大智算中心在内蒙古呼和浩特；全球运营商单集群最大智算中心在哈尔滨。注意“单体规模”与“单集群规模”的区别。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "智算中心",
+   "quote": "全球运营商单体规模最大智算中心（内蒙古呼和浩特） 全球运营商单集群最大智算中心（哈尔滨）"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（智算中心）"
+  }
+ },
+ {
+  "id": "D028",
+  "type": "multiple",
+  "stem": "移动云“4+N+31+X”布局中，各字母含义正确的是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "4：京津冀、长三角、粤港澳大湾区、成渝四大热点区域核心数据中心"
+   },
+   {
+    "key": "B",
+    "text": "N：国家算力枢纽节点，作为区域骨干支撑"
+   },
+   {
+    "key": "C",
+    "text": "31：覆盖全国31个省、自治区、直辖市，实现省内就近处理"
+   },
+   {
+    "key": "D",
+    "text": "X：下沉地市级的边缘节点"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "移动云",
+   "4+N+31+X"
+  ],
+  "explanation": "“4”为四大热点区域核心数据中心（低时延），“N”为国家算力枢纽节点（骨干支撑），“31”为31个省级节点（省内就近处理），“X”为下沉地市的边缘节点（580+数据中心）。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "P422",
+   "quote": "4（热点区域）：京津冀、长三角、粤港澳大湾区、成渝四大经济发达地区；N（中心节点）：对应国家算力枢纽节点；31（省级节点）：覆盖全国31个省市自治区；X（边缘节点）：下沉到地市级"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（P422）"
+  }
+ },
+ {
+  "id": "D029",
+  "type": "single",
+  "stem": "按 L1—L5 的人工智能能力分级，当前人工智能发展所处阶段是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "L1 到 L2 之间"
+   },
+   {
+    "key": "B",
+    "text": "L2 到 L3 之间"
+   },
+   {
+    "key": "C",
+    "text": "L3 到 L4 之间"
+   },
+   {
+    "key": "D",
+    "text": "已达到 L5"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "AI分级",
+   "智能体"
+  ],
+  "explanation": "L1为对话式AI，L2为无需工具即可像专家一样解决问题，L3代表用户采取行动，L4创造新事物，L5完成整个组织工作。当前处于L1到L2之间，正向L2迈进。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "AI能力分级",
+   "quote": "当前人工智能发展处于L1到L2之间，正在向L2迈进"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（AI能力分级）"
+  }
+ },
+ {
+  "id": "D030",
+  "type": "multiple",
+  "stem": "AI 智能体（Agent）的完整能力链路包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "理解目标"
+   },
+   {
+    "key": "B",
+    "text": "拆解任务"
+   },
+   {
+    "key": "C",
+    "text": "调用工具并自主执行"
+   },
+   {
+    "key": "D",
+    "text": "自我修正"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "智能体"
+  ],
+  "explanation": "AI 智能体 = 理解目标 + 拆解任务 + 调用工具 + 自主执行 + 自我修正，核心是从“会聊天”升级为“能办事”。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "AI智能体",
+   "quote": "AI智能体=理解目标+拆解任务+通用工具+自主执行+自我修正"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（AI智能体）"
+  }
+ },
+ {
+  "id": "D031",
+  "type": "single",
+  "stem": "标准 RAG 系统的核心做法是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "把模型外的专有知识沉淀为知识库，对话时实时检索片段注入上下文"
+   },
+   {
+    "key": "B",
+    "text": "用海量无标注语料重新训练模型"
+   },
+   {
+    "key": "C",
+    "text": "对模型输出做人工审核后固化"
+   },
+   {
+    "key": "D",
+    "text": "把模型参数裁剪后部署到终端"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "RAG",
+   "检索增强"
+  ],
+  "explanation": "RAG（检索增强生成）不改变模型参数，而是将专有知识沉淀为外部知识库，在对话中实时检索相关片段注入上下文，从而降低幻觉、保证答案可溯源。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "RAG",
+   "quote": "标准 RAG 系统是将模型外的专有知识形成知识沉淀，并在对话中实时检索相关知识片段，将其注入上下文后辅助大模型生成回答"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（RAG）"
+  }
+ },
+ {
+  "id": "D032",
+  "type": "multiple",
+  "stem": "大模型在行业落地中的典型政企场景包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "AI 名片"
+   },
+   {
+    "key": "B",
+    "text": "AIGC 电商"
+   },
+   {
+    "key": "C",
+    "text": "AIGC 广告"
+   },
+   {
+    "key": "D",
+    "text": "数字人"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "大模型落地",
+   "政企场景"
+  ],
+  "explanation": "典型政企场景包括 AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台，均属可规模复制的行业落地形态。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "P452-455",
+   "quote": "大模型行业落地的典型政企场景：AI名片、AIGC电商、AIGC广告、数字人、震泽平台"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（P452-455）"
+  }
+ },
+ {
+  "id": "D033",
+  "type": "judge",
+  "stem": "面向政务、金融等敏感行业，数据须加密、脱敏、敏感数据不出域，模型应采用机密模型并支持私有化部署、算力资源隔离。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "数据合规",
+   "私有化部署"
+  ],
+  "explanation": "这是敏感行业大模型落地的基本合规要求：数据加密脱敏、敏感数据不出域；模型侧使用机密模型、私有化部署、算力资源隔离，形成端到端的安全闭环。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "数据与模型要求",
+   "quote": "数据要加密，脱敏，敏感数据不出域 模型要用机密模型，支持私有化部署，算力资源隔离"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（数据与模型要求）"
+  }
+ },
+ {
+  "id": "D034",
+  "type": "single",
+  "stem": "人工智能、机器学习、深度学习、大语言模型四者的层级关系由大到小是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "人工智能＞机器学习＞深度学习＞大语言模型"
+   },
+   {
+    "key": "B",
+    "text": "机器学习＞人工智能＞深度学习＞大语言模型"
+   },
+   {
+    "key": "C",
+    "text": "人工智能＞深度学习＞机器学习＞大语言模型"
+   },
+   {
+    "key": "D",
+    "text": "大语言模型＞人工智能＞机器学习＞深度学习"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "AI概念",
+   "层级关系"
+  ],
+  "explanation": "层级包含关系由大到小：人工智能（广义领域）＞机器学习（实现AI的一类技术）＞深度学习（多层神经网络分支）＞大语言模型（基于Transformer的具体产物）。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "层级关系",
+   "quote": "层级包含关系由大到小：人工智能 > 机器学习 > 深度学习 > 大语言模型"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：政企部分.docx（层级关系）"
+  }
+ },
+ {
+  "id": "D035",
+  "type": "single",
+  "stem": "网络云“8+X”架构中的“X”指的是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "北京、新疆等满足重保、安全监管需求的补充节点"
+   },
+   {
+    "key": "B",
+    "text": "八个大区的备份节点"
+   },
+   {
+    "key": "C",
+    "text": "31个省级节点"
+   },
+   {
+    "key": "D",
+    "text": "地市级边缘节点"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "网络云",
+   "8+X"
+  ],
+  "explanation": "“8”指八大区多节点布局，集中部署控制面并采用大区内灾备；“X”（北京、新疆）是为满足重保、安全监管等需求设置的补充节点。全国共21个节点，集中管理、分区接入。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "P44",
+   "quote": "“8”指八大区多节点布局……“X”（北京、新疆）用于满足重保、安全监管等需求而设置补充节点。全国设置21个节点"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（P44）"
+  }
+ },
+ {
+  "id": "D036",
+  "type": "single",
+  "stem": "福建省在网络云资源池中的定位及承接节点是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "接入省，由华东南大区金华、宁波节点承接"
+   },
+   {
+    "key": "B",
+    "text": "核心省，由北京、新疆节点承接"
+   },
+   {
+    "key": "C",
+    "text": "接入省，由华南大区广州、深圳节点承接"
+   },
+   {
+    "key": "D",
+    "text": "独立大区，省内自建8个节点"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "网络云",
+   "福建"
+  ],
+  "explanation": "福建定位为接入省，接入的网络云资源池由华东南大区的金华、宁波节点承接；控制面与基础业务平台在大区集中部署，低时延、高转发性能的媒体面网元在省内靠近用户部署。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "P44",
+   "quote": "福建定位为接入省，接入的网络云资源池由华东南大区的金华、宁波节点承接"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（P44）"
+  }
+ },
+ {
+  "id": "D037",
+  "type": "single",
+  "stem": "福建省网络运行故障等级从高到低共分为（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "5个等级"
+   },
+   {
+    "key": "B",
+    "text": "4个等级"
+   },
+   {
+    "key": "C",
+    "text": "6个等级"
+   },
+   {
+    "key": "D",
+    "text": "3个等级"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "故障分级"
+  ],
+  "explanation": "故障等级从高到低为5级：总部重大故障、总部重要故障、省内重要故障、省内严重故障、省内一般故障。等级决定响应时限与上报层级。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "故障管理",
+   "quote": "网络运行故障从高到低分为5个等级：总部重大故障、总部重要故障、省内重要故障、省内严重故障、省内一般故障"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（故障管理）"
+  }
+ },
+ {
+  "id": "D038",
+  "type": "single",
+  "stem": "福建省网络运行故障等级中，等级最高的是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "总部重大故障"
+   },
+   {
+    "key": "B",
+    "text": "总部重要故障"
+   },
+   {
+    "key": "C",
+    "text": "省内重要故障"
+   },
+   {
+    "key": "D",
+    "text": "省内严重故障"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-network",
+  "tags": [
+   "故障分级"
+  ],
+  "explanation": "五级由高到低：总部重大→总部重要→省内重要→省内严重→省内一般，其中“总部重大故障”等级最高，需第一时间上报并启动最高级别响应。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "故障管理",
+   "quote": "总部重大故障、总部重要故障、省内重要故障、省内严重故障、省内一般故障"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（故障管理）"
+  }
+ },
+ {
+  "id": "D039",
+  "type": "single",
+  "stem": "故障处理的核心思想是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "先恢复通信，后查找原因"
+   },
+   {
+    "key": "B",
+    "text": "先查找原因，后恢复通信"
+   },
+   {
+    "key": "C",
+    "text": "先定责，后抢通"
+   },
+   {
+    "key": "D",
+    "text": "先上报，后处置"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "故障处理",
+   "核心思想"
+  ],
+  "explanation": "故障处理核心思想是“先恢复通信，后查找原因”，尽量缩短业务中断时长；总体原则概括为“三个第一、四个先后、五个及时”。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "故障管理",
+   "quote": "先恢复通信，后查找原因。总体原则概括为“三个第一、四个先后、五个及时”"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（故障管理）"
+  }
+ },
+ {
+  "id": "D040",
+  "type": "multiple",
+  "stem": "故障处理原则中的“三个第一”是指（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "第一时间发现告警"
+   },
+   {
+    "key": "B",
+    "text": "第一时间派发工单"
+   },
+   {
+    "key": "C",
+    "text": "第一时间通知到位"
+   },
+   {
+    "key": "D",
+    "text": "第一时间定责考核"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "故障处理",
+   "三个第一"
+  ],
+  "explanation": "“三个第一”为第一时间发现告警、第一时间派发工单、第一时间通知到位，强调响应速度；定责考核属于事后环节，不属于“三个第一”。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "故障管理",
+   "quote": "三个第一为第一时间发现告警、第一时间派发工单、第一时间通知到位"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（故障管理）"
+  }
+ },
+ {
+  "id": "D041",
+  "type": "multiple",
+  "stem": "故障处理原则中的“四个先后”包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "先抢通后抢修"
+   },
+   {
+    "key": "B",
+    "text": "先高等级后低等级"
+   },
+   {
+    "key": "C",
+    "text": "先重要业务后一般业务"
+   },
+   {
+    "key": "D",
+    "text": "先核心层后接入层"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "故障处理",
+   "四个先后"
+  ],
+  "explanation": "“四个先后”为：先抢通后抢修、先高等级后低等级、先重要业务后一般业务、先核心层后接入层，本质是按影响面与业务价值排序处置。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "故障管理",
+   "quote": "四个先后为先抢通后抢修、先高等级后低等级、先重要业务后一般业务、先核心层后接入层"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（故障管理）"
+  }
+ },
+ {
+  "id": "D042",
+  "type": "single",
+  "stem": "影响家庭宽带业务的网络割接，操作时间窗口与回退完成时限分别是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "0:00—5:00 操作，6:00 前完成回退"
+   },
+   {
+    "key": "B",
+    "text": "1:00—6:00 操作，7:00 前完成回退"
+   },
+   {
+    "key": "C",
+    "text": "22:00—24:00 操作，次日 2:00 前完成回退"
+   },
+   {
+    "key": "D",
+    "text": "0:00—4:00 操作，5:00 前完成回退"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "网络割接"
+  ],
+  "explanation": "割接须在业务闲时并严格按方案执行：操作窗口0:00—5:00，回退须在6:00前完成；影响家宽的割接还应尽量避开0:00—1:00（用户活跃尾巴）。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "割接规程",
+   "quote": "割接操作时间窗口为0:00—5:00，割接回退应在6:00之前完成；对于影响家庭宽带业务的割接，应结合具体情况，尽量避开0:00—1:00实施操作"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（割接规程）"
+  }
+ },
+ {
+  "id": "D043",
+  "type": "single",
+  "stem": "“现代有线网”全面基于（   ）协议，实现语音、数据、视频等多业务统一承载",
+  "options": [
+   {
+    "key": "A",
+    "text": "TCP/IP"
+   },
+   {
+    "key": "B",
+    "text": "ATM"
+   },
+   {
+    "key": "C",
+    "text": "X.25"
+   },
+   {
+    "key": "D",
+    "text": "Frame Relay"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-network",
+  "tags": [
+   "有线网",
+   "TCP/IP"
+  ],
+  "explanation": "现代有线网全面基于 TCP/IP 协议，实现语音、数据、视频等多业务统一承载，这也是网络全IP化、云化演进的基础。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "P46",
+   "quote": "现代有线网全面基于TCP/IP协议，实现了语音、数据、视频等多业务的统一承载"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（P46）"
+  }
+ },
+ {
+  "id": "D044",
+  "type": "multiple",
+  "stem": "传输网“五网并三网”演进中，“五网”是指（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "SDH"
+   },
+   {
+    "key": "B",
+    "text": "OTN"
+   },
+   {
+    "key": "C",
+    "text": "PTN"
+   },
+   {
+    "key": "D",
+    "text": "SPN"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "传输网",
+   "五网并三网"
+  ],
+  "explanation": "“五网”为 SDH、OTN、PTN、SPN、PON（本题四项之外还有PON）；“三网”为演进后保留的 OTN、SPN、PON，其中 SDH 并入 OTN、PTN 并入 SPN。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "传输网演进",
+   "quote": "“五网”是 SDH、OTN、PTN、SPN、PON；“三网”是融合演进后保留的 OTN、SPN、PON。其中 SDH 演进并入 OTN，PTN 演进并入 SPN"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（传输网演进）"
+  }
+ },
+ {
+  "id": "D045",
+  "type": "multiple",
+  "stem": "传输网“五网并三网”演进后保留的“三网”是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "OTN"
+   },
+   {
+    "key": "B",
+    "text": "SPN"
+   },
+   {
+    "key": "C",
+    "text": "PON"
+   },
+   {
+    "key": "D",
+    "text": "SDH"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "传输网",
+   "五网并三网"
+  ],
+  "explanation": "融合后保留 OTN、SPN、PON 三张网：SDH 演进并入 OTN，PTN 演进并入 SPN，PON 继续承载接入。SDH 是被并入的对象，不在“三网”之列。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "传输网演进",
+   "quote": "“三网”是融合演进后保留的 OTN、SPN、PON"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（传输网演进）"
+  }
+ },
+ {
+  "id": "D046",
+  "type": "multiple",
+  "stem": "5G-A 在 5G“能力三角”基础上拓展的“能力六角”包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "万兆体验"
+   },
+   {
+    "key": "B",
+    "text": "空天地一体"
+   },
+   {
+    "key": "C",
+    "text": "通感一体"
+   },
+   {
+    "key": "D",
+    "text": "确定性网络"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "hard",
+  "kp": "kp-network",
+  "tags": [
+   "5G-A",
+   "能力六角"
+  ],
+  "explanation": "5G-A 将 eMBB、mMTC、URLLC 三角拓展为能力六角：万兆体验、空天地一体、AI RAN、千亿物联、通感一体、确定性网络，四项均属其中。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "5G-A",
+   "quote": "5G-A 将 5G 原有的 eMBB、mMTC、URLLC“能力三角”拓展为“能力六角”，新增并强化六类核心能力：万兆体验、空天地一体、AI RAN、千亿物联、通感一体、确定性网络"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（5G-A）"
+  }
+ },
+ {
+  "id": "D047",
+  "type": "single",
+  "stem": "按网络系统安全管控规定，所有资产的安全基线合规率必须达到（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "92% 以上"
+   },
+   {
+    "key": "B",
+    "text": "85% 以上"
+   },
+   {
+    "key": "C",
+    "text": "95% 以上"
+   },
+   {
+    "key": "D",
+    "text": "100%"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "资产管理",
+   "4A"
+  ],
+  "explanation": "所有资产须在资产安全平台报备、接入4A平台并完成定级备案，安全基线合规率必须达到92%以上；同时严禁绕行4A平台和未授权访问。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "网络安全管理",
+   "quote": "所有资产必须在资产安全平台报备，接入4A平台并完成定级备案；所有资产的安全基线合规率必须达到92%以上"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（网络安全管理）"
+  }
+ },
+ {
+  "id": "D048",
+  "type": "single",
+  "stem": "网络敏感数据操作须履行的审批与执行要求是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "经金库审批，执行“一人操作、一人审核”"
+   },
+   {
+    "key": "B",
+    "text": "经部门领导口头同意即可"
+   },
+   {
+    "key": "C",
+    "text": "由操作人自行登记后执行"
+   },
+   {
+    "key": "D",
+    "text": "经班组例会讨论后执行"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "敏感数据",
+   "审批"
+  ],
+  "explanation": "敏感数据操作须经金库审批，执行“一人操作、一人审核”；涉及敏感数据共享的，还需安全审批、领导审批并报备《数据共享接口表》，全过程可追溯审计。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "网络安全管理",
+   "quote": "敏感数据操作须经金库审批，执行“一人操作、一人审核”；涉及敏感数据共享时，还需安全审批、领导审批并报备《数据共享接口表》"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：网络部分.docx（网络安全管理）"
+  }
+ },
+ {
+  "id": "D049",
+  "type": "multiple",
+  "stem": "根据《广告法》，广告中不得使用的绝对化用语包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "国家级"
+   },
+   {
+    "key": "B",
+    "text": "最高级"
+   },
+   {
+    "key": "C",
+    "text": "最佳"
+   },
+   {
+    "key": "D",
+    "text": "最快"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "广告法",
+   "绝对化用语"
+  ],
+  "explanation": "《广告法》禁止使用“国家级”“最高级”“最佳”等绝对化用语，与其含义相同或易误导消费者的变体同样禁止。这类用语无法验证，属于虚假宣传高风险表述。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P284（广告法）",
+   "quote": "不使用绝对化的宣传用语，比如“国家级”、“最高级”、“最佳”、“最快”等"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P284（广告法））"
+  }
+ },
+ {
+  "id": "D050",
+  "type": "judge",
+  "stem": "广告中关于商品的性能、功能、产地、价格、有效期限等信息应与实际情况相一致。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-legal",
+  "tags": [
+   "广告法",
+   "信息一致性"
+  ],
+  "explanation": "《广告法》第八条要求广告中对商品性能、功能、产地、用途、质量、成分、价格、生产者、有效期限、允诺等的表示应准确清楚，与实际情况一致，不得误导消费者。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P284（广告法）",
+   "quote": "商品的性能、功能、产地、用途、质量、规格、成分、价格、生产者、有效期限、销售状况、曾获荣誉等信息应与实际情况相一致"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P284（广告法））"
+  }
+ },
+ {
+  "id": "D051",
+  "type": "single",
+  "stem": "饮酒后驾驶机动车在法律上属于（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "行政违法，给予行政处罚"
+   },
+   {
+    "key": "B",
+    "text": "刑事犯罪，追究刑事责任"
+   },
+   {
+    "key": "C",
+    "text": "民事违约，承担赔偿责任"
+   },
+   {
+    "key": "D",
+    "text": "既不违法也不违规"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "酒驾",
+   "法律责任"
+  ],
+  "explanation": "酒驾属于行政违法，依法给予罚款、记分、暂扣或吊销驾驶证等行政处罚；醉驾构成危险驾驶罪，属刑事犯罪。若酒驾造成一人以上重伤且负事故主要责任，还可能构成交通肇事罪。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P297（酒驾醉驾）",
+   "quote": "酒驾是行政违法，接受的是行政处罚《治安管理处罚条例》，罚款1000-2000元，记12分并暂扣驾照"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P297（酒驾醉驾））"
+  }
+ },
+ {
+  "id": "D052",
+  "type": "single",
+  "stem": "醉酒驾驶机动车构成的罪名及驾驶资格限制是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "危险驾驶罪，吊销驾驶证且5年内不得重新取得"
+   },
+   {
+    "key": "B",
+    "text": "交通肇事罪，3年内不得重新取得"
+   },
+   {
+    "key": "C",
+    "text": "危险驾驶罪，2年内不得重新取得"
+   },
+   {
+    "key": "D",
+    "text": "寻衅滋事罪，终身禁驾"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "醉驾",
+   "危险驾驶罪"
+  ],
+  "explanation": "醉驾属刑事违法，构成危险驾驶罪，处拘役并处罚金，同时吊销驾驶证、5年内不得重新取得；造成重大交通事故的还可能构成交通肇事罪。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P297（酒驾醉驾）",
+   "quote": "醉驾是刑事违法(危险驾驶罪)，接受的是刑事处罚，吊销驾照，5年内不得重新获取驾照，拘役并处罚金"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P297（酒驾醉驾））"
+  }
+ },
+ {
+  "id": "D053",
+  "type": "single",
+  "stem": "赌博罪的法定刑是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "三年以下有期徒刑、拘役或者管制，并处罚金"
+   },
+   {
+    "key": "B",
+    "text": "五年以下有期徒刑，并处罚金"
+   },
+   {
+    "key": "C",
+    "text": "三年以上十年以下有期徒刑"
+   },
+   {
+    "key": "D",
+    "text": "十年以上有期徒刑"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "赌博罪"
+  ],
+  "explanation": "赌博罪指以营利为目的聚众赌博或以赌博为业，处三年以下有期徒刑、拘役或管制，并处罚金；开设赌场罪为五年以下，情节严重为五年以上十年以下。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P306（赌博罪）",
+   "quote": "赌博罪：以营利为目的，聚众赌博或者以赌博为业的，处三年以下有期徒刑、拘役或者管制，并处罚金"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P306（赌博罪））"
+  }
+ },
+ {
+  "id": "D054",
+  "type": "single",
+  "stem": "开设赌场罪“情节严重”的法定刑是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "五年以上十年以下有期徒刑，并处罚金"
+   },
+   {
+    "key": "B",
+    "text": "三年以上七年以下有期徒刑"
+   },
+   {
+    "key": "C",
+    "text": "十年以上有期徒刑"
+   },
+   {
+    "key": "D",
+    "text": "三年以下有期徒刑"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "开设赌场罪"
+  ],
+  "explanation": "开设赌场处五年以下有期徒刑、拘役或管制，并处罚金；情节严重的处五年以上十年以下有期徒刑，并处罚金。注意与赌博罪（三年以下）区分。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P306（赌博罪）",
+   "quote": "开设赌场罪：开设赌场的，处五年以下有期徒刑、拘役或者管制，并处罚金;情节严重的，处五年以上十年以下有期徒刑，并处罚金"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P306（赌博罪））"
+  }
+ },
+ {
+  "id": "D055",
+  "type": "multiple",
+  "stem": "非法获取、出售或提供下列哪些信息达到50条以上，即构成侵犯公民个人信息罪的认定情形（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "行踪轨迹信息"
+   },
+   {
+    "key": "B",
+    "text": "通信内容"
+   },
+   {
+    "key": "C",
+    "text": "征信信息"
+   },
+   {
+    "key": "D",
+    "text": "财产信息"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "hard",
+  "kp": "kp-legal",
+  "tags": [
+   "侵犯公民个人信息罪",
+   "数量标准"
+  ],
+  "explanation": "敏感度最高的四类信息门槛为50条：行踪轨迹、通信内容、征信信息、财产信息；住宿信息、通信记录、健康生理信息、交易信息等为500条；其他个人信息为5000条。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P290（侵犯公民个人信息罪）",
+   "quote": "非法获取、出售或者提供行踪轨迹信息、通信内容、征信信息、财产信息50条以上的"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P290（侵犯公民个人信息罪））"
+  }
+ },
+ {
+  "id": "D056",
+  "type": "single",
+  "stem": "非法获取、出售或提供住宿信息、通信记录、健康生理信息、交易信息等可能影响人身财产安全的个人信息，达到多少条以上构成犯罪（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "500条"
+   },
+   {
+    "key": "B",
+    "text": "50条"
+   },
+   {
+    "key": "C",
+    "text": "5000条"
+   },
+   {
+    "key": "D",
+    "text": "1000条"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "hard",
+  "kp": "kp-legal",
+  "tags": [
+   "侵犯公民个人信息罪",
+   "数量标准"
+  ],
+  "explanation": "该类信息为500条以上；行踪轨迹、通信内容、征信、财产等高度敏感信息为50条；上述以外的其他公民个人信息为5000条。三级门槛需按信息敏感度记忆。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P290（侵犯公民个人信息罪）",
+   "quote": "非法获取、出售或者提供住宿信息、通信记录、健康生理信息、交易信息等其他可能影响人身上、财产安全的公民个人信息500条以上的"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P290（侵犯公民个人信息罪））"
+  }
+ },
+ {
+  "id": "D057",
+  "type": "single",
+  "stem": "非法获取、出售或提供前述两类以外的其他公民个人信息，达到多少条以上构成犯罪（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "5000条"
+   },
+   {
+    "key": "B",
+    "text": "500条"
+   },
+   {
+    "key": "C",
+    "text": "50条"
+   },
+   {
+    "key": "D",
+    "text": "10000条"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "hard",
+  "kp": "kp-legal",
+  "tags": [
+   "侵犯公民个人信息罪",
+   "数量标准"
+  ],
+  "explanation": "其他公民个人信息门槛为5000条以上。记忆口诀：50（轨迹/内容/征信/财产）、500（住宿/通话/健康/交易）、5000（其他）。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P290（侵犯公民个人信息罪）",
+   "quote": "非法获取、出售或者提供第1项、第2项规定以外的公民个人信息5000条以上的"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P290（侵犯公民个人信息罪））"
+  }
+ },
+ {
+  "id": "D058",
+  "type": "multiple",
+  "stem": "涉嫌帮助信息网络犯罪活动罪（帮信罪）中最典型的“两卡”是指（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "手机卡"
+   },
+   {
+    "key": "B",
+    "text": "银行卡"
+   },
+   {
+    "key": "C",
+    "text": "社保卡"
+   },
+   {
+    "key": "D",
+    "text": "门禁卡"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "帮信罪",
+   "两卡"
+  ],
+  "explanation": "“两卡”指手机卡（含运营商、虚拟运营商手机卡及物联网卡）和银行卡（含个人银行卡、单位银行账户、结算卡及第三方支付账户）。收购、出售、出租“两卡”是帮信罪适用最多的类型。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P291（帮信罪）",
+   "quote": "“两卡”是指:手机卡(包括通信运营商、虚拟运营商的各类手机卡以及物联网卡)、银行卡"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P291（帮信罪））"
+  }
+ },
+ {
+  "id": "D059",
+  "type": "judge",
+  "stem": "合同格式条款提供方免除自身责任、加重对方责任、排除对方主要权利的，该条款无效。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-legal",
+  "tags": [
+   "民法典",
+   "格式条款"
+  ],
+  "explanation": "《民法典》规定：格式条款提供方应遵循公平原则确定权利义务，并以合理方式提示对方注意免除或减轻其责任的条款；不合理免责、加重对方责任、排除对方主要权利的条款无效。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P292（民法典）",
+   "quote": "提供格式条款的一方免除其责任，加重对方责任……无效"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P292（民法典））"
+  }
+ },
+ {
+  "id": "D060",
+  "type": "single",
+  "stem": "合同中定金与违约金的关系是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "二者只能择一主张"
+   },
+   {
+    "key": "B",
+    "text": "可以同时主张并累加"
+   },
+   {
+    "key": "C",
+    "text": "定金优先于违约金"
+   },
+   {
+    "key": "D",
+    "text": "只能主张违约金"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "违约金",
+   "定金"
+  ],
+  "explanation": "定金与违约金只能二选一主张；违约金与赔偿金可以并用，但须遵循填平原则（赔偿以实际损失为限），避免重复获利。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P297（违约金）",
+   "quote": "履约保证金 定金、违约金 二选一，违约金、赔偿金 可并用 遵循：填平原则、公平原则"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P297（违约金））"
+  }
+ },
+ {
+  "id": "D061",
+  "type": "judge",
+  "stem": "违约金与赔偿金可以并用，但应遵循填平原则与公平原则。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-legal",
+  "tags": [
+   "违约金",
+   "赔偿金"
+  ],
+  "explanation": "违约金与赔偿金可并用，但填平原则要求赔偿以弥补实际损失为限：直接损失（人工、原材料成本等）与间接损失（设备故障引发的事故损失等）需据实认定。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P297（违约金）",
+   "quote": "违约金、赔偿金 可并用 遵循：填平原则、公平原则"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P297（违约金））"
+  }
+ },
+ {
+  "id": "D062",
+  "type": "multiple",
+  "stem": "签订合同时的合规要求包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "县分公司未经授权不得以自身名义对外签订合同"
+   },
+   {
+    "key": "B",
+    "text": "合同性质的意向书、备忘录不得绕过合同系统仅走用印审批"
+   },
+   {
+    "key": "C",
+    "text": "不得签署担保合同"
+   },
+   {
+    "key": "D",
+    "text": "不得出具加盖公司印章的空白材料"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "合同管理",
+   "合规"
+  ],
+  "explanation": "合同签订须严守授权与流程：县分公司未经授权不得以自身名义签约；意向书、备忘录不得绕过合同系统；不得签署担保合同；不得出具空白盖章材料；不得以印章审批代替合同审批。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P294（合同签订）",
+   "quote": "未经授权，县分公司不得以自身名义对外签订合同；合同性质的意向书、备忘录不得绕过合同系统、仅走用印审批；不得签署担保合同；不得出具加盖公司印章的空白材料"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P294（合同签订））"
+  }
+ },
+ {
+  "id": "D063",
+  "type": "multiple",
+  "stem": "通信行业合规常讲的“四法二条例”包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "《网络安全法》"
+   },
+   {
+    "key": "B",
+    "text": "《数据安全法》"
+   },
+   {
+    "key": "C",
+    "text": "《个人信息保护法》"
+   },
+   {
+    "key": "D",
+    "text": "《反电信网络诈骗法》"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "hard",
+  "kp": "kp-legal",
+  "tags": [
+   "四法二条例",
+   "合规"
+  ],
+  "explanation": "“四法”为网络安全法、数据安全法、个人信息保护法、反电信网络诈骗法；“二条例”为《关键信息基础设施安全保护条例》和《网络数据安全管理条例》。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "四法二条例",
+   "quote": "《中华人民共和国网络安全法》《中华人民共和国数据安全法》《中华人民共和国个人信息保护法》《中华人民共和国反电信网络诈骗法》《关键信息基础设施安全保护条例》《网络数据安全管理条例》"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（四法二条例）"
+  }
+ },
+ {
+  "id": "D064",
+  "type": "judge",
+  "stem": "意向书、备忘录、战略合作协议只要未使用“合同”名称，就一定不具有法律效力。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "合同效力",
+   "意向书"
+  ],
+  "explanation": "名称不决定效力：若已具备合同基本条款，且一方已履行相应义务、对方接受，即视为有法律效力。若不希望受约束，应在文本中设置使其丧失约束力的辅助条款。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P295（意向书效力）",
+   "quote": "如果已具备合同基本条款，且一方已履行相应义务，对方也接受的，视为有法律效力"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P295（意向书效力））"
+  }
+ },
+ {
+  "id": "D065",
+  "type": "single",
+  "stem": "索取、收受具有上下级关系或管理服务对象财物，价值达到多少以上可认定为受贿（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "3万元"
+   },
+   {
+    "key": "B",
+    "text": "1万元"
+   },
+   {
+    "key": "C",
+    "text": "5万元"
+   },
+   {
+    "key": "D",
+    "text": "5000元"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "廉洁从业",
+   "受贿认定"
+  ],
+  "explanation": "索取、收受上下级关系或管理服务对象财物价值3万元以上的，认定受贿并可能构成受贿犯罪；3万元以下一般认定为违纪，按《纪律处分条例》处理。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P237（礼品礼金）",
+   "quote": "索取、收受具有上下级关系、管理对象财务价值3万元以上的则认定受贿，就构成受贿犯罪；财务价值在3万元以下则认定为违纪"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P237（礼品礼金））"
+  }
+ },
+ {
+  "id": "D065b",
+  "type": "multiple",
+  "stem": "监督执纪“四种形态”包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "经常开展批评和自我批评、约谈函询，让“红红脸、出出汗”成为常态"
+   },
+   {
+    "key": "B",
+    "text": "党纪轻处分、组织调整成为违纪处理的大多数"
+   },
+   {
+    "key": "C",
+    "text": "党纪重处分、重大职务调整的成为少数"
+   },
+   {
+    "key": "D",
+    "text": "严重违纪涉嫌违法立案审查的成为极少数"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "hard",
+  "kp": "kp-integrity",
+  "tags": [
+   "廉洁从业",
+   "四种形态"
+  ],
+  "explanation": "四种形态由轻到重：红脸出汗成常态→轻处分/组织调整是大多数→重处分/重大职务调整是少数→严重违纪涉嫌违法立案审查是极少数，体现抓早抓小、层层设防。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "监督执纪",
+   "quote": "经常开展批评和自我批评、约谈函询，让“红红脸、出出汗”成为常态; 党纪轻处分、组织调整成为违纪处理的大多数; 党纪重处分、重大职务调整的成为少数；严重违纪涉嫌违法立案审查的成为极少数"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（监督执纪）"
+  }
+ },
+ {
+  "id": "D066",
+  "type": "judge",
+  "stem": "业务接待应优先安排在公司餐厅或协议酒店，不得提供鱼翅、燕窝等高档菜肴，不得用公款购买香烟和高档酒水。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-integrity",
+  "tags": [
+   "廉洁从业",
+   "业务接待"
+  ],
+  "explanation": "业务接待用餐标准关注三点：是否超标接待、是否使用高档或名贵菜肴、接待地点是否规范；应安排家常菜，严禁高档菜肴、香烟和高档酒水。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "业务接待",
+   "quote": "业务接待用餐应优先在公司餐厅或协议酒店，应安排家常菜不得提供鱼翅、燕窝等高档菜肴和用野生保护动物制作的菜肴，不得用公款购买香烟和高档酒水"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（业务接待）"
+  }
+ },
+ {
+  "id": "D067",
+  "type": "multiple",
+  "stem": "员工与供应商、合作方交往中禁止的行为包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "存在借款、委托理财、租售房屋等直接经济往来"
+   },
+   {
+    "key": "B",
+    "text": "存在共同投资等可能形成共同利益的行为"
+   },
+   {
+    "key": "C",
+    "text": "在非公共场所与其谈业务"
+   },
+   {
+    "key": "D",
+    "text": "接受其提供的打高尔夫球、旅游等消费活动"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "廉洁从业",
+   "利益冲突"
+  ],
+  "explanation": "利益冲突红线包括：不得有借款、委托理财、租售房屋等经济往来，不得共同投资，不得在非公共场所谈业务，不得接受宴请、打高尔夫、旅游等消费活动，不得接受与合作业务无关的车辆、酒店等服务。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P238（利益冲突）",
+   "quote": "不得与其存在借款、委托理财、租售房屋等直接经济往来，或存在共同投资等可能形成共同利益的交往行为。不得在非公共场所与其谈业务……不得接受其提供的打高尔夫球、旅游及其他消费活动"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P238（利益冲突））"
+  }
+ },
+ {
+  "id": "D068",
+  "type": "single",
+  "stem": "公司人员上岗或任职前的廉洁要求是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "须进行廉洁承诺并签订廉洁承诺书"
+   },
+   {
+    "key": "B",
+    "text": "仅领导干部需要承诺"
+   },
+   {
+    "key": "C",
+    "text": "入职满一年后再补签"
+   },
+   {
+    "key": "D",
+    "text": "由所在部门口头提醒即可"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-integrity",
+  "tags": [
+   "廉洁从业",
+   "廉洁承诺"
+  ],
+  "explanation": "公司所有人员均须在上岗或任职前进行廉洁承诺、签订廉洁承诺书，这是廉洁从业的第一道关口，覆盖全体员工而非仅领导干部。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P236（廉洁承诺）",
+   "quote": "公司所有人员均需在上岗或任职前进行廉洁承诺，签订廉洁承诺书"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P236（廉洁承诺））"
+  }
+ },
+ {
+  "id": "D069",
+  "type": "judge",
+  "stem": "因业务需要，员工可以接受合作方提供的打高尔夫球、旅游等消费活动。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-integrity",
+  "tags": [
+   "廉洁从业",
+   "利益冲突"
+  ],
+  "explanation": "员工不得接受合作方提供的打高尔夫球、旅游及其他消费活动，也不得接受与合作业务无关的车辆、酒店等服务，此类安排易形成利益输送与不当影响。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P238（利益冲突）",
+   "quote": "不得接受其提供的打高尔夫球、旅游及其他消费活动"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P238（利益冲突））"
+  }
+ },
+ {
+  "id": "D070",
+  "type": "multiple",
+  "stem": "“五个不准”中涉及亲属及特定关系人的禁止性规定包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "不准配偶、子女及其他特定关系人在本企业关联企业、有业务关系企业投资入股"
+   },
+   {
+    "key": "B",
+    "text": "不准接受、索取关联企业及有业务关系企业人员的现金、有价证券、支付凭证、贵重物品"
+   },
+   {
+    "key": "C",
+    "text": "不准利用职权为配偶、子女及其他特定关系人从事营利性经营活动提供便利条件"
+   },
+   {
+    "key": "D",
+    "text": "不准拒绝关联企业的正常商务拜访"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "hard",
+  "kp": "kp-integrity",
+  "tags": [
+   "廉洁从业",
+   "五个不准"
+  ],
+  "explanation": "“五个不准”聚焦亲属与特定关系人：禁止在关联企业投资入股、禁止收受财物、禁止利用职权为其经营提供便利等；正常商务拜访不属于禁止事项。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "P239（五个不准）",
+   "quote": "一是不准配偶、子女及其他特定关系人在本企业的关联企业、与本企业有业务关系的企业中投资入股；二是不准接受、索取……现金、有价证券、支付凭证、贵重物品等物质性利益；三是不准利用职权为配偶、子女及其他特定关系人从事营利性经营活动提供便利条件"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：培训考点0807(纯文字).docx（P239（五个不准））"
+  }
+ },
+ {
+  "id": "D071",
+  "type": "single",
+  "stem": "不相隶属的机关之间商洽工作、询问和答复问题、请求批准和答复审批事项，应使用的文种是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "函"
+   },
+   {
+    "key": "B",
+    "text": "请示"
+   },
+   {
+    "key": "C",
+    "text": "报告"
+   },
+   {
+    "key": "D",
+    "text": "通知"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "公文",
+   "文种"
+  ],
+  "explanation": "不相隶属机关之间用“函”；向上级请求指示、批准用“请示”；向上级汇报工作、反映情况用“报告”；向下级或有关单位布置工作用“通知”。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P314（公文文种）",
+   "quote": "不相隶属机关之间商洽工作、询问和答复问题、请求批准和答复审批事项，应使用“函”"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P314（公文文种））"
+  }
+ },
+ {
+  "id": "D072",
+  "type": "judge",
+  "stem": "请示原则上只主送一个上级单位，不得多头主送，相关单位可以抄送。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-writing",
+  "tags": [
+   "公文",
+   "主送单位"
+  ],
+  "explanation": "主送单位应是负责受理、办理该公文的单位，名称须准确规范；请示只主送一个上级单位，避免多头主送导致责任不清，相关单位以抄送方式知悉。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P318（行文规范）",
+   "quote": "主送单位应是负责受理、办理该公文的单位……请示原则上只主送一个上级单位，不得多头主送，相关单位可抄送"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P318（行文规范））"
+  }
+ },
+ {
+  "id": "D073",
+  "type": "single",
+  "stem": "多个单位联合行文时，发文字号应（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "只标明主办单位的发文字号"
+   },
+   {
+    "key": "B",
+    "text": "标明所有单位发文字号"
+   },
+   {
+    "key": "C",
+    "text": "使用上级单位发文字号"
+   },
+   {
+    "key": "D",
+    "text": "不使用发文字号"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "公文",
+   "联合行文"
+  ],
+  "explanation": "联合行文只标明主办单位的发文字号；联合署名顺序应与发文机关标志排列顺序一致，避免前后不一造成行文瑕疵。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P319（联合行文）",
+   "quote": "多个单位联合行文时，只标明主办单位的发文字号；联合署名顺序应与发文机关标志排列顺序一致"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P319（联合行文））"
+  }
+ },
+ {
+  "id": "D074",
+  "type": "single",
+  "stem": "部门内会签的办理时限一般不超过（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "5个工作日"
+   },
+   {
+    "key": "B",
+    "text": "3个工作日"
+   },
+   {
+    "key": "C",
+    "text": "7个工作日"
+   },
+   {
+    "key": "D",
+    "text": "10个工作日"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "公文",
+   "时限"
+  ],
+  "explanation": "部门内会签时间一般不超过5个工作日；应根据实际工作需要合理确定会签部门数量，避免因会签过多拉长办文周期。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324（办文时限）",
+   "quote": "根据实际工作需要合理确定会签部门数量，部门内会签时间一般不超过5个工作日"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P324（办文时限））"
+  }
+ },
+ {
+  "id": "D075",
+  "type": "multiple",
+  "stem": "请示类文件的批办时限要求，下列说法正确的是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "特急件一般5个工作日"
+   },
+   {
+    "key": "B",
+    "text": "急件一般10个工作日"
+   },
+   {
+    "key": "C",
+    "text": "普通件一般15个工作日"
+   },
+   {
+    "key": "D",
+    "text": "所有文件一律3个工作日"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "公文",
+   "时限"
+  ],
+  "explanation": "自收文之日起至主办人退回办理情况之日止：特急件一般5个工作日、急件一般10个工作日、普通件一般15个工作日；情况复杂难以答复的，主办部门应及时沟通解释。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324（办文时限）",
+   "quote": "特急件一般5个工作日、急件一般10个工作日、普通件一般15个工作日"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P324（办文时限））"
+  }
+ },
+ {
+  "id": "D076",
+  "type": "multiple",
+  "stem": "国家秘密按涉密程度分为（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "绝密"
+   },
+   {
+    "key": "B",
+    "text": "机密"
+   },
+   {
+    "key": "C",
+    "text": "秘密"
+   },
+   {
+    "key": "D",
+    "text": "内部"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "密级"
+  ],
+  "explanation": "国家秘密分绝密、机密、秘密三级；企业商业秘密分核心商密、普通商密；内部信息属企业内部管控信息，不宜与商业秘密密级混同。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P317（涉密分级）",
+   "quote": "国家秘密按涉密程度分为绝密、机密、秘密三级；企业商业秘密分为核心商密、普通商密"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P317（涉密分级））"
+  }
+ },
+ {
+  "id": "D077",
+  "type": "single",
+  "stem": "涉密文件密级与保密期限的规范标注方式是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "机密★10年"
+   },
+   {
+    "key": "B",
+    "text": "机密-10年"
+   },
+   {
+    "key": "C",
+    "text": "机密（10年）"
+   },
+   {
+    "key": "D",
+    "text": "机密 10年"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "密级标注"
+  ],
+  "explanation": "涉密文件应在明显位置标注密级和保密期限，密级与期限之间用“★”分隔，如“机密★10年”；无明确期限的按制度标注密级并同步限定知悉范围。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P317（密级标注）",
+   "quote": "涉密文件应在明显位置标注密级和保密期限，密级与期限之间用“★”分隔，例如“机密★10年”"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P317（密级标注））"
+  }
+ },
+ {
+  "id": "D078",
+  "type": "multiple",
+  "stem": "关于国家秘密的保密期限，下列说法正确的是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "绝密级不超过30年"
+   },
+   {
+    "key": "B",
+    "text": "机密级不超过20年"
+   },
+   {
+    "key": "C",
+    "text": "秘密级不超过10年"
+   },
+   {
+    "key": "D",
+    "text": "所有密级统一为10年"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "保密期限"
+  ],
+  "explanation": "国家秘密保密期限一般标准：绝密不超过30年、机密不超过20年、秘密不超过10年；确需更长的按规定程序确定。期限届满应按规定解密。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P314（保密期限）",
+   "quote": "国家秘密保密期限一般为：绝密不超过30年、机密不超过20年、秘密不超过10年"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P314（保密期限））"
+  }
+ },
+ {
+  "id": "D079",
+  "type": "multiple",
+  "stem": "日常工作中处理涉密文件的正确做法包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "先科学界定密级、保密期限、发布层次和知悉范围并规范标注"
+   },
+   {
+    "key": "B",
+    "text": "使用涉密专用计算机、打印机等设备制作和处理"
+   },
+   {
+    "key": "C",
+    "text": "严禁通过普通办公系统办理"
+   },
+   {
+    "key": "D",
+    "text": "通过个人微信传递以便快速送达"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "涉密文件"
+  ],
+  "explanation": "涉密文件处理要求：先界定密级、期限、发布层次与知悉范围并标注；使用涉密专用设备制作处理；严禁通过普通办公系统办理；严禁通过微信等私人渠道传递。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324（涉密文件处理）",
+   "quote": "先科学界定密级、保密期限、发布层次和知悉范围，并在明显位置规范标注；使用涉密专用计算机、打印机等设备制作和处理，严禁通过普通办公系统办理"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P324（涉密文件处理））"
+  }
+ },
+ {
+  "id": "D080",
+  "type": "judge",
+  "stem": "使用微信办公时，只要不涉及国家秘密，就可以传递工作秘密和商业秘密。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "移动办公"
+  ],
+  "explanation": "微信及微信群不得传递国家秘密、工作秘密、商业秘密或敏感信息。办公沟通须核对接收人与群成员，控制转发、截图和外传，确需传递的应改用公司批准的安全渠道。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324（微信办公）",
+   "quote": "不得通过微信及微信群传递国家秘密、工作秘密、商业秘密或敏感信息"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P324（微信办公））"
+  }
+ },
+ {
+  "id": "D081",
+  "type": "judge",
+  "stem": "手机终端在采取加密措施后，可以存储和处理国家秘密。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "终端安全"
+  ],
+  "explanation": "手机终端不得制作、存储、处理国家秘密，加密不是例外条件；敏感信息、工作秘密与商业秘密也只能在授权场景使用，并落实加密、权限控制、最短留存与及时删除。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324（手机办公）",
+   "quote": "手机终端不得存储、处理国家秘密；敏感信息、工作秘密和商业秘密仅可在授权场景使用"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P324（手机办公））"
+  }
+ },
+ {
+  "id": "D082",
+  "type": "single",
+  "stem": "企业商业秘密按重要程度分为（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "核心商密、普通商密"
+   },
+   {
+    "key": "B",
+    "text": "绝密、机密、秘密"
+   },
+   {
+    "key": "C",
+    "text": "一级、二级、三级"
+   },
+   {
+    "key": "D",
+    "text": "公开、内部、机密"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "商业秘密"
+  ],
+  "explanation": "企业商业秘密分为核心商密和普通商密两级；国家秘密才分绝密、机密、秘密三级。分类主体不同，不能混用。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P317（涉密分级）",
+   "quote": "企业商业秘密分为核心商密、普通商密。内部信息属于企业内部管控信息，不宜与商业秘密密级混同"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P317（涉密分级））"
+  }
+ },
+ {
+  "id": "D083",
+  "type": "multiple",
+  "stem": "通过手机终端传输文件时应满足的要求包括（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "使用公司批准的安全应用和受控渠道"
+   },
+   {
+    "key": "B",
+    "text": "确认文件密级、接收对象和最小知悉范围"
+   },
+   {
+    "key": "C",
+    "text": "不得使用私人邮箱、个人网盘、普通即时通讯传输"
+   },
+   {
+    "key": "D",
+    "text": "传输完成后按规定清理本地缓存和副本"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "ABCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "文件传输"
+  ],
+  "explanation": "手机传文件四项硬要求：走批准渠道、确认密级与知悉范围、禁用私人邮箱/网盘/普通IM、事后清理缓存与副本，防止文件“落地即失控”。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324（文件传输）",
+   "quote": "通过手机终端传输文件应使用公司批准的安全应用和受控渠道，确认文件密级、接收对象和最小知悉范围；不得使用私人邮箱、个人网盘、普通即时通讯或不明链接传输"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（P324（文件传输））"
+  }
+ },
+ {
+  "id": "D084",
+  "type": "judge",
+  "stem": "国家秘密载体必须由保密工作机构或指定单位、专人按规定销毁并履行登记手续，个人不得擅自销毁。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "秘密载体"
+  ],
+  "explanation": "国家秘密载体的销毁必须由保密工作机构或指定单位、专人按规定进行并登记备案；个人擅自销毁属于严重违规，可能构成泄密。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "保密管理规定",
+   "quote": "国家秘密载体必须按规定由指定单位或专人销毁并登记，个人不得擅自销毁"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（保密管理规定）"
+  }
+ },
+ {
+  "id": "D085",
+  "type": "single",
+  "stem": "涉密信息设备退出使用后，正确的处置方式是（   ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "按规定进行安全技术处理或销毁，严禁赠送、出售、丢弃或改作他用"
+   },
+   {
+    "key": "B",
+    "text": "拆除硬盘后可直接赠送他人"
+   },
+   {
+    "key": "C",
+    "text": "格式化后可作为普通设备出售"
+   },
+   {
+    "key": "D",
+    "text": "交由个人自行处理"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "easy",
+  "kp": "kp-security",
+  "tags": [
+   "保密",
+   "涉密设备"
+  ],
+  "explanation": "涉密信息设备退出使用必须做安全技术处理或按规定销毁，严禁赠送、出售、丢弃或改作他用；简单格式化不能消除涉密残留，仍属违规。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "保密管理规定",
+   "quote": "严禁将未经安全技术处理的退出使用的涉密信息设备赠送、出售、丢弃或者改作其他用途"
+  },
+  "verify": {
+   "status": "verified",
+   "note": "依据原文：移动各条线知识点问题清单.docx（保密管理规定）"
+  }
+ }
+]

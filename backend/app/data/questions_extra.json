@@ -1,0 +1,10399 @@
+[
+ {
+  "id": "X001",
+  "type": "multiple",
+  "stem": "根据三大主业的定位划分，下列哪些属于三大主业的构成？",
+  "options": [
+   {
+    "key": "A",
+    "text": "通信服务"
+   },
+   {
+    "key": "B",
+    "text": "算力服务"
+   },
+   {
+    "key": "C",
+    "text": "智能服务"
+   },
+   {
+    "key": "D",
+    "text": "广告服务"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材明确三大主业为通信服务、算力服务、智能服务，广告服务不在其列。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "通信服务是经营发展的基本盘和利润“压舱石”；算力服务是高质量发展的第二增长曲线；智能服务是面向未来的新动能。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X002",
+  "type": "multiple",
+  "stem": "下列哪些业务属于传统通信服务的范畴？",
+  "options": [
+   {
+    "key": "A",
+    "text": "移动通信"
+   },
+   {
+    "key": "B",
+    "text": "宽带网络"
+   },
+   {
+    "key": "C",
+    "text": "数据中心"
+   },
+   {
+    "key": "D",
+    "text": "蜂窝物联"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "传统通信服务包括移动通信、宽带网络、蜂窝物联和卫星互联；数据中心属于算力服务。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "传统通信服务包括移动通信、宽带网络、蜂窝物联和卫星互联。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X003",
+  "type": "multiple",
+  "stem": "下列哪些业务被明确列入算力服务的产品范围？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据中心"
+   },
+   {
+    "key": "B",
+    "text": "移动云"
+   },
+   {
+    "key": "C",
+    "text": "卫星互联"
+   },
+   {
+    "key": "D",
+    "text": "移动云应用"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "算力服务包括数据中心、移动云和移动云应用；卫星互联属于传统通信服务。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "算力服务包括数据中心、移动云和移动云应用。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X004",
+  "type": "judge",
+  "stem": "中国移动公司文化理念的核心价值理念是“正德厚生，臻于至善”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材S1明确指出核心价值理念为“正德厚生，臻于至善”，题干表述与原文一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P201、P208",
+   "quote": "核心价值理念“正德厚生，臻于至善”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X005",
+  "type": "judge",
+  "stem": "中国移动公司文化理念中的行为共识包括“协同高效、爱拼共赢、敬业有为、敢为人先”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材S1列出的行为共识正是“协同高效、爱拼共赢、敬业有为、敢为人先”，题干复述准确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P201、P208",
+   "quote": "行为共识“协同高效、爱拼共赢、敬业有为、敢为人先”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X006",
+  "type": "judge",
+  "stem": "中国移动红色文化教育基地中，福建有建宁红色无线电通信纪念馆、古田会议纪念馆和漳州东山谷文昌纪念馆3家。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材S3明确福建有3家，并逐一列出建宁红色无线电通信纪念馆、古田会议纪念馆、漳州东山谷文昌纪念馆。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P217",
+   "quote": "福建有 3 家：建宁红色无线电通信纪念馆、古田会议纪念馆、漳州东山谷文昌纪念馆"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X007",
+  "type": "judge",
+  "stem": "移动云“4+N+31+X”布局中，31代表覆盖全国31个省市自治区的省级节点，用于实现省内业务就近处理。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材明确31为省级节点，覆盖全国31个省市自治区，功能是实现省内业务就近处理，题干表述与原文一致。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（五）移动云布局",
+   "quote": "31（省级节点）：覆盖全国31个省市自治区，实现省内业务就近处理。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X008",
+  "type": "judge",
+  "stem": "产品运营遵循的“铁三角”运营模式中，集团公司负责主“战”到底，推进区域产品精准运营。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材中主“战”到底对应的是省公司，集团公司负责管“总”到位，做好管理与全网产品总体战略规划。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "块1",
+   "quote": "省 公 司—>主“战”到底：做好发展（推进主战转型发展，区域产品精准运营）；"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X009",
+  "type": "judge",
+  "stem": "“福小伴”主要面向银发群体，以“守护”为核心卖点，服务“活力银发”和“中年子女”两类客群。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材明确福小伴面向银发群体、以守护为核心卖点，并服务活力银发和中年子女两类客群，题干与原文相符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P129",
+   "quote": "“福小伴”主要面向银发群体，以“守护”为核心卖点，服务“活力银发”和“中年子女”两类客群"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X010",
+  "type": "judge",
+  "stem": "根据三大主业产品型谱，卫星互联属于传统通信服务。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材明确列出传统通信服务包括移动通信、宽带网络、蜂窝物联和卫星互联，故该说法正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "传统通信服务包括移动通信、宽带网络、蜂窝物联和卫星互联。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X011",
+  "type": "judge",
+  "stem": "根据三大主业产品型谱，移动云应用属于算力服务。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材指出算力服务包括数据中心、移动云和移动云应用，因此移动云应用属于算力服务。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "算力服务包括数据中心、移动云和移动云应用。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X012",
+  "type": "judge",
+  "stem": "根据三大主业产品型谱，数智电商属于算力服务。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材将数智电商列入智能服务，算力服务仅包括数据中心、移动云和移动云应用，故说法错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "智能服务包括数据算法、具身智能、数智文化、数智电商和行业数智服务。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X013",
+  "type": "multiple",
+  "stem": "根据中国移动企业文化的概念，企业文化体现在全体员工所共有的哪些方面？",
+  "options": [
+   {
+    "key": "A",
+    "text": "价值观念"
+   },
+   {
+    "key": "B",
+    "text": "道德规范"
+   },
+   {
+    "key": "C",
+    "text": "行为方式"
+   },
+   {
+    "key": "D",
+    "text": "薪酬标准"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材S1指出企业文化体现在全体员工所共有的价值观念、道德规范和行为方式，薪酬标准不在其列。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "七、党建与企业文化",
+   "quote": "所共有的价值观念、道德规范和行为方式"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X014",
+  "type": "multiple",
+  "stem": "中国移动公司文化理念的核心内涵中，行为共识包括下列哪些内容？",
+  "options": [
+   {
+    "key": "A",
+    "text": "协同高效"
+   },
+   {
+    "key": "B",
+    "text": "爱拼共赢"
+   },
+   {
+    "key": "C",
+    "text": "敬业有为"
+   },
+   {
+    "key": "D",
+    "text": "正德厚生"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材S2列明行为共识为协同高效、爱拼共赢、敬业有为、敢为人先；正德厚生属于核心价值理念。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P201、P208",
+   "quote": "行为共识“协同高效、爱拼共赢、敬业有为、敢为人先”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X015",
+  "type": "multiple",
+  "stem": "关于中国移动“最美移动人”评选结果的数量，下列表述正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "参考资料明确第三届“最美移动人”为50名"
+   },
+   {
+    "key": "B",
+    "text": "资料未分别列出个人与集体的数量"
+   },
+   {
+    "key": "C",
+    "text": "第三届“最美移动人”明确为100名"
+   },
+   {
+    "key": "D",
+    "text": "资料已分别列明个人与集体的具体数量"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材S3说明参考资料仅明确第三届为50名，未分别列出个人与集体数量，故C、D与素材不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P218",
+   "quote": "仅明确第三届“最美移动人”为 50 名，未分别列出个人与集体数量"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X016",
+  "type": "multiple",
+  "stem": "根据 AI 能力 L1—L5 的划分，当前 AI 智能体尚不具备哪些能力？",
+  "options": [
+   {
+    "key": "A",
+    "text": "与人类对话"
+   },
+   {
+    "key": "B",
+    "text": "代表用户采取行动"
+   },
+   {
+    "key": "C",
+    "text": "创造新事物"
+   },
+   {
+    "key": "D",
+    "text": "完成整个组织工作"
+   }
+  ],
+  "answer": [
+   "B",
+   "C",
+   "D"
+  ],
+  "answer_text": "BCD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材指出当前 AI 处于 L1—L2 之间，尚不具备 L3 代表用户采取行动、L4 创造新事物和 L5 完成整个组织工作的能力。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "尚不具备 L3“代表用户采取行动”、L4“创造新事物”和 L5“完成整个组织工作”的能力"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X017",
+  "type": "multiple",
+  "stem": "关于标准 RAG 系统，下列描述符合其概念的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "将模型外的专有知识形成知识沉淀"
+   },
+   {
+    "key": "B",
+    "text": "在对话中实时检索相关知识片段"
+   },
+   {
+    "key": "C",
+    "text": "将检索到的知识片段注入上下文辅助生成回答"
+   },
+   {
+    "key": "D",
+    "text": "通过预训练直接替代模型外的专有知识"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材明确标准 RAG 系统是将模型外专有知识形成沉淀，实时检索相关片段并注入上下文辅助生成回答，并未涉及预训练替代专有知识。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "将模型外的专有知识形成知识沉淀，并在对话中实时检索相关知识片段，将其注入上下文后辅助大模型生成回答"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X018",
+  "type": "multiple",
+  "stem": "面向政务、金融等产品，在数据与专属模型建设方面有哪些要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据要加密、脱敏，敏感数据不出域"
+   },
+   {
+    "key": "B",
+    "text": "模型要用机密模型，支持私有化部署"
+   },
+   {
+    "key": "C",
+    "text": "算力资源隔离"
+   },
+   {
+    "key": "D",
+    "text": "敏感数据可自由跨域共享"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材要求数据加密、脱敏且敏感数据不出域，模型用机密模型并支持私有化部署，算力资源隔离；D 项与敏感数据不出域相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（一）大模型与聚合调度平台",
+   "quote": "数据要加密，脱敏，敏感数据不出域"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X019",
+  "type": "judge",
+  "stem": "标准RAG系统是将模型外的专有知识形成知识沉淀，并在对话中实时检索相关片段注入上下文。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材明确指出标准RAG系统将模型外专有知识形成知识沉淀，并实时检索知识片段注入上下文辅助大模型生成回答。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "将模型外的专有知识形成知识沉淀，并在对话中实时检索相关知识片段，将其注入上下文后辅助大模型生成回答"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X020",
+  "type": "judge",
+  "stem": "按计费规则，1个中文汉字约等于1.3个Token，1个英文单词约等于1.5个Token。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材给出的计费规则是1个中文汉字约等于1.5个Token，1个英文单词约等于1.3个Token，题干将两者数值互换，故错误。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（一）大模型与聚合调度平台",
+   "quote": "l个中文汉字≈1.5个Token；1个英文单词≈1.3个Token"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X021",
+  "type": "judge",
+  "stem": "大模型训练流程中的RLHF阶段，是通过人类反馈或对抗数据使模型成为可落地的行业大模型。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材在训练三阶段中说明，RLHF阶段通过人类反馈或对抗数据，使模型成为可落地的行业大模型，题干表述一致。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（一）大模型与聚合调度平台",
+   "quote": "通过人类反馈或对抗数据，使模型成为可落地的行业大模型"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X022",
+  "type": "judge",
+  "stem": "机器学习依赖人工提取特征，而深度学习能自动学习特征，擅长处理图像、语音等非结构化复杂任务。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材对比二者学习方式时指出，机器学习依赖人工提取特征，深度学习自动学习特征，擅长图像、语音、自然语言等非结构化复杂任务。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（二）层级关系",
+   "quote": "机器学习依赖人工提取特征，适合结构化简单任务；深度学习自动学习特征，擅长图像、语音、自然语言这类非结构化复杂任务"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X023",
+  "type": "multiple",
+  "stem": "移动云“4+N+31+X”布局中，“4”所指的四大热点区域核心数据中心包括哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "京津冀"
+   },
+   {
+    "key": "B",
+    "text": "长三角"
+   },
+   {
+    "key": "C",
+    "text": "粤港澳大湾区"
+   },
+   {
+    "key": "D",
+    "text": "东北地区"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材明确“4”指京津冀、长三角、粤港澳大湾区、成渝四大热点区域核心数据中心，东北地区不在其中。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P422",
+   "quote": "京津冀、长三角、粤港澳大湾区、成渝四大热点区域核心数据中心"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X024",
+  "type": "multiple",
+  "stem": "关于移动云“4+N+31+X”布局中“N”和“31”的含义，下列表述正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "“N”对应国家算力枢纽节点，作为区域数据中心的骨干支撑"
+   },
+   {
+    "key": "B",
+    "text": "“31”覆盖全国31个省、自治区、直辖市，实现省内业务就近处理"
+   },
+   {
+    "key": "C",
+    "text": "“N”指下沉地市，通过数据中心实现最后一公里响应"
+   },
+   {
+    "key": "D",
+    "text": "“31”指部署31个核心数据中心，提供低时延服务"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材说明“N”为国家算力枢纽节点、骨干支撑，“31”覆盖全国31个省市自治区、省内就近处理；下沉地市属于“X”。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（五）移动云布局",
+   "quote": "N（中心节点）：对应国家算力枢纽节点，作为区域数据中心的骨干支撑"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X025",
+  "type": "multiple",
+  "stem": "产品运营遵循的“铁三角”运营模式中，集团公司、省公司、专业公司各自承担的主要职责包括哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "集团公司管“总”到位，做好管理"
+   },
+   {
+    "key": "B",
+    "text": "省公司主“战”到底，做好发展"
+   },
+   {
+    "key": "C",
+    "text": "专业公司主“建”到家，做优产品"
+   },
+   {
+    "key": "D",
+    "text": "地市公司主“管”到位，统筹全网战略规划"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材明确“管战建”协同模式中，集团公司管“总”、省公司主“战”、专业公司主“建”，地市公司主“管”不属于该模式。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "块1",
+   "quote": "集团公司—>管“总”到位：做好管理"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X026",
+  "type": "multiple",
+  "stem": "公司主营业务按业务划分为三大主业，下列哪些属于算力服务范畴？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据中心"
+   },
+   {
+    "key": "B",
+    "text": "移动云"
+   },
+   {
+    "key": "C",
+    "text": "移动云应用"
+   },
+   {
+    "key": "D",
+    "text": "卫星互联"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材列出算力服务包括数据中心、移动云、移动云应用；卫星互联属于通信服务，不属于算力服务。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "块1",
+   "quote": "算力服务（数据中心、移动云、移动云应用）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X027",
+  "type": "multiple",
+  "stem": "关于FTTR业务的卖点和业务内容，下列表述正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "采用主、从光猫，将光纤延伸到每个房间"
+   },
+   {
+    "key": "B",
+    "text": "三大卖点包括全光纤连接、全千兆覆盖、全屋无缝漫游"
+   },
+   {
+    "key": "C",
+    "text": "突破网线的物理限制，实现Wi-Fi无缝漫游切换"
+   },
+   {
+    "key": "D",
+    "text": "仅依靠网线连接实现家庭每个角落的千兆覆盖"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材指出FTTR采用主从光猫、光纤延伸到房间，突破网线限制，卖点为快、爽、稳；仅依靠网线连接与FTTR概念相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "块1",
+   "quote": "采用主、从光猫，突破网线的物理限制，直接将光纤延伸到每个房间"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X028",
+  "type": "judge",
+  "stem": "技术优化方案研究和新技术验证，都属于研发性质场景中的研究活动。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材将技术优化方案研究、新技术验证明确列为研究活动，故题干表述与素材一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P110",
+   "quote": "研究活动如技术优化方案研究、新技术验证"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X029",
+  "type": "judge",
+  "stem": "创新载体是强化企业创新主体地位、拓展区域产业合作的“有形”抓手。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材对创新载体的概念界定中，直接包含强化企业创新主体地位和拓展区域产业合作的有形抓手。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P110",
+   "quote": "创新载体是强化企业创新主体地位，拓展区域产业合作的“有形”抓手"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X030",
+  "type": "judge",
+  "stem": "中国移动量子科技的应用方向包括量子计算实用化、量子通信规模化、量子测量破冰应用。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材将中国移动量子科技三类应用方向概括为量子计算实用化、量子通信规模化、量子测量破冰应用。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P106（课件4.5节）",
+   "quote": "量子计算实用化、量子通信规模化、量子测量破冰应用"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X031",
+  "type": "judge",
+  "stem": "面向政务、金融等场景的专属模型，需要采用机密模型并支持私有化部署。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确要求政务、金融等场景的专属模型采用机密模型、支持私有化部署，并做好算力资源隔离。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "采用机密模型，支持私有化部署，并做好算力资源隔离。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X032",
+  "type": "judge",
+  "stem": "在层级关系上，机器学习涵盖人工智能，是比人工智能更宽泛的领域。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材给出的层级为人工智能大于机器学习，人工智能是广义领域，机器学习只是实现人工智能的一类技术。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "人工智能（AI） ＞ 机器学习（ML） ＞ 深度学习（DL） ＞ 大语言模型（LLM）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X033",
+  "type": "judge",
+  "stem": "大语言模型是深度学习的具体产物，通常基于 Transformer 并使用海量文本训练。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材指出大语言模型属于深度学习的具体产物，通常基于 Transformer 并以海量文本训练处理语言任务。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "大语言模型是深度学习的具体产物，通常基于 Transformer 并使用海量文本训练"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X034",
+  "type": "judge",
+  "stem": "大模型在行业落地中的典型政企场景包括 AI 名片、AIGC 电商和数字人。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材列举的典型政企场景包含 AI 名片、AIGC 电商、AIGC 广告、数字人以及震泽平台。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P452-P455",
+   "quote": "AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X035",
+  "type": "judge",
+  "stem": "在中国移动“十五五”规划中，通信服务被定位为公司经营的基本盘和网络强国的重要基石。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材S1明确指出通信服务定位为“网络强国的重要基石、公司经营的基本盘”，题干表述与原文一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P53",
+   "quote": "通信服务定位为“网络强国的重要基石、公司经营的基本盘”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X036",
+  "type": "judge",
+  "stem": "通信服务的发展要求包括做大联网规模、焕新基础业务、激发流量价值，并巩固收入利润“压舱石”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材S1列出的发展要求涵盖发挥通信网优势、做大联网规模、焕新基础业务、激发流量价值及巩固“压舱石”，题干相符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P53",
+   "quote": "做大联网规模，焕新基础业务，激发流量价值，巩固公司收入利润“压舱石”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X037",
+  "type": "judge",
+  "stem": "中国移动当前重点发展的主营业务仅包括通信服务和算力服务两大类。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材S2指出当前重点主营业务包括通信服务、算力服务和智能服务三大类，题干说“仅包括两大类”与原文不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120",
+   "quote": "当前重点发展的主营业务包括通信服务、算力服务和智能服务三大类"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X038",
+  "type": "judge",
+  "stem": "中国移动5G-A通感一体技术当前主要应用于4.9GHz频段，该频段干扰较少且安全性较高。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材S3明确5G-A通感一体技术主要应用于4.9GHz频段，并说明该频段干扰较少、安全性较高，题干与原文一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P96",
+   "quote": "5G-A通感一体技术主要应用于4.9GHz频段。该频段具备较大连续带宽，干扰较少、安全性较高"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X039",
+  "type": "multiple",
+  "stem": "关于中国移动专家体系中“千”层级所包括的高级专家和专家的定位，下列表述正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "高级专家定位为单位级技术骨干"
+   },
+   {
+    "key": "B",
+    "text": "专家定位为专业线能技术能手"
+   },
+   {
+    "key": "C",
+    "text": "高级专家定位为行业技术奇点引领者"
+   },
+   {
+    "key": "D",
+    "text": "专家定位为关键领域突破者"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "依据素材，“千”包括高级专家和专家，前者定位为单位级技术骨干，后者定位为专业线能技术能手；C、D分别对应首席科学家和首席专家。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P255",
+   "quote": "高级专家定位为单位级技术骨干，专家定位为专业线能技术能手"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X040",
+  "type": "multiple",
+  "stem": "在中国移动新一轮“十五五”规划中，关于通信服务的定位与发展要求，下列说法正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "通信服务被定位为“网络强国的重要基石、公司经营的基本盘”"
+   },
+   {
+    "key": "B",
+    "text": "通信服务的发展要求包括做大联网规模、焕新基础业务"
+   },
+   {
+    "key": "C",
+    "text": "通信服务被定位为行业技术奇点引领者"
+   },
+   {
+    "key": "D",
+    "text": "通信服务的发展要求是解决“卡脖子”问题"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材明确通信服务定位为网络强国重要基石和公司经营基本盘，并要求做大联网规模、焕新基础业务等；C、D属于专家体系中的定位表述。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P53",
+   "quote": "通信服务定位为“网络强国的重要基石、公司经营的基本盘”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X041",
+  "type": "multiple",
+  "stem": "中国移动当前重点发展的主营业务包括下列哪些类别？",
+  "options": [
+   {
+    "key": "A",
+    "text": "通信服务"
+   },
+   {
+    "key": "B",
+    "text": "算力服务"
+   },
+   {
+    "key": "C",
+    "text": "智能服务"
+   },
+   {
+    "key": "D",
+    "text": "卫星制造服务"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材指出当前重点发展的主营业务包括通信服务、算力服务和智能服务三大类，共细分为12个二级业务；卫星制造服务不在其列。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120",
+   "quote": "当前重点发展的主营业务包括通信服务、算力服务和智能服务三大类"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X042",
+  "type": "multiple",
+  "stem": "我国从3G时代起自主提出的国际标准TD-SCDMA，其全称包含下列哪些表述要素？",
+  "options": [
+   {
+    "key": "A",
+    "text": "时分同步"
+   },
+   {
+    "key": "B",
+    "text": "码分多址"
+   },
+   {
+    "key": "C",
+    "text": "频分复用"
+   },
+   {
+    "key": "D",
+    "text": "空分多址"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材明确TD-SCDMA即时分同步码分多址，包含时分同步与码分多址两个要素，频分复用和空分多址均非该标准全称内容。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "三、科创与 AI",
+   "quote": "TD-SCDMA（时分同步码分多址）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X043",
+  "type": "multiple",
+  "stem": "根据研发活动分类，下列哪些属于研究性质的场景？",
+  "options": [
+   {
+    "key": "A",
+    "text": "技术优化方案研究"
+   },
+   {
+    "key": "B",
+    "text": "新技术验证"
+   },
+   {
+    "key": "C",
+    "text": "应用软件开发"
+   },
+   {
+    "key": "D",
+    "text": "硬件产品开发"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材将技术优化方案研究、新技术验证列为研究活动，而应用软件开发与硬件产品开发属于开发活动，性质不同。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P110",
+   "quote": "研究活动如技术优化方案研究、新技术验证"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X045",
+  "type": "multiple",
+  "stem": "关于“研发创新载体”的概念，下列哪些表述符合其定位？",
+  "options": [
+   {
+    "key": "A",
+    "text": "强化企业创新主体地位的有形抓手"
+   },
+   {
+    "key": "B",
+    "text": "拓展区域产业合作的有形抓手"
+   },
+   {
+    "key": "C",
+    "text": "对外合作语系对齐的有效切入"
+   },
+   {
+    "key": "D",
+    "text": "替代企业开展全部研发活动的唯一主体"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材指出创新载体是强化企业创新主体地位、拓展区域产业合作的有形抓手，也是对外合作语系对齐的有效切入，D项无依据。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P110",
+   "quote": "创新载体是强化企业创新主体地位，拓展区域产业合作的“有形”抓手"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X046",
+  "type": "multiple",
+  "stem": "在政务、金融等场景中，对数据的安全处理有哪些明确要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据应当加密"
+   },
+   {
+    "key": "B",
+    "text": "数据应当脱敏"
+   },
+   {
+    "key": "C",
+    "text": "确保敏感数据不出域"
+   },
+   {
+    "key": "D",
+    "text": "所有数据必须公开共享"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确要求面向政务、金融场景时数据应加密、脱敏，并确保敏感数据不出域；公开共享与安全要求相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "数据应当加密、脱敏，并确保敏感数据不出域。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X047",
+  "type": "multiple",
+  "stem": "面向政务、金融等场景部署专属模型时，需要满足哪些要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "采用机密模型"
+   },
+   {
+    "key": "B",
+    "text": "支持私有化部署"
+   },
+   {
+    "key": "C",
+    "text": "做好算力资源隔离"
+   },
+   {
+    "key": "D",
+    "text": "模型必须部署在公有云上"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材对专属模型的要求是采用机密模型、支持私有化部署并做好算力资源隔离；公有云部署并非素材要求。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "采用机密模型，支持私有化部署，并做好算力资源隔离。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X048",
+  "type": "multiple",
+  "stem": "关于人工智能、机器学习、深度学习与大语言模型之间的层级关系，下列表述正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "人工智能是广义领域，机器学习是实现人工智能的一类技术"
+   },
+   {
+    "key": "B",
+    "text": "深度学习是机器学习的高级分支，以多层神经网络自动学习特征"
+   },
+   {
+    "key": "C",
+    "text": "大语言模型是深度学习的具体产物，通常基于 Transformer 并使用海量文本训练"
+   },
+   {
+    "key": "D",
+    "text": "机器学习是人工智能的上层概念，包含人工智能全部内容"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材给出的层级为人工智能＞机器学习＞深度学习＞大语言模型，A、B、C均与原文表述一致，D颠倒了层级关系。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "人工智能（AI） ＞ 机器学习（ML） ＞ 深度学习（DL） ＞ 大语言模型（LLM）。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X049",
+  "type": "multiple",
+  "stem": "根据人工智能、机器学习、深度学习与大语言模型的层级关系，下列描述符合规范内容的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "深度学习属于机器学习的高级分支"
+   },
+   {
+    "key": "B",
+    "text": "大语言模型通常基于 Transformer 并使用海量文本训练"
+   },
+   {
+    "key": "C",
+    "text": "大语言模型用于处理语言任务"
+   },
+   {
+    "key": "D",
+    "text": "大语言模型是人工智能的唯一实现形式"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材指出深度学习是机器学习的高级分支，大语言模型基于 Transformer、使用海量文本训练并用于处理语言任务；D中“唯一”无依据。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "大语言模型是深度学习的具体产物，通常基于 Transformer 并使用海量文本训练，用于处理语言任务。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X050",
+  "type": "judge",
+  "stem": "服务的无形性是指服务本身看不见、摸不着，这一表述符合服务四大特性。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材明确列出服务四大特性，其中无形性即服务本身看不见、摸不着，题干表述与原文一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P149",
+   "quote": "无形性，即服务本身看不见、摸不着"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X051",
+  "type": "judge",
+  "stem": "服务的不可存储性意味着服务能力可以像实物商品一样提前库存留存。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材指出不可存储性是指服务能力不能像实物商品一样库存留存，题干说法与原文正好相反。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P149",
+   "quote": "不可存储性，即服务能力不能像实物商品一样库存留存"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X052",
+  "type": "judge",
+  "stem": "2026年集团总体目标是“办人民满意的服务企业，创世界一流的服务标杆”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材中2026年集团总体目标即“办人民满意的服务企业，创世界一流的服务标杆”，题干引用准确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P152",
+   "quote": "办人民满意的服务企业，创世界一流的服务标杆"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X053",
+  "type": "judge",
+  "stem": "“七个即服务”中的七类服务范畴包括网络即服务、产品即服务、触点即服务等。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材明确七个即服务包括网络即服务、产品即服务、触点即服务、终端即服务、权益即服务、平台即服务、安全即服务。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P156",
+   "quote": "网络即服务、产品即服务、触点即服务、终端即服务、权益即服务、平台即服务、安全即服务"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X054",
+  "type": "judge",
+  "stem": "网络割接前的事前准备阶段共包括割接计划、方案制定、方案会审、割接审批、信息发布五项内容。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确割接前事前准备阶段包括制定割接计划、制定详细方案、方案会审、割接审批、信息发布五项。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "2.4",
+   "quote": "割接前的事前准备阶段包括5项"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X055",
+  "type": "judge",
+  "stem": "网络运行故障处理应遵循先查找原因、后恢复通信的核心思想。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确故障处理核心思想是先恢复通信、后查找原因，题干顺序颠倒，故错误。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（二）网络运行与故障管理",
+   "quote": "先恢复通信，后查找原因"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X056",
+  "type": "judge",
+  "stem": "影响家庭宽带业务的网络割接，应结合具体情况尽量避开0:00—1:00实施操作。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材规定割接窗口为0:00—5:00，影响家庭宽带业务的割接应尽量避开0:00—1:00，题干与原文一致。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（三）网络割接与维护规程",
+   "quote": "尽量避开0:00—1:00实施操作"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X057",
+  "type": "judge",
+  "stem": "所有资产的安全基线合规率必须达到92%以上，且须在资产安全平台报备并接入4A平台。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确所有资产须在资产安全平台报备、接入4A平台并完成定级备案，安全基线合规率须达92%以上。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（二）网络运行与故障管理",
+   "quote": "所有资产的安全基线合规率必须达到92%以上"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X058",
+  "type": "judge",
+  "stem": "《中国移动网络运行维护规程》共包含14章内容，是维护规程体系的总纲。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材指出该规程是整个维护规程体系的总纲，明确组织架构及总体职责，共包含14章内容。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（三）网络割接与维护规程",
+   "quote": "共包含14章内容"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X059",
+  "type": "judge",
+  "stem": "饮酒后驾驶机动车属于行政违法，可依法给予罚款、记分、暂扣或吊销驾驶证等行政处罚。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材明确饮酒驾驶机动车属于行政违法，处罚包括罚款、记分、暂扣或吊销驾驶证等行政处罚。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P297",
+   "quote": "饮酒驾驶机动车属于行政违法，依法给予罚款、记分、暂扣或吊销驾驶证等行政处罚"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X060",
+  "type": "judge",
+  "stem": "醉酒驾驶机动车只受到行政处罚，不会构成犯罪，也不会被追究刑事责任。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材指出醉酒驾驶机动车构成危险驾驶罪，依法追究刑事责任，并吊销驾驶证、法定期限内不得重新取得。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P297",
+   "quote": "醉酒驾驶机动车构成危险驾驶罪，依法追究刑事责任"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X061",
+  "type": "judge",
+  "stem": "提供格式条款的一方未履行提示或说明义务的，对方可主张有关条款不成为合同内容。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材规定提供格式条款一方应提示说明重大利害关系条款，未履行提示或说明义务的，对方可主张有关条款不成为合同内容。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P292",
+   "quote": "未履行提示或说明义务的，对方可主张有关条款不成为合同内容"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X062",
+  "type": "multiple",
+  "stem": "根据网络运行与故障管理要求，处理网络敏感数据操作时应当落实哪些措施？",
+  "options": [
+   {
+    "key": "A",
+    "text": "落实数据分类分级、内网处理、最小权限"
+   },
+   {
+    "key": "B",
+    "text": "实行一人操作、一人审核的双人审核机制"
+   },
+   {
+    "key": "C",
+    "text": "敏感数据操作无需审批即可执行"
+   },
+   {
+    "key": "D",
+    "text": "做到全程可追溯审计并按要求及时删除"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材要求敏感数据操作落实分类分级、内网处理、最小权限、双人审核、全程可追溯审计并及时删除，且须经安全审批，故C项错误。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（二）网络运行与故障管理",
+   "quote": "需落实数据分类分级、内网处理、最小权限、双人审核、全程可追溯审计，并按要求及时删除"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X063",
+  "type": "multiple",
+  "stem": "依据网络系统安全管控规定，对资产管理和生产运维的要求包括哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "所有资产必须在资产安全平台报备"
+   },
+   {
+    "key": "B",
+    "text": "资产接入4A平台并完成定级备案"
+   },
+   {
+    "key": "C",
+    "text": "生产运维可绕行4A平台以提高效率"
+   },
+   {
+    "key": "D",
+    "text": "所有资产的安全基线合规率必须达到92%以上"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确资产须在资产安全平台报备、接入4A平台并定级备案，安全基线合规率须达92%以上，且生产运维严禁绕行4A平台。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（二）网络运行与故障管理",
+   "quote": "所有资产的安全基线合规率必须达到92%以上"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X064",
+  "type": "multiple",
+  "stem": "网络割接前的事前准备阶段，需要完成的工作包括哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "制定割接计划并提出需求"
+   },
+   {
+    "key": "B",
+    "text": "制定包含13项核心要素的详细方案"
+   },
+   {
+    "key": "C",
+    "text": "割接完成后向客户补发通知"
+   },
+   {
+    "key": "D",
+    "text": "组织专业和厂家开展方案会审"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材列明割接前须制定割接计划、制定含13项核心要素的方案、组织方案会审、割接审批和信息发布，信息发布应在割接前完成。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "2.4",
+   "quote": "三是组织专业和厂家开展方案会审，审查风险点"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X065",
+  "type": "multiple",
+  "stem": "关于民事主体对外签订合同的合规注意事项，下列哪些做法是被禁止的？",
+  "options": [
+   {
+    "key": "A",
+    "text": "未经授权的县分公司以自身名义对外签订合同"
+   },
+   {
+    "key": "B",
+    "text": "公司内设部门以部门名义对外签约"
+   },
+   {
+    "key": "C",
+    "text": "合同性质的意向书、备忘录绕过合同系统仅走用印审批"
+   },
+   {
+    "key": "D",
+    "text": "经授权后以公司名义在合同系统内完成审批并签署合同"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材明确禁止县分公司未经授权以自身名义签约、内设部门以部门名义签约，以及意向书、备忘录绕过合同系统仅走用印审批；D项属于正常合规流程。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P294",
+   "quote": "未经授权，县分公司不得以自身名义对外签订合同"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X066",
+  "type": "multiple",
+  "stem": "关于饮酒驾驶与醉酒驾驶机动车的法律后果，下列说法正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "饮酒驾驶机动车属于行政违法，可给予罚款、记分、暂扣或吊销驾驶证等处罚"
+   },
+   {
+    "key": "B",
+    "text": "醉酒驾驶机动车构成危险驾驶罪，依法追究刑事责任"
+   },
+   {
+    "key": "C",
+    "text": "醉酒驾驶机动车只需缴纳罚款，不会被吊销驾驶证"
+   },
+   {
+    "key": "D",
+    "text": "造成重大交通事故的，还可能构成交通肇事罪等"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材指出酒驾属行政违法并给予行政处罚，醉驾构成危险驾驶罪并追究刑事责任、吊销驾驶证，造成重大事故还可能构成交通肇事罪；C项与素材相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P297",
+   "quote": "醉酒驾驶机动车构成危险驾驶罪，依法追究刑事责任"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X067",
+  "type": "multiple",
+  "stem": "根据赌博相关法律规定，关于赌博罪的认定与处罚，下列说法正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "赌博罪须以营利为目的"
+   },
+   {
+    "key": "B",
+    "text": "聚众赌博或者以赌博为业可构成赌博罪"
+   },
+   {
+    "key": "C",
+    "text": "构成赌博罪的可处三年以下有期徒刑、拘役或者管制，并处罚金"
+   },
+   {
+    "key": "D",
+    "text": "开设赌场与赌博罪系同一罪名，适用完全相同的规定"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材将赌博罪定义为以营利为目的聚众赌博或以赌博为业，并规定相应刑罚；同时明确开设赌场属于相关但独立规定的犯罪行为，故D项错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P306",
+   "quote": "赌博罪是指以营利为目的，聚众赌博或者以赌博为业的行为"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X068",
+  "type": "multiple",
+  "stem": "关于发文时对主送单位的规范要求，下列哪些表述符合公文行文规范？",
+  "options": [
+   {
+    "key": "A",
+    "text": "主送单位应是负责受理、办理该公文的单位"
+   },
+   {
+    "key": "B",
+    "text": "主送单位名称应准确、规范、明确"
+   },
+   {
+    "key": "C",
+    "text": "请示原则上只主送一个上级单位，不得多头主送"
+   },
+   {
+    "key": "D",
+    "text": "请示可以同时主送多个上级单位以便尽快批复"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "素材明确主送单位应是负责受理、办理该公文的单位，名称应准确规范明确；请示原则上只主送一个上级单位，不得多头主送，D与之相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P318",
+   "quote": "请示原则上只主送一个上级单位，不得多头主送，相关单位可抄送"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X069",
+  "type": "multiple",
+  "stem": "多个单位联合行文时，关于发文字号标明和联合署名顺序，下列哪些说法正确？",
+  "options": [
+   {
+    "key": "A",
+    "text": "只标明主办单位的发文字号"
+   },
+   {
+    "key": "B",
+    "text": "应标明所有联合行文单位的发文字号"
+   },
+   {
+    "key": "C",
+    "text": "联合署名顺序应与发文机关标志排列顺序一致"
+   },
+   {
+    "key": "D",
+    "text": "联合署名顺序应与发文字号排列顺序一致"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "answer_text": "AC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "素材指出多个单位联合行文时只标明主办单位的发文字号，联合署名顺序应与发文机关标志排列顺序一致，故B、D不符合。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P319",
+   "quote": "多个单位联合行文时，只标明主办单位的发文字号"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X070",
+  "type": "multiple",
+  "stem": "员工使用微信进行办公沟通时，下列哪些做法符合保密与信息安全要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "不得通过微信及微信群传递国家秘密、工作秘密、商业秘密或敏感信息"
+   },
+   {
+    "key": "B",
+    "text": "办公沟通时核对接收人和群成员，控制转发、截图和外传"
+   },
+   {
+    "key": "C",
+    "text": "确需传递敏感信息时改用公司批准的安全渠道"
+   },
+   {
+    "key": "D",
+    "text": "为方便协作，可将工作秘密文件转发至个人微信群保存"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材明确微信不得传递各类秘密和敏感信息，沟通须核对接收人并控制转发截图外传，确需传递应改用公司批准的安全渠道。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324",
+   "quote": "确需传递的应改用公司批准的安全渠道"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X071",
+  "type": "multiple",
+  "stem": "员工通过手机终端传输文件时，下列哪些做法符合要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "使用公司批准的安全应用和受控渠道传输文件"
+   },
+   {
+    "key": "B",
+    "text": "传输前确认文件密级、接收对象和最小知悉范围"
+   },
+   {
+    "key": "C",
+    "text": "传输完成后按规定清理本地缓存和副本"
+   },
+   {
+    "key": "D",
+    "text": "为节省时间，通过个人网盘或普通即时通讯工具传输工作文件"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材要求使用公司批准的安全应用和受控渠道，确认密级、接收对象与最小知悉范围，完成后清理本地缓存和副本。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324",
+   "quote": "传输完成后应按规定清理本地缓存和副本"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X072",
+  "type": "multiple",
+  "stem": "关于手机终端上敏感信息和涉密信息的处理，下列哪些说法符合规范要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "手机终端不得存储、处理国家秘密"
+   },
+   {
+    "key": "B",
+    "text": "敏感信息、工作秘密和商业秘密仅可在授权场景使用，并落实加密、权限控制、最短留存和及时删除"
+   },
+   {
+    "key": "C",
+    "text": "终端丢失、账号异常或疑似泄露时，应立即停用账号、远程处置并按流程报告"
+   },
+   {
+    "key": "D",
+    "text": "只要设置手机锁屏密码，就可以在手机终端上存储和处理国家秘密"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材规定手机终端不得存储、处理国家秘密，敏感及工作、商业秘密须授权使用并加密、控权、短留、及时删除，异常时停用账号、远程处置并报告。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324",
+   "quote": "手机终端不得存储、处理国家秘密"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X073",
+  "type": "multiple",
+  "stem": "根据廉洁从业要求，员工在抵制商业贿赂时，下列哪些行为是被明确禁止的？",
+  "options": [
+   {
+    "key": "A",
+    "text": "收受业务关联单位赠送的现金和有价证券"
+   },
+   {
+    "key": "B",
+    "text": "接受可能影响公正履职的宴请、旅游和娱乐活动"
+   },
+   {
+    "key": "C",
+    "text": "对难以拒收的财物私自留存不上交组织"
+   },
+   {
+    "key": "D",
+    "text": "按规定将难以拒收的财物及时上交组织"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确禁止收受业务关联单位财物、接受可能影响公正履职的宴请旅游娱乐，并要求难以拒收的财物及时上交，故D为正确做法而非禁止行为。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P237",
+   "quote": "难以拒收的财物应按规定及时上交组织"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X074",
+  "type": "multiple",
+  "stem": "关于“小鬼当家”现象，下列理解符合廉洁从业培训要求的有？",
+  "options": [
+   {
+    "key": "A",
+    "text": "指基层员工利用岗位或“小微权力”实施腐败、违纪违法"
+   },
+   {
+    "key": "B",
+    "text": "属于发生在群众身边、需要重点防范的廉洁风险"
+   },
+   {
+    "key": "C",
+    "text": "是领导干部在重大决策中滥用职权的一种表现形式"
+   },
+   {
+    "key": "D",
+    "text": "与基层岗位的“小微权力”运行密切相关"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材将“小鬼当家”界定为基层员工利用岗位或“小微权力”实施腐败违纪违法，A、D直接对应，B为其廉洁风险属性的合理理解，C将其归为领导干部重大决策滥权，明显不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P235",
+   "quote": "基层员工利用岗位或“小微权力”实施腐败、违纪违法"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X075",
+  "type": "multiple",
+  "stem": "关于党员干部从事微商行为及经商办企业报告要求，下列说法正确的有？",
+  "options": [
+   {
+    "key": "A",
+    "text": "党员干部不得违规从事微商、电商等营利活动"
+   },
+   {
+    "key": "B",
+    "text": "从事微商通常按从事营利活动认定"
+   },
+   {
+    "key": "C",
+    "text": "领导干部应如实报告本人及配偶、子女和其配偶经商办企业情况"
+   },
+   {
+    "key": "D",
+    "text": "党员干部利用业余时间从事微商无需任何限制"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确党员干部不得违规从事微商电商等营利活动，微商通常按营利活动认定，领导干部须如实报告相关经商办企业情况，D与上述规定相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P239",
+   "quote": "党员干部不得违规从事微商、电商等营利活动"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X077",
+  "type": "judge",
+  "stem": "多个单位联合行文时，应标明所有参与单位的发文字号，并按署名顺序逐一列出。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "联合行文只标明主办单位的发文字号，并非列出所有参与单位字号。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P319",
+   "quote": "多个单位联合行文时，只标明主办单位的发文字号"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X078",
+  "type": "judge",
+  "stem": "请示类文件办理中，特急件一般应在5个工作日内退回办理情况，急件为10个工作日。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "素材明确特急件一般5个工作日、急件一般10个工作日，普通件一般15个工作日。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324",
+   "quote": "特急件一般5个工作日、急件一般10个工作日、普通件一般15个工作日"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X079",
+  "type": "judge",
+  "stem": "在项目管理理念中，任何工作都可以采用项目化方式管理，明确目标、组织资源并控制工期与预算。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材指出凡事皆项目，任何工作都可用项目化方式管理，需明确目标、组织资源、控制工期与预算。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 27 行",
+   "quote": "凡事皆项目，一切皆可以项目化运作"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X080",
+  "type": "judge",
+  "stem": "沟通就是传递信息，不需要设定目标，也不需要达成共同协议。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材明确沟通是为设定目标传递信息、思想和情感并达成共同协议的过程，题干否认目标与协议，故错误。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 25 行",
+   "quote": "沟通是为了一个设定的目标，把信息、思想和情感在个人或群体间传递，并且达成共同协议的过程"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X081",
+  "type": "judge",
+  "stem": "沟通要素包括谁沟通、对谁沟通、沟通什么、怎么沟通以及通过什么渠道，共五个方面。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材列出沟通五要素：Who、Whom、What、How、Way，分别对应题干中的五个方面，表述一致。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 43 行",
+   "quote": "沟通要素是什么？"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X082",
+  "type": "judge",
+  "stem": "人体只要接触火线就一定会发生触电，这种说法是否符合安全用电常识？",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "接触火线未必触电，触电的本质是人体构成电流通路，需形成回路才会发生触电。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 51 行",
+   "quote": "接触火线未必触电（需形成回路）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X083",
+  "type": "judge",
+  "stem": "通电导线起火时，应先用水泼灭再作处理，这种做法是否正确？",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "通电导线起火绝不能用水扑救，应先断电，再使用干粉或二氧化碳灭火器灭火。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 51 行",
+   "quote": "通电导线起火绝不能用水扑救，应先断电再用干粉或二氧化碳灭火器"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X084",
+  "type": "judge",
+  "stem": "我国一般场所常用的安全电压额定值为工频36V，这一说法是否正确？",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "我国安全电压额定值等级为42V、36V、24V、12V、6V，一般场所常用36V。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 52 行",
+   "quote": "一般场所常用36V"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X085",
+  "type": "judge",
+  "stem": "机房内可以带入矿泉水，只要不洒在设备上就不会造成影响，这种说法是否正确？",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品，矿泉水属于禁止带入物品。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 53 行",
+   "quote": "机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X086",
+  "type": "multiple",
+  "stem": "在项目化运作与沟通表达培训中，关于“凡事皆项目”的理解，下列哪些表述符合规范观点？",
+  "options": [
+   {
+    "key": "A",
+    "text": "任何工作都可以采用项目化方式管理"
+   },
+   {
+    "key": "B",
+    "text": "项目化运作需要明确目标、组织资源、控制工期与预算"
+   },
+   {
+    "key": "C",
+    "text": "只有大型工程才能称为项目，日常事务不能项目化"
+   },
+   {
+    "key": "D",
+    "text": "项目化运作无需关注工期和预算，只需关注结果"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材提出“凡事皆项目，一切皆可以项目化运作”，并说明项目化管理需明确目标、组织资源、控制工期与预算，C、D两项与素材观点相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 27 行",
+   "quote": "凡事皆项目，一切皆可以项目化运作"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X087",
+  "type": "multiple",
+  "stem": "根据沟通要素的相关内容，一次完整沟通应包含下列哪些要素？",
+  "options": [
+   {
+    "key": "A",
+    "text": "Who（谁沟通）与Whom（对谁沟通）"
+   },
+   {
+    "key": "B",
+    "text": "What（沟通什么）"
+   },
+   {
+    "key": "C",
+    "text": "How（怎么沟通）与Way（通过什么渠道）"
+   },
+   {
+    "key": "D",
+    "text": "When（何时沟通）与Where（在哪沟通）"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材指出沟通要素为5W：Who、Whom、What、How、Way五项；D项中的When与Where不在素材所列沟通要素之内。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 43 行",
+   "quote": "沟通要素为5W：Who（谁沟通）、Whom（对谁沟通）、What（沟通什么）、How（怎么沟通）、Way（通过什么渠道）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X088",
+  "type": "multiple",
+  "stem": "关于理性宣传的特点，下列哪些描述正确？",
+  "options": [
+   {
+    "key": "A",
+    "text": "以事实为基础开展宣传"
+   },
+   {
+    "key": "B",
+    "text": "依靠科学分析和逻辑论证支撑观点"
+   },
+   {
+    "key": "C",
+    "text": "强调理性思考和客观证据"
+   },
+   {
+    "key": "D",
+    "text": "主要依靠情感渲染和主观臆断说服受众"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材明确理性宣传基于事实、科学分析、逻辑论证，强调理性思考和客观证据；D项的情感渲染与主观臆断与理性宣传的内涵相反。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 26 行",
+   "quote": "理性宣传：基于事实、科学分析、逻辑论证，强调理性思考和客观证据"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X089",
+  "type": "multiple",
+  "stem": "依据安全生产事故调查相关规定，事故调查组在调查过程中应当履行下列哪些职责？",
+  "options": [
+   {
+    "key": "A",
+    "text": "查明事故发生的原因、过程和人员伤亡、经济损失情况"
+   },
+   {
+    "key": "B",
+    "text": "确定事故责任者"
+   },
+   {
+    "key": "C",
+    "text": "提出事故处理意见和防范措施建议"
+   },
+   {
+    "key": "D",
+    "text": "代替司法机关直接追究事故责任者的刑事责任"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "事故调查组职责包括查明原因过程及损失、确定责任者、提出处理意见和防范措施建议、写出调查报告，不包括直接追究刑事责任。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 57 行",
+   "quote": "查明事故原因、过程及人员伤亡与经济损失；确定事故责任者；提出处理意见和防范措施建议"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X090",
+  "type": "multiple",
+  "stem": "关于安全用电，下列表述中符合触电原理和电气火灾处置要求的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "人体只要接触火线就一定会触电"
+   },
+   {
+    "key": "B",
+    "text": "发生触电时，人体构成电流的通路"
+   },
+   {
+    "key": "C",
+    "text": "通电导线起火时，应先断电再用干粉或二氧化碳灭火器扑救"
+   },
+   {
+    "key": "D",
+    "text": "只要站在绝缘板上就不会触电"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "answer_text": "BC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "触电的本质是人体构成电流通路，接触火线需形成回路才触电；通电导线起火应先断电再用干粉或二氧化碳灭火器。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 51 行",
+   "quote": "触电的本质是人体构成电流通路"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X091",
+  "type": "multiple",
+  "stem": "关于我国安全电压额定值及触电防范，下列说法中正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "我国安全电压额定值等级包括42V、36V、24V、12V、6V"
+   },
+   {
+    "key": "B",
+    "text": "我国安全电压的额定值是工频电压36V"
+   },
+   {
+    "key": "C",
+    "text": "一般场所常用的安全电压为36V"
+   },
+   {
+    "key": "D",
+    "text": "接触火线未必触电，因为还需要形成回路"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "我国安全电压额定值等级为42V、36V、24V、12V、6V，一般场所常用36V，题干对应36V；接触火线需形成回路才触电属S2内容。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 52 行",
+   "quote": "我国安全电压额定值等级为42V、36V、24V、12V、6V，一般场所常用36V"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X092",
+  "type": "multiple",
+  "stem": "某企业发生安全生产事故后成立调查组，下列属于事故调查组法定职责的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "查明事故发生的原因、过程和人员伤亡、经济损失情况"
+   },
+   {
+    "key": "B",
+    "text": "确定事故责任者"
+   },
+   {
+    "key": "C",
+    "text": "写出事故调查报告"
+   },
+   {
+    "key": "D",
+    "text": "负责事故现场的直接抢险救援指挥工作"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "事故调查组职责为查明原因过程及损失、确定责任者、提出处理意见和防范措施建议、写出事故调查报告，抢险救援指挥不在其列。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 57 行",
+   "quote": "确定事故责任者。 C.提出事故处理意见和防范措施建议 D.写出事故调查报告"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X093",
+  "type": "judge",
+  "stem": "中国移动公司文化理念的核心内涵包括核心价值理念「正德厚生，臻于至善」。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材明确列出核心价值理念为「正德厚生，臻于至善」，该表述与原文一致，故判断为正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P201、P208",
+   "quote": "核心价值理念“正德厚生，臻于至善”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X094",
+  "type": "judge",
+  "stem": "中国移动公司文化理念中的理念共识被表述为「协同高效、爱拼共赢」。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材中「协同高效、爱拼共赢」属于行为共识内容，而理念共识是「奋斗为本，担当先行」，故该表述错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P201、P208",
+   "quote": "理念共识“奋斗为本，担当先行”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X095",
+  "type": "judge",
+  "stem": "关于第三届「最美移动人」，参考资料明确分别列出了个人与集体的具体数量。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材仅明确第三届「最美移动人」为50名，未分别列出个人与集体数量，因此该说法错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P218",
+   "quote": "未分别列出个人与集体数量"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X096",
+  "type": "judge",
+  "stem": "根据三大主业产品型谱，宽带网络属于传统通信服务。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材明确列出传统通信服务包括移动通信、宽带网络、蜂窝物联和卫星互联，宽带网络在列，故该说法正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "传统通信服务包括移动通信、宽带网络、蜂窝物联和卫星互联。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X097",
+  "type": "judge",
+  "stem": "根据三大主业产品型谱，移动云应用被归入算力服务范畴。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材中算力服务包括数据中心、移动云和移动云应用，移动云应用属于算力服务而非其他类别，题干将其表述为被归入算力服务范畴与素材不符，故错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "算力服务包括数据中心、移动云和移动云应用。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X098",
+  "type": "judge",
+  "stem": "根据三大主业产品型谱，具身智能与数智电商均属于智能服务。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材列出智能服务包括数据算法、具身智能、数智文化、数智电商和行业数智服务，两者均在列，故说法正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "智能服务包括数据算法、具身智能、数智文化、数智电商和行业数智服务。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X099",
+  "type": "single",
+  "stem": "根据企业文化培训PPT资料，第三届“最美移动人”评选结果共评选出多少名？",
+  "options": [
+   {
+    "key": "A",
+    "text": "50 名"
+   },
+   {
+    "key": "B",
+    "text": "11 名"
+   },
+   {
+    "key": "C",
+    "text": "3 名"
+   },
+   {
+    "key": "D",
+    "text": "8 名"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材明确说明第三届“最美移动人”为 50 名，但未分别列出个人与集体数量，其余数字均无依据。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P218",
+   "quote": "参考资料仅明确第三届“最美移动人”为 50 名"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X100",
+  "type": "single",
+  "stem": "中国移动红色文化教育基地中，福建省共有多少家入选单位？",
+  "options": [
+   {
+    "key": "A",
+    "text": "3 家"
+   },
+   {
+    "key": "B",
+    "text": "11 家"
+   },
+   {
+    "key": "C",
+    "text": "5 家"
+   },
+   {
+    "key": "D",
+    "text": "7 家"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材指出福建有 3 家，分别是建宁红色无线电通信纪念馆、古田会议纪念馆、漳州东山谷文昌纪念馆。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P217",
+   "quote": "福建有 3 家"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X101",
+  "type": "single",
+  "stem": "中国移动的哪部作品曾获得国务院国资委宣传工作局表彰？",
+  "options": [
+   {
+    "key": "A",
+    "text": "《传习八闽》"
+   },
+   {
+    "key": "B",
+    "text": "《古田会议纪念馆》"
+   },
+   {
+    "key": "C",
+    "text": "《最美移动人》"
+   },
+   {
+    "key": "D",
+    "text": "《红色无线电通信》"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材记载《传习八闽》作品曾获得国务院国资委宣传工作局表彰，其他选项均为纪念馆或评选名称。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P223",
+   "quote": "《传习八闽》作品曾获得国务院国资委宣传工作局表彰"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X104",
+  "type": "multiple",
+  "stem": "公司主营业务按一级业务划分，包括下列哪些主业？",
+  "options": [
+   {
+    "key": "A",
+    "text": "通信服务"
+   },
+   {
+    "key": "B",
+    "text": "算力服务"
+   },
+   {
+    "key": "C",
+    "text": "智能服务"
+   },
+   {
+    "key": "D",
+    "text": "金融服务"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材明确主营业务收入按业务分为通信服务、算力服务和智能服务三大主业，金融服务不在其中。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "块1",
+   "quote": "公司主营业务收入按业务分为通信服务、算力服务和智能服务三大主业"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X105",
+  "type": "single",
+  "stem": "根据市场业务培训教材，以下哪项业务属于算力服务？",
+  "options": [
+   {
+    "key": "A",
+    "text": "移动云"
+   },
+   {
+    "key": "B",
+    "text": "数据算法"
+   },
+   {
+    "key": "C",
+    "text": "具身智能"
+   },
+   {
+    "key": "D",
+    "text": "行业数智服务"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材明确算力服务包括数据中心、移动云和移动云应用，其余选项均属于智能服务范畴。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "算力服务包括数据中心、移动云和移动云应用"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X106",
+  "type": "single",
+  "stem": "以下哪项业务不属于市场业务培训教材所列的算力服务范围？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据中心"
+   },
+   {
+    "key": "B",
+    "text": "移动云"
+   },
+   {
+    "key": "C",
+    "text": "移动云应用"
+   },
+   {
+    "key": "D",
+    "text": "数智电商"
+   }
+  ],
+  "answer": [
+   "D"
+  ],
+  "answer_text": "D",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "算力服务仅包括数据中心、移动云和移动云应用，数智电商属于智能服务所列内容。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "算力服务包括数据中心、移动云和移动云应用"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X107",
+  "type": "single",
+  "stem": "根据市场业务培训教材，以下哪项属于智能服务包含的业务？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据中心"
+   },
+   {
+    "key": "B",
+    "text": "移动云应用"
+   },
+   {
+    "key": "C",
+    "text": "数智文化"
+   },
+   {
+    "key": "D",
+    "text": "移动云"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "智能服务包括数据算法、具身智能、数智文化、数智电商和行业数智服务，数智文化在列。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "智能服务包括数据算法、具身智能、数智文化、数智电商和行业数智服务"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X108",
+  "type": "single",
+  "stem": "智能服务所包含的业务共有几类，下列哪项完整对应教材所列内容？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据算法、具身智能、数智文化、数智电商和行业数智服务"
+   },
+   {
+    "key": "B",
+    "text": "数据中心、移动云和移动云应用"
+   },
+   {
+    "key": "C",
+    "text": "数据中心、数据算法和数智电商"
+   },
+   {
+    "key": "D",
+    "text": "移动云、具身智能和数智文化"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "教材明确智能服务包括数据算法、具身智能、数智文化、数智电商和行业数智服务五类。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P120、P167–168",
+   "quote": "智能服务包括数据算法、具身智能、数智文化、数智电商和行业数智服务"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X109",
+  "type": "single",
+  "stem": "智能组网主要面向哪类客户，并提供家庭Wi-Fi一体化解决方案？",
+  "options": [
+   {
+    "key": "A",
+    "text": "政企客户"
+   },
+   {
+    "key": "B",
+    "text": "宽带客户"
+   },
+   {
+    "key": "C",
+    "text": "移动云客户"
+   },
+   {
+    "key": "D",
+    "text": "数智电商客户"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-market",
+  "tags": [
+   "market"
+  ],
+  "explanation": "素材指出智能组网主要面向宽带客户，提供“终端+服务+应用”一体化家庭Wi-Fi解决方案。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P122",
+   "quote": "智能组网主要面向宽带客户，提供“终端+服务+应用”一体化家庭Wi-Fi解决方案"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X110",
+  "type": "single",
+  "stem": "中国移动产品运营遵循的“铁三角”运营模式被概括为什么协同模式？",
+  "options": [
+   {
+    "key": "A",
+    "text": "管战建协同模式"
+   },
+   {
+    "key": "B",
+    "text": "营装维协同模式"
+   },
+   {
+    "key": "C",
+    "text": "省市县协同模式"
+   },
+   {
+    "key": "D",
+    "text": "研产销协同模式"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材明确写明产品运营遵循的“铁三角”运营模式是“管战建”协同模式，并分别对应集团管、省公司战、专业公司建。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "块1",
+   "quote": "产品运营遵循的“铁三角”运营模式是什么？答：“管战建”协同模式。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X111",
+  "type": "single",
+  "stem": "中国移动主营业务收入按业务划分的三大主业是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "通信服务、算力服务、智能服务"
+   },
+   {
+    "key": "B",
+    "text": "移动通信、宽带网络、卫星互联"
+   },
+   {
+    "key": "C",
+    "text": "数据中心、移动云、移动云应用"
+   },
+   {
+    "key": "D",
+    "text": "数据算法、具身智能、行业数智服务"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材指出主营业务收入按业务分为通信服务、算力服务和智能服务三大主业，其余选项均为三大主业下的具体业务。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "块1",
+   "quote": "公司主营业务收入按业务分为通信服务、算力服务和智能服务三大主业（一级业务）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X112",
+  "type": "single",
+  "stem": "FTTR业务采用主、从光猫的核心目的和主要卖点是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "将光纤延伸到每个房间，实现全光纤连接、全千兆覆盖、全屋无缝漫游"
+   },
+   {
+    "key": "B",
+    "text": "以路由器终端为载体，由工程师提供家庭Wi-Fi调测装维服务"
+   },
+   {
+    "key": "C",
+    "text": "面向银发群体提供健康、安全、娱乐融合的生活服务平台"
+   },
+   {
+    "key": "D",
+    "text": "面向工业互联网提供央企首个AI原生平台服务"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材说明FTTR采用主、从光猫将光纤延伸到每个房间，三大卖点为全光纤连接“快”、全千兆覆盖“爽”、全屋无缝漫游“稳”。",
+  "origin": "docs",
+  "source": {
+   "file": "一班复习资料(1).docx",
+   "locator": "块1",
+   "quote": "直接将光纤延伸到每个房间，将超干兆的Wi-F网络覆盖到家庭每个角落"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X113",
+  "type": "single",
+  "stem": "中国移动在工业互联网领域的自主产品品牌“移动天工”的定位是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "央企首个AI原生工业互联网平台"
+   },
+   {
+    "key": "B",
+    "text": "面向宽带客户的家庭Wi-Fi解决方案"
+   },
+   {
+    "key": "C",
+    "text": "面向银发群体的生活服务平台"
+   },
+   {
+    "key": "D",
+    "text": "面向家庭的全光纤组网业务"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材写明“移动天工”是中国移动在工业互联网领域的自主产品品牌，其定位为央企首个AI原生工业互联网平台。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "三、科创与 AI",
+   "quote": "其定位为央企首个AI原生工业互联网平台"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X114",
+  "type": "judge",
+  "stem": "中国移动统一大模型聚合调度平台的中文名称是“中国移动模型服务平台MoMA”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材S1明确给出该平台定义为“中国移动模型服务平台MoMA”，题干表述与原文一致。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（一）大模型与聚合调度平台",
+   "quote": "中国移动统一大模型聚合调度平台的定义，中英文的名称。答：中国移动模型服务平台MoMA"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X115",
+  "type": "judge",
+  "stem": "关于 Token 计费规则，1个中文汉字≈1.5个Token，1个英文单词≈1.3个Token。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材S1在计费规则中直接写明中文汉字与英文单词的Token换算比例，题干与原文完全吻合。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（一）大模型与聚合调度平台",
+   "quote": "计费规则：l个中文汉字≈1.5个Token；1个英文单词≈1.3个Token。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X116",
+  "type": "judge",
+  "stem": "全球主流大模型的底层架构完全统一，全部仅采用Transformer这一种架构。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材S3指出主流大模型底层架构并非单一、完全统一，只是绝大多数建立在Transformer架构之上。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（三）计算中心与架构",
+   "quote": "全球主流大模型的底层架构并非单一、完全统一的，但绝大多数都建立在Transformer架构之上"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X117",
+  "type": "single",
+  "stem": "关于人工智能、机器学习、深度学习与大语言模型的层级关系，下列表述正确的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "人工智能 > 机器学习 > 深度学习 > 大语言模型"
+   },
+   {
+    "key": "B",
+    "text": "机器学习 > 人工智能 > 深度学习 > 大语言模型"
+   },
+   {
+    "key": "C",
+    "text": "深度学习 > 人工智能 > 机器学习 > 大语言模型"
+   },
+   {
+    "key": "D",
+    "text": "大语言模型 > 深度学习 > 机器学习 > 人工智能"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材明确给出四者由大到小的层级包含关系为人工智能、机器学习、深度学习、大语言模型，其余选项均颠倒了这一顺序。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（二）层级关系",
+   "quote": "层级包含关系由大到小：人工智能 > 机器学习 > 深度学习 > 大语言模型"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X118",
+  "type": "single",
+  "stem": "关于全球运营商单体规模最大与单集群最大智算中心的分布，下列对应正确的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "单体规模最大在哈尔滨，单集群最大在呼和浩特"
+   },
+   {
+    "key": "B",
+    "text": "单体规模最大与单集群最大均在哈尔滨"
+   },
+   {
+    "key": "C",
+    "text": "单体规模最大在呼和浩特，单集群最大在哈尔滨"
+   },
+   {
+    "key": "D",
+    "text": "单体规模最大与单集群最大均在呼和浩特"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材指出全球运营商单体规模最大智算中心位于内蒙古呼和浩特，而单集群最大智算中心位于哈尔滨，两者不可混同。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（三）计算中心与架构",
+   "quote": "全球运营商单体规模最大智算中心（内蒙古呼和浩特）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X119",
+  "type": "single",
+  "stem": "按照 AI 能力分级，可代表用户采取行动的人工智能代理属于哪个层级？",
+  "options": [
+   {
+    "key": "A",
+    "text": "L1"
+   },
+   {
+    "key": "B",
+    "text": "L2"
+   },
+   {
+    "key": "C",
+    "text": "L3"
+   },
+   {
+    "key": "D",
+    "text": "L5"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材对各级定义中，L3被明确表述为可以代表用户采取行动的人工智能代理，L1为对话型、L2为博士级解题、L5为完成整个组织工作。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（四）AI智能体功能",
+   "quote": "L3：可以代表用户采取行动的人工智能代理。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X120",
+  "type": "multiple",
+  "stem": "关于中国移动统一大模型聚合调度平台及Token，下列说法正确的有？",
+  "options": [
+   {
+    "key": "A",
+    "text": "该平台的中文名称是中国移动模型服务平台，简称MoMA"
+   },
+   {
+    "key": "B",
+    "text": "Token是大模型处理文本的最小运算单元，被称为AI的“文字颗粒”"
+   },
+   {
+    "key": "C",
+    "text": "Token的计费规则中，1个中文汉字约等于1.5个Token"
+   },
+   {
+    "key": "D",
+    "text": "Token决定模型的训练数据来源，与计费和服务速度无关"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材S2明确平台名称为中国移动模型服务平台MoMA，并给出Token定义及汉字约1.5个Token的计费规则；D与素材中“服务计费与速度标尺”相矛盾。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（一）大模型与聚合调度平台",
+   "quote": "中国移动模型服务平台MoMA"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X121",
+  "type": "multiple",
+  "stem": "根据大模型标准训练流程，下列关于预训练、微调与RLHF阶段的描述正确的有？",
+  "options": [
+   {
+    "key": "A",
+    "text": "预训练利用海量无标注数据训练模型，使其掌握通用知识"
+   },
+   {
+    "key": "B",
+    "text": "微调利用少量标注数据进行专业训练，使通用模型适应特定领域任务"
+   },
+   {
+    "key": "C",
+    "text": "RLHF阶段通过人类反馈或对抗数据，使模型成为可落地的行业大模型"
+   },
+   {
+    "key": "D",
+    "text": "微调阶段主要使用海量无标注数据，目标是让模型掌握通用知识"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材S2列出训练三阶段：预训练用海量无标注数据形成通用大模型，微调用少量标注数据形成行业大模型，RLHF使其可落地；D混淆了预训练与微调的数据和目的。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（一）大模型与聚合调度平台",
+   "quote": "预训练、微调、人工反馈强化学习（RLHF）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X122",
+  "type": "multiple",
+  "stem": "关于人工智能、机器学习、深度学习与大语言模型的关系及机器学习与深度学习区别，正确的有？",
+  "options": [
+   {
+    "key": "A",
+    "text": "层级包含关系由大到小为：人工智能 > 机器学习 > 深度学习 > 大语言模型"
+   },
+   {
+    "key": "B",
+    "text": "机器学习依赖人工提取特征，适合结构化简单任务"
+   },
+   {
+    "key": "C",
+    "text": "深度学习需要GPU、TPU这类高性能算力资源"
+   },
+   {
+    "key": "D",
+    "text": "机器学习需要百万级以上海量数据，对噪声数据容忍度更高"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai-ict",
+  "tags": [
+   "ai-ict"
+  ],
+  "explanation": "素材S3明确层级包含关系及机器学习依赖人工提取特征、深度学习需GPU/TPU；D描述的是深度学习的数据需求，与机器学习特点相反。",
+  "origin": "docs",
+  "source": {
+   "file": "政企部分.docx",
+   "locator": "（二）层级关系",
+   "quote": "人工智能 > 机器学习 > 深度学习 > 大语言模型"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X123",
+  "type": "multiple",
+  "stem": "大模型在行业落地中，属于典型政企场景的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "AI 名片"
+   },
+   {
+    "key": "B",
+    "text": "AIGC 电商"
+   },
+   {
+    "key": "C",
+    "text": "数字人"
+   },
+   {
+    "key": "D",
+    "text": "个人家庭宽带装维"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材列出的典型政企场景包括 AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台；D 项不在其中，属于明显错误干扰项。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P452-P455",
+   "quote": "AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X124",
+  "type": "multiple",
+  "stem": "面向政务、金融等场景时，对数据的要求包括下列哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据应当加密"
+   },
+   {
+    "key": "B",
+    "text": "数据应当脱敏"
+   },
+   {
+    "key": "C",
+    "text": "确保敏感数据不出域"
+   },
+   {
+    "key": "D",
+    "text": "敏感数据可自由跨域共享以提升效率"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材要求数据加密、脱敏，并确保敏感数据不出域；D 项与“敏感数据不出域”直接相悖，为错误干扰项。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "数据应当加密、脱敏，并确保敏感数据不出域"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X125",
+  "type": "judge",
+  "stem": "大模型在行业落地中，震泽平台属于典型政企场景之一。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确将震泽平台列入大模型行业落地的典型政企场景清单，与AI名片、数字人等并列。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P452-P455",
+   "quote": "典型政企场景包括：AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X126",
+  "type": "judge",
+  "stem": "面向政务、金融等场景时，敏感数据可以经过审批后流出域外处理。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材要求数据加密、脱敏并确保敏感数据不出域，不存在审批后流出的例外，故该说法错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "数据应当加密、脱敏，并确保敏感数据不出域。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X128",
+  "type": "judge",
+  "stem": "政企场景专属模型部署时，算力资源可与其它业务共享混用，无需隔离。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确要求做好算力资源隔离，共享混用的说法与之相悖，因此判断为错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "并做好算力资源隔离。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X129",
+  "type": "multiple",
+  "stem": "中国移动公司文化理念的核心内涵中，属于理念共识和行为共识的表述有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "奋斗为本，担当先行"
+   },
+   {
+    "key": "B",
+    "text": "协同高效、爱拼共赢、敬业有为、敢为人先"
+   },
+   {
+    "key": "C",
+    "text": "正德厚生，臻于至善"
+   },
+   {
+    "key": "D",
+    "text": "客户为根，服务为本"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材明确理念共识为“奋斗为本，担当先行”，行为共识为“协同高效、爱拼共赢、敬业有为、敢为人先”；C是核心价值理念，D不在素材中。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P201、P208",
+   "quote": "理念共识“奋斗为本，担当先行”；行为共识“协同高效、爱拼共赢、敬业有为、敢为人先”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X130",
+  "type": "multiple",
+  "stem": "关于中国移动企业文化的概念，下列哪些表述符合定义？",
+  "options": [
+   {
+    "key": "A",
+    "text": "是企业在长期经营实践中所凝结起来的一种文化氛围、企业精神、经营理念"
+   },
+   {
+    "key": "B",
+    "text": "体现在企业全体员工所共有的价值观念、道德规范和行为方式"
+   },
+   {
+    "key": "C",
+    "text": "企业文化是一把手工程，是着力塑造的有利于企业发展的文化"
+   },
+   {
+    "key": "D",
+    "text": "是企业短期经营活动中自发形成的员工个人习惯"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "A、B对应基础概念定义，C对应核心内涵中“一把手工程”的表述；D中“短期”“自发”“个人习惯”与素材长期经营实践和全体员工共有相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "七、党建与企业文化",
+   "quote": "是一个企业在长期经营实践中所凝结起来的一种文化氛围、企业精神、经营理念"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X131",
+  "type": "multiple",
+  "stem": "关于中国移动“最美移动人”评选数量，下列判断正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "参考资料仅明确第三届“最美移动人”为50名"
+   },
+   {
+    "key": "B",
+    "text": "素材未分别列出个人与集体的具体数量"
+   },
+   {
+    "key": "C",
+    "text": "素材明确第三届个人和集体各为50名"
+   },
+   {
+    "key": "D",
+    "text": "素材明确第三届“最美移动人”个人数量多于集体数量"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-culture",
+  "tags": [
+   "culture"
+  ],
+  "explanation": "素材说明参考资料仅明确第三届“最美移动人”为50名，未分别列出个人与集体数量；C、D均属于素材之外的推断。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P218",
+   "quote": "参考资料仅明确第三届“最美移动人”为 50 名，未分别列出个人与集体数量"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X132",
+  "type": "multiple",
+  "stem": "中国移动在新兴领域部署方向中，下列哪些属于其布局范围？",
+  "options": [
+   {
+    "key": "A",
+    "text": "工业互联网"
+   },
+   {
+    "key": "B",
+    "text": "具身智能"
+   },
+   {
+    "key": "C",
+    "text": "低空智联网"
+   },
+   {
+    "key": "D",
+    "text": "传统燃油汽车制造"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材S1明确列出新兴领域部署方向包括工业互联网、具身智能、低空智联网等，传统燃油汽车制造不在其中。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P104–108（待确认）",
+   "quote": "新兴领域部署方向包括工业互联网、具身智能、低空智联网"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X133",
+  "type": "multiple",
+  "stem": "关于我国自主提出的国际标准 TD-SCDMA，下列表述正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "从3G时代起自主提出"
+   },
+   {
+    "key": "B",
+    "text": "全称为时分同步码分多址"
+   },
+   {
+    "key": "C",
+    "text": "属于我国自主提出的国际标准"
+   },
+   {
+    "key": "D",
+    "text": "是4G时代提出的国际标准"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材S2指出我国从3G时代起自主提出的国际标准是TD-SCDMA（时分同步码分多址），并非4G时代提出。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "三、科创与 AI",
+   "quote": "我国从 3G 时代起自主提出的国际标准是 TD-SCDMA"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X134",
+  "type": "multiple",
+  "stem": "下列哪些活动属于研发性质的研究或开发活动？",
+  "options": [
+   {
+    "key": "A",
+    "text": "技术优化方案研究"
+   },
+   {
+    "key": "B",
+    "text": "新技术验证"
+   },
+   {
+    "key": "C",
+    "text": "应用软件开发"
+   },
+   {
+    "key": "D",
+    "text": "日常行政考勤管理"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材S3将技术优化方案研究、新技术验证列为研究活动，应用软件开发列为开发活动，日常行政考勤管理不属于研发活动。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P110",
+   "quote": "研究活动如技术优化方案研究、新技术验证"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X135",
+  "type": "single",
+  "stem": "面向政务、金融等场景使用专属模型时，对模型本身和部署方式提出了什么要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "采用机密模型，支持私有化部署，并做好算力资源隔离"
+   },
+   {
+    "key": "B",
+    "text": "采用开源模型，仅支持公有云部署，并共享算力资源"
+   },
+   {
+    "key": "C",
+    "text": "采用通用模型，仅支持混合云部署，并统一调度算力"
+   },
+   {
+    "key": "D",
+    "text": "采用轻量模型，支持本地推理，并集中管理算力资源"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确政务、金融等场景要求采用机密模型、支持私有化部署并做好算力资源隔离，其余选项均与原文不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "采用机密模型，支持私有化部署，并做好算力资源隔离。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X137",
+  "type": "single",
+  "stem": "在大模型行业落地中，下列哪一组属于典型的政企场景？",
+  "options": [
+   {
+    "key": "A",
+    "text": "AI 名片、AIGC 电商、AIGC 广告、数字人"
+   },
+   {
+    "key": "B",
+    "text": "智能家居、自动驾驶、手机游戏、在线音乐"
+   },
+   {
+    "key": "C",
+    "text": "个人网盘、社交聊天、短视频娱乐、外卖配送"
+   },
+   {
+    "key": "D",
+    "text": "网页搜索、邮件收发、电子表格、即时通讯"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材列举的典型政企场景包括 AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台，A 项均在其中。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P452-P455",
+   "quote": "典型政企场景包括：AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X138",
+  "type": "judge",
+  "stem": "按 5G-A 目标能力口径，其上行峰值速率为 10 Gbps、下行峰值速率为 1 Gbps。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材给出的 5G-A 目标能力口径为下行峰值 10 Gbps、上行峰值 1 Gbps，题干将上下行速率对调，故错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P91",
+   "quote": "下行峰值速率 10 Gbps、上行峰值速率 1 Gbps"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X139",
+  "type": "judge",
+  "stem": "当前 5G 网络中，700M 的覆盖范围包括城区、县城、乡镇和部分农村。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材明确列出 700M 覆盖范围为城区、县城、乡镇、部分农村，与题干表述一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P44",
+   "quote": "700M 覆盖范围：城区、县城、乡镇、部分农村"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X140",
+  "type": "judge",
+  "stem": "相较于 5G，6G 将增加或强化沉浸实时、通感一体、天地一体等六个功能方向。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-network",
+  "tags": [
+   "network"
+  ],
+  "explanation": "素材指出 6G 相较 5G 增加或强化沉浸实时、通感一体、天地一体、海量通信、超高可靠低时延、通智一体六个方向。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P97",
+   "quote": "6G 将增加或强化六个方向：沉浸实时、通感一体、天地一体"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X141",
+  "type": "single",
+  "stem": "面向政务、金融等场景时，对数据提出的要求是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据应当加密、脱敏，并确保敏感数据不出域"
+   },
+   {
+    "key": "B",
+    "text": "数据应当公开共享，并确保全部数据跨域流通"
+   },
+   {
+    "key": "C",
+    "text": "数据只需备份，无需加密和脱敏处理"
+   },
+   {
+    "key": "D",
+    "text": "数据应当集中存储于公有云并对外开放"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "政务、金融场景对数据的要求是加密、脱敏，且敏感数据不出域，其余选项均与这一要求相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "数据应当加密、脱敏，并确保敏感数据不出域"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X143",
+  "type": "single",
+  "stem": "人工智能、机器学习、深度学习与大语言模型之间的层级关系是怎样的？",
+  "options": [
+   {
+    "key": "A",
+    "text": "机器学习 ＞ 人工智能 ＞ 深度学习 ＞ 大语言模型"
+   },
+   {
+    "key": "B",
+    "text": "人工智能 ＞ 大语言模型 ＞ 机器学习 ＞ 深度学习"
+   },
+   {
+    "key": "C",
+    "text": "人工智能 ＞ 机器学习 ＞ 深度学习 ＞ 大语言模型"
+   },
+   {
+    "key": "D",
+    "text": "深度学习 ＞ 人工智能 ＞ 机器学习 ＞ 大语言模型"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确给出层级为人工智能大于机器学习、机器学习大于深度学习、深度学习大于大语言模型。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "人工智能（AI） ＞ 机器学习（ML） ＞ 深度学习（DL） ＞ 大语言模型（LLM）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X144",
+  "type": "single",
+  "stem": "在人工智能的层级体系中，深度学习处于什么位置？",
+  "options": [
+   {
+    "key": "A",
+    "text": "它是机器学习的高级分支，以多层神经网络自动学习特征"
+   },
+   {
+    "key": "B",
+    "text": "它是人工智能的广义领域，涵盖所有技术方向"
+   },
+   {
+    "key": "C",
+    "text": "它是大语言模型的下级分支，由语言模型衍生而来"
+   },
+   {
+    "key": "D",
+    "text": "它与机器学习并列，不属于机器学习的范畴"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材指出深度学习是机器学习的高级分支，以多层神经网络自动学习特征，其余选项均与其定位不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "深度学习是机器学习的高级分支，以多层神经网络自动学习特征"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X145",
+  "type": "single",
+  "stem": "大语言模型通常基于什么结构并使用海量文本训练？",
+  "options": [
+   {
+    "key": "A",
+    "text": "基于卷积神经网络并使用少量标注文本训练"
+   },
+   {
+    "key": "B",
+    "text": "基于 Transformer 并使用海量文本训练"
+   },
+   {
+    "key": "C",
+    "text": "基于决策树并使用结构化数据训练"
+   },
+   {
+    "key": "D",
+    "text": "基于循环规则系统并使用人工规则训练"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材说明大语言模型是深度学习的具体产物，通常基于 Transformer 并使用海量文本训练。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "通常基于 Transformer 并使用海量文本训练"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X146",
+  "type": "multiple",
+  "stem": "家庭宽带业务网络割接的时间安排，符合规程要求的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "割接操作时间窗口为0:00—5:00"
+   },
+   {
+    "key": "B",
+    "text": "割接回退应在6:00之前完成"
+   },
+   {
+    "key": "C",
+    "text": "影响家庭宽带业务的割接应尽量避开0:00—1:00"
+   },
+   {
+    "key": "D",
+    "text": "割接应安排在业务高峰期以提高效率"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "规程明确割接窗口为0:00—5:00、回退须在6:00前完成，影响家宽的割接尽量避开0:00—1:00，割接应选业务闲时而非高峰期。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（三）网络割接与维护规程",
+   "quote": "割接操作时间窗口为0:00—5:00，割接回退应在6:00之前完成"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X147",
+  "type": "multiple",
+  "stem": "网络割接前的事前准备阶段包括下列哪些工作？",
+  "options": [
+   {
+    "key": "A",
+    "text": "制定割接计划并提出需求"
+   },
+   {
+    "key": "B",
+    "text": "制定详细方案并组织方案会审"
+   },
+   {
+    "key": "C",
+    "text": "按等级提交相应级别领导审批"
+   },
+   {
+    "key": "D",
+    "text": "割接完成后统一向客户补偿"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "事前准备包括制定割接计划、制定详细方案、方案会审、割接审批和信息发布五项，客户补偿不在其中。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（三）网络割接与维护规程",
+   "quote": "割接前的事前准备阶段包括5项"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X148",
+  "type": "multiple",
+  "stem": "关于网络运行维护规程体系，下列说法正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "《中国移动网络运行维护规程》是整个维护规程体系的总纲"
+   },
+   {
+    "key": "B",
+    "text": "该规程共包含14章内容"
+   },
+   {
+    "key": "C",
+    "text": "体系共分五层，第五层为网络运行维护细则类"
+   },
+   {
+    "key": "D",
+    "text": "体系第二层为纵向制度43个"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "规程为体系总纲且共14章，体系分五层、第五层为细则类；第二层是横向制度31个，纵向制度43个属第三层。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（三）网络割接与维护规程",
+   "quote": "体系共分五层"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X149",
+  "type": "judge",
+  "stem": "网络运行故障从高到低分为总部重大故障、总部重要故障、省内重要故障、省内严重故障、省内一般故障共5个等级。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确网络运行故障从高到低分为5个等级，且等级名称与题干完全一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "一、网络条线",
+   "quote": "网络运行故障从高到低分为5个等级"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X150",
+  "type": "judge",
+  "stem": "家庭宽带业务网络割接的操作时间窗口为0:00—5:00，割接回退应在6:00之前完成。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材规定割接操作时间窗口为0:00—5:00，且割接回退应在6:00之前完成，题干表述与之一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "一、网络条线",
+   "quote": "割接操作时间窗口为0:00—5:00，割接回退应在6:00之前完成"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X151",
+  "type": "judge",
+  "stem": "故障处理的核心思想是“先查找原因，后恢复通信”，总体原则概括为“三个第一、四个先后、五个及时”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确核心思想是“先恢复通信，后查找原因”，题干将先后顺序颠倒，故错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "一、网络条线",
+   "quote": "故障处理的核心思想是“先恢复通信，后查找原因”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X152",
+  "type": "single",
+  "stem": "我国从3G时代起自主提出的国际标准是下列哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "TD-SCDMA（时分同步码分多址）"
+   },
+   {
+    "key": "B",
+    "text": "WCDMA（宽带码分多址）"
+   },
+   {
+    "key": "C",
+    "text": "CDMA2000（码分多址2000）"
+   },
+   {
+    "key": "D",
+    "text": "GSM（全球移动通信系统）"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材明确指出我国从3G时代起自主提出的国际标准是TD-SCDMA，其余选项均为其他国家主导的标准，与自主提出的表述不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "三、科创与 AI",
+   "quote": "我国从 3G 时代起自主提出的国际标准是 TD-SCDMA（时分同步码分多址）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X153",
+  "type": "single",
+  "stem": "下列哪项活动属于研发性质场景中的研究活动？",
+  "options": [
+   {
+    "key": "A",
+    "text": "技术优化方案研究"
+   },
+   {
+    "key": "B",
+    "text": "应用软件开发"
+   },
+   {
+    "key": "C",
+    "text": "硬件产品开发"
+   },
+   {
+    "key": "D",
+    "text": "产品销售推广"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材将技术优化方案研究、新技术验证归为研究活动，而应用软件开发、硬件产品开发属于开发活动，销售推广不在研发场景之列。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P110",
+   "quote": "研究活动如技术优化方案研究、新技术验证"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X154",
+  "type": "single",
+  "stem": "根据研发创新载体的概念，创新载体被定位为什么样的抓手？",
+  "options": [
+   {
+    "key": "A",
+    "text": "强化企业创新主体地位、拓展区域产业合作的有形抓手"
+   },
+   {
+    "key": "B",
+    "text": "降低企业生产成本、扩大市场份额的无形抓手"
+   },
+   {
+    "key": "C",
+    "text": "增加企业税收负担、限制区域合作的行政抓手"
+   },
+   {
+    "key": "D",
+    "text": "替代企业技术研发、取消对外合作的管理抓手"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材明确创新载体是强化企业创新主体地位、拓展区域产业合作的有形抓手，其他选项均与原文定位相反或凭空添加内容。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P110",
+   "quote": "创新载体是强化企业创新主体地位，拓展区域产业合作的“有形”抓手"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X155",
+  "type": "single",
+  "stem": "创新载体在对外合作中被描述为对外合作语系的什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "有效切入"
+   },
+   {
+    "key": "B",
+    "text": "唯一标准"
+   },
+   {
+    "key": "C",
+    "text": "最终结论"
+   },
+   {
+    "key": "D",
+    "text": "次要补充"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ai",
+  "tags": [
+   "ai"
+  ],
+  "explanation": "素材指出创新载体是对外合作语系对齐的有效切入，其余选项均未在素材中出现，属于明显错误的干扰表述。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P110",
+   "quote": "是对外合作语系对齐的“有效”切入"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X156",
+  "type": "single",
+  "stem": "网络运行故障处理的核心思想是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "先查找原因，后恢复通信"
+   },
+   {
+    "key": "B",
+    "text": "先恢复通信，后查找原因"
+   },
+   {
+    "key": "C",
+    "text": "先抢修设备，后通知客户"
+   },
+   {
+    "key": "D",
+    "text": "先分析告警，后派发工单"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确故障处理核心思想为“先恢复通信，后查找原因”，其余选项均与这一顺序或表述不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "一、网络条线",
+   "quote": "故障处理的核心思想是“先恢复通信，后查找原因”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X157",
+  "type": "single",
+  "stem": "故障处理总体原则中的“四个先后”不包括下列哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "先抢通后抢修"
+   },
+   {
+    "key": "B",
+    "text": "先高等级后低等级"
+   },
+   {
+    "key": "C",
+    "text": "先接入层后核心层"
+   },
+   {
+    "key": "D",
+    "text": "先重要业务后一般业务"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "“四个先后”要求先核心层后接入层，C项将其颠倒；A、B、D均为素材中列出的原顺序。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "一、网络条线",
+   "quote": "先核心层后接入层"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X158",
+  "type": "single",
+  "stem": "按照网络系统安全管控规定，所有资产的安全基线合规率必须达到多少以上？",
+  "options": [
+   {
+    "key": "A",
+    "text": "80%"
+   },
+   {
+    "key": "B",
+    "text": "85%"
+   },
+   {
+    "key": "C",
+    "text": "90%"
+   },
+   {
+    "key": "D",
+    "text": "92%"
+   }
+  ],
+  "answer": [
+   "D"
+  ],
+  "answer_text": "D",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确所有资产的安全基线合规率必须达到92%以上，其余数值均低于规定要求。",
+  "origin": "docs",
+  "source": {
+   "file": "网络部分.docx",
+   "locator": "（二）网络运行与故障管理",
+   "quote": "所有资产的安全基线合规率必须达到92%以上"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X159",
+  "type": "judge",
+  "stem": "中国移动“三个一”服务中的“一套”服务承诺，其内容是持续维护客户权益。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "依据素材，“一套”服务承诺即持续维护客户权益，题干表述与原文一致，故判断为正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P163",
+   "quote": "“一套”服务承诺：持续维护客户权益"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X160",
+  "type": "judge",
+  "stem": "中国移动“一个”服务监督平台的作用是公开响应客户监督。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材明确“一个”服务监督平台为公开响应客户监督，题干与其表述相符，因此正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P163",
+   "quote": "“一个”服务监督平台：公开响应客户监督"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X161",
+  "type": "judge",
+  "stem": "投诉达到相应次数后，只会进行投诉升级报备，不会生成工单。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材指出投诉达到相应次数后会生成工单，并进行投诉升级报备，题干否定生成工单，故错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "未知（旧文档）",
+   "quote": "投诉达到相应次数后会生成工单，并进行投诉升级报备"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X162",
+  "type": "judge",
+  "stem": "中国移动的核心服务理念是“客户为根，服务为本”。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材直接给出中国移动的核心服务理念为“客户为根，服务为本”，题干与原文一致，故正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P152",
+   "quote": "中国移动的核心服务理念是“客户为根，服务为本”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X163",
+  "type": "multiple",
+  "stem": "中国移动集团公司提出的服务核心理念与总体目标包括哪些内容？",
+  "options": [
+   {
+    "key": "A",
+    "text": "核心理念是“客户为根，服务为本”"
+   },
+   {
+    "key": "B",
+    "text": "总体目标是“办人民满意的服务企业，创世界一流的服务标杆”"
+   },
+   {
+    "key": "C",
+    "text": "核心理念是“技术领先，规模优先”"
+   },
+   {
+    "key": "D",
+    "text": "总体目标是“追求利润最大化，实现股东回报第一”"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材明确核心理念为“客户为根，服务为本”，总体目标为“办人民满意的服务企业，创世界一流的服务标杆”，其余两项与原文不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P152；另参见P155。",
+   "quote": "核心理念：客户为根，服务为本"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X164",
+  "type": "multiple",
+  "stem": "中国移动“三个一”服务举措具体包含哪几项内容？",
+  "options": [
+   {
+    "key": "A",
+    "text": "“一套”服务承诺：持续维护客户权益"
+   },
+   {
+    "key": "B",
+    "text": "“一个”服务监督平台：公开响应客户监督"
+   },
+   {
+    "key": "C",
+    "text": "“一个”大服务体系：着力提升客户体验"
+   },
+   {
+    "key": "D",
+    "text": "“一套”考核机制：按月排名通报分公司"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材中“三个一”分别指一套服务承诺、一个服务监督平台、一个大服务体系，D项考核机制并非“三个一”内容。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P163",
+   "quote": "“一套”服务承诺：持续维护客户权益；“一个”服务监督平台：公开响应客户监督；“一个”大服务体系：着力提升客户体验。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X165",
+  "type": "multiple",
+  "stem": "关于投诉达到相应次数后的处理结果，下列描述符合服务规范要求的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "投诉达到相应次数后会生成工单"
+   },
+   {
+    "key": "B",
+    "text": "投诉达到相应次数后会进行投诉升级报备"
+   },
+   {
+    "key": "C",
+    "text": "投诉达到相应次数后可直接关闭客户投诉不予受理"
+   },
+   {
+    "key": "D",
+    "text": "投诉达到相应次数后仅作口头提醒，不生成任何记录"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材指出投诉达到相应次数后会生成工单并进行投诉升级报备，C、D两项的处理方式与规范要求明显相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "未知（旧文档）",
+   "quote": "投诉达到相应次数后会生成工单，并进行投诉升级报备。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X166",
+  "type": "single",
+  "stem": "部门内会签的办理时限一般不超过多少个工作日？",
+  "options": [
+   {
+    "key": "A",
+    "text": "3个工作日"
+   },
+   {
+    "key": "B",
+    "text": "5个工作日"
+   },
+   {
+    "key": "C",
+    "text": "7个工作日"
+   },
+   {
+    "key": "D",
+    "text": "10个工作日"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材明确部门内会签时间一般不超过5个工作日，会签部门数量应根据实际工作需要合理确定。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "六、综合口：公文写作、保密与移动办公",
+   "quote": "部门内会签时间一般不超过5个工作日"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X167",
+  "type": "single",
+  "stem": "日常工作中制作和处理涉密文件时，应使用下列哪类设备？",
+  "options": [
+   {
+    "key": "A",
+    "text": "普通办公计算机和打印机"
+   },
+   {
+    "key": "B",
+    "text": "个人自带的笔记本电脑"
+   },
+   {
+    "key": "C",
+    "text": "涉密专用计算机、打印机等设备"
+   },
+   {
+    "key": "D",
+    "text": "连接互联网的公用终端"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材要求涉密文件应使用涉密专用计算机、打印机等设备制作和处理，严禁通过普通办公系统办理。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P317",
+   "quote": "使用涉密专用计算机、打印机等设备制作和处理"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X168",
+  "type": "single",
+  "stem": "使用智能手机进行日常办公时，下列做法符合要求的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "使用公司批准的终端、账号和应用"
+   },
+   {
+    "key": "B",
+    "text": "连接不可信网络以提高传输速度"
+   },
+   {
+    "key": "C",
+    "text": "擅自安装来源不明的软件"
+   },
+   {
+    "key": "D",
+    "text": "用手机制作、存储、处理国家秘密"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材要求智能手机办公应使用公司批准的终端、账号和应用，并设置强口令、锁屏和必要加密。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324",
+   "quote": "智能手机办公应使用公司批准的终端、账号和应用"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X169",
+  "type": "single",
+  "stem": "中国移动确立的核心服务理念，强调以客户为根本、以服务为宗旨，其准确表述是？",
+  "options": [
+   {
+    "key": "A",
+    "text": "客户为根，服务为本"
+   },
+   {
+    "key": "B",
+    "text": "客户为先，效益为本"
+   },
+   {
+    "key": "C",
+    "text": "服务为根，客户为本"
+   },
+   {
+    "key": "D",
+    "text": "质量为根，满意为本"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材S1明确中国移动的核心服务理念是“客户为根，服务为本”，其余选项均系改写或拼凑。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P152",
+   "quote": "中国移动的核心服务理念是“客户为根，服务为本”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X170",
+  "type": "single",
+  "stem": "2026年业务不知情定制治理的重点投诉类型，除互联网营销投诉外还包括哪一类？",
+  "options": [
+   {
+    "key": "A",
+    "text": "违规外呼投诉"
+   },
+   {
+    "key": "B",
+    "text": "资费争议投诉"
+   },
+   {
+    "key": "C",
+    "text": "网络覆盖投诉"
+   },
+   {
+    "key": "D",
+    "text": "终端质量投诉"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "S2指出治理重点是互联网营销投诉和违规外呼投诉两类，其他投诉类型未在素材中列为治理重点。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P163",
+   "quote": "2026年业务不知情定制治理重点是互联网营销投诉和违规外呼投诉"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X171",
+  "type": "single",
+  "stem": "服务递进式四级管控机制中，位于“运营通报”之后、“服务督办”之前的环节是？",
+  "options": [
+   {
+    "key": "A",
+    "text": "优化督促"
+   },
+   {
+    "key": "B",
+    "text": "整改约谈"
+   },
+   {
+    "key": "C",
+    "text": "问责处罚"
+   },
+   {
+    "key": "D",
+    "text": "业务报批"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "S2给出四级顺序为运营通报→优化督促→服务督办→整改约谈，故运营通报之后为优化督促。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P155",
+   "quote": "运营通报 → 优化督促 → 服务督办 → 整改约谈"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X172",
+  "type": "single",
+  "stem": "家庭宽带业务网络割接时，割接回退应在什么时间之前完成？",
+  "options": [
+   {
+    "key": "A",
+    "text": "5:00之前"
+   },
+   {
+    "key": "B",
+    "text": "6:00之前"
+   },
+   {
+    "key": "C",
+    "text": "1:00之前"
+   },
+   {
+    "key": "D",
+    "text": "0:00之前"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确要求割接回退应在6:00之前完成，5:00是割接操作时间窗口的结束点，不能混淆。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "一、网络条线",
+   "quote": "割接回退应在6:00之前完成"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X173",
+  "type": "single",
+  "stem": "对于影响家庭宽带业务的割接，在时间安排上应尽量避开哪个时段？",
+  "options": [
+   {
+    "key": "A",
+    "text": "0:00—1:00"
+   },
+   {
+    "key": "B",
+    "text": "1:00—2:00"
+   },
+   {
+    "key": "C",
+    "text": "4:00—5:00"
+   },
+   {
+    "key": "D",
+    "text": "5:00—6:00"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材规定影响家庭宽带业务的割接应结合具体情况，尽量避开0:00—1:00实施操作，其余时段不在避开要求内。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "一、网络条线",
+   "quote": "尽量避开0:00—1:00实施操作"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X174",
+  "type": "single",
+  "stem": "故障处理的核心思想“先恢复通信，后查找原因”体现的总体原则是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "三个第一、四个先后、五个及时"
+   },
+   {
+    "key": "B",
+    "text": "先抢修后抢通、先低等级后高等级"
+   },
+   {
+    "key": "C",
+    "text": "先接入层后核心层、先一般业务后重要业务"
+   },
+   {
+    "key": "D",
+    "text": "先查找原因、后恢复通信"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材指出总体原则概括为“三个第一、四个先后、五个及时”，其余选项与“先恢复通信”思想及先后顺序相反。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "一、网络条线",
+   "quote": "总体原则概括为“三个第一、四个先后、五个及时”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X175",
+  "type": "single",
+  "stem": "网络割接前的事前准备阶段，在制定割接计划之后应开展哪项工作？",
+  "options": [
+   {
+    "key": "A",
+    "text": "向客户发布割接通知"
+   },
+   {
+    "key": "B",
+    "text": "制定详细方案"
+   },
+   {
+    "key": "C",
+    "text": "按等级提交领导审批"
+   },
+   {
+    "key": "D",
+    "text": "检查设备并备份数据"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材中事前准备5项的顺序为计划、方案制定、方案会审、割接审批、信息发布，计划之后是制定详细方案。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "2.4",
+   "quote": "一是制定割接计划，提出需求并制定计划；二是制定详细方案"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X176",
+  "type": "single",
+  "stem": "网络割接前组织专业和厂家开展方案会审，主要目的是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "审查风险点"
+   },
+   {
+    "key": "B",
+    "text": "备份设备数据"
+   },
+   {
+    "key": "C",
+    "text": "确认资源情况"
+   },
+   {
+    "key": "D",
+    "text": "发布割接通知"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-ops",
+  "tags": [
+   "ops"
+  ],
+  "explanation": "素材明确方案会审是组织专业和厂家开展、审查风险点；备份数据、确认资源属于正式实施前的检查事项。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "2.4",
+   "quote": "组织专业和厂家开展方案会审，审查风险点"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X177",
+  "type": "multiple",
+  "stem": "关于国家秘密解密时限的要求，下列做法符合规定的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "保密期限届满的，应按规定解密"
+   },
+   {
+    "key": "B",
+    "text": "保密事项在期限内因客观条件变化已无需保密的，应及时按程序提前解密"
+   },
+   {
+    "key": "C",
+    "text": "仍需保密的，应在期限届满前重新确定密级、期限和知悉范围"
+   },
+   {
+    "key": "D",
+    "text": "保密期限届满后一律自动转为工作秘密继续管理"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材明确期限届满应按规定解密、客观条件变化无需保密应提前解密、仍需保密应重新确定密级期限和知悉范围；D无依据。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "六、综合口：公文写作、保密与移动办公",
+   "quote": "保密期限届满应按规定解密；保密事项在期限内因客观条件变化已无需保密的，应及时按程序提前解密"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X178",
+  "type": "multiple",
+  "stem": "日常工作中处理涉密文件，下列做法符合保密要求的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "先科学界定密级、保密期限、发布层次和知悉范围，并在明显位置规范标注"
+   },
+   {
+    "key": "B",
+    "text": "使用涉密专用计算机、打印机等设备制作和处理涉密文件"
+   },
+   {
+    "key": "C",
+    "text": "为提高效率，可通过普通办公系统办理涉密文件"
+   },
+   {
+    "key": "D",
+    "text": "严禁通过普通办公系统办理涉密文件"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材要求先界定密级期限等并规范标注，使用涉密专用设备制作处理，严禁通过普通办公系统办理；C与素材相反。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P317",
+   "quote": "使用涉密专用计算机、打印机等设备制作和处理，严禁通过普通办公系统办理"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X179",
+  "type": "multiple",
+  "stem": "关于国家秘密和商业秘密的传递渠道，下列说法正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "国家秘密应通过机要交通、邮政机要通信、机要文件交换站或指定机要人员传递"
+   },
+   {
+    "key": "B",
+    "text": "国家秘密可以通过普通快递和互联网渠道传递"
+   },
+   {
+    "key": "C",
+    "text": "商业秘密可通过OA邮箱、OA系统、公司自有即时通讯、公司文档共享平台或信网专用产品传输"
+   },
+   {
+    "key": "D",
+    "text": "商业秘密不得通过微信、微博、互联网文档平台或私人邮箱传递"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "answer_text": "ACD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-security",
+  "tags": [
+   "security"
+  ],
+  "explanation": "素材规定国家秘密走机要交通等指定渠道，严禁普通快递和互联网；商业秘密走公司批准系统渠道，不得用微信微博等；B与素材相反。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P317",
+   "quote": "国家秘密应通过机要交通、邮政机要通信、机要文件交换站或指定机要人员传递，严禁普通快递和互联网渠道"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X180",
+  "type": "judge",
+  "stem": "员工在公务活动之外接受供应商提供的宴请，只要不涉及金钱往来就不违反廉洁从业要求。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确要求不得在公务活动之外接受合作方提供的宴请，宴请本身即属禁止情形，与是否涉及金钱无关。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块4",
+   "quote": "不得在公务活动之外，接受其提供的宴请。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X181",
+  "type": "judge",
+  "stem": "直接参与合作方引入与评审决策的人员，如遇合作方项目团队中有持续交往的老同学，应及时报告或申请回避。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材规定参与合作方引入、采购及评审决策人员遇同学等关系且持续交往的，应及时报告或申请回避。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块4",
+   "quote": "如遇供应商或合作方项目团队中有与本大属同学、战友、原同事、同乡等关系且持续交往的，或其他有共同利益关系的人，应及时报告或申请回避。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X182",
+  "type": "judge",
+  "stem": "党员干部从事微商行为属于个人自由，不会被视同从事营利活动而受到禁止。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确指出党员干部从事微商行为是不允许的，将视同为从事营利活动，故该说法与规定相反。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块5",
+   "quote": "党员干部从事微商行为是不允许的，将视同为从事营利活动"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X183",
+  "type": "judge",
+  "stem": "某公司内设部门因业务需要，可以以部门名义对外签订合同。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确规定各公司内设部门不得以部门名义对外签订合同，因此该说法错误。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块3",
+   "quote": "各公司内设部门不得以部门名义对外签订合同"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X184",
+  "type": "judge",
+  "stem": "对格式条款有两种解释的，应当作出不利于提供格式条款一方的解释。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材指出对格式条款争议按常理解释，有两种解释时作出不利于提供方的解释，故说法正确。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块3",
+   "quote": "两种解释的，以做出不利于提供方的解释。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X185",
+  "type": "judge",
+  "stem": "业务接待用餐时，为体现诚意可以安排鱼翅、燕窝等高档菜肴。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材要求业务接待应安排家常菜，不得提供鱼翅、燕窝等高档菜肴，故该说法错误。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块3",
+   "quote": "应安排家常菜不得提供鱼翅、燕窝等高档菜肴"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X186",
+  "type": "judge",
+  "stem": "直接参与合作方引入、采购及评审的人员，遇供应商项目团队中有同乡关系且持续交往的，应及时报告或申请回避。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确列举同学、战友、原同事、同乡等关系且持续交往的，应及时报告或申请回避，故正确。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块4",
+   "quote": "应及时报告或申请回避。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X187",
+  "type": "judge",
+  "stem": "党员干部从事微商行为属于正当营利活动，公司对此不予禁止。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确指出党员干部从事微商行为是不允许的，视同为从事营利活动，故该说法错误。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块5",
+   "quote": "党员干部从事微商行为是不允许的，将视同为从事营利活动"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X188",
+  "type": "multiple",
+  "stem": "关于业务接待用餐管理，下列哪些做法符合要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "优先安排在公司餐厅或协议酒店用餐"
+   },
+   {
+    "key": "B",
+    "text": "用餐安排家常菜，不提供鱼翅、燕窝等高档菜肴"
+   },
+   {
+    "key": "C",
+    "text": "用公款购买香烟和高档酒水用于接待"
+   },
+   {
+    "key": "D",
+    "text": "使用野生保护动物制作的菜肴招待客人"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确业务接待应优先在公司餐厅或协议酒店，安排家常菜，不得提供高档菜肴和野生保护动物菜肴，不得用公款购买香烟和高档酒水。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块3",
+   "quote": "业务接待用餐应优先在公司餐厅或协议酒店，应安排家常菜不得提供鱼翅、燕窝等高档菜肴"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X189",
+  "type": "multiple",
+  "stem": "与合作方交往时下列哪些行为被明确禁止？",
+  "options": [
+   {
+    "key": "A",
+    "text": "在非公共场所与合作方谈业务"
+   },
+   {
+    "key": "B",
+    "text": "在公务活动之外接受合作方提供的宴请"
+   },
+   {
+    "key": "C",
+    "text": "接受合作方提供的打高尔夫球、旅游活动"
+   },
+   {
+    "key": "D",
+    "text": "在公务活动中正常开展业务沟通"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材规定不得在非公共场所谈业务，不得在公务活动之外接受宴请，不得接受打高尔夫球、旅游及其他消费活动，D项属正常公务行为。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块4",
+   "quote": "不得在非公共场所与其谈业务。不得在公务活动之外，接受其提供的宴请。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X190",
+  "type": "multiple",
+  "stem": "关于合同格式条款的法律规定，下列哪些表述正确？",
+  "options": [
+   {
+    "key": "A",
+    "text": "格式条款是当事人为重复使用而预先拟定、订立合同时未与对方协商的条款"
+   },
+   {
+    "key": "B",
+    "text": "提供方应采取合理方式提示对方注意免除或减轻其责任的条款"
+   },
+   {
+    "key": "C",
+    "text": "对格式条款有两种解释的，应作出不利于提供方的解释"
+   },
+   {
+    "key": "D",
+    "text": "提供方免除自身责任、加重对方责任的格式条款依然有效"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确格式条款定义、提供方说明义务及争议解释规则，并规定免除提供方责任、加重对方责任、排除对方权利的条款无效，故D错误。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块3",
+   "quote": "无效：提供格式条款的一方免除其责任，加重对方责任、排除对方权利的条款无效。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X191",
+  "type": "multiple",
+  "stem": "关于联合行文的发文字号与联合署名顺序，依据公文写作规范，下列表述正确的有？",
+  "options": [
+   {
+    "key": "A",
+    "text": "多个单位联合行文时，只标明主办单位的发文字号"
+   },
+   {
+    "key": "B",
+    "text": "多个单位联合行文时，应分别标明所有联合单位的发文字号"
+   },
+   {
+    "key": "C",
+    "text": "联合署名顺序应与发文机关标志排列顺序一致"
+   },
+   {
+    "key": "D",
+    "text": "联合署名顺序应按照单位级别高低重新排列，与发文机关标志排列顺序无关"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "answer_text": "AC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "依据S1，联合行文只标明主办单位的发文字号，且联合署名顺序应与发文机关标志排列顺序一致，故A、C正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P319",
+   "quote": "只标明主办单位的发文字号；联合署名顺序应与发文机关标志排列顺序一致"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X192",
+  "type": "multiple",
+  "stem": "依据请示类文件的批办时限要求，下列对特急件、急件和普通件办理时限的表述正确的有？",
+  "options": [
+   {
+    "key": "A",
+    "text": "特急件一般5个工作日"
+   },
+   {
+    "key": "B",
+    "text": "急件一般10个工作日"
+   },
+   {
+    "key": "C",
+    "text": "普通件一般15个工作日"
+   },
+   {
+    "key": "D",
+    "text": "急件一般15个工作日，普通件一般20个工作日"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "依据S2，请示类文件特急件一般5个工作日、急件一般10个工作日、普通件一般15个工作日，故A、B、C正确，D错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324",
+   "quote": "特急件一般5个工作日、急件一般10个工作日、普通件一般15个工作日"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X193",
+  "type": "multiple",
+  "stem": "关于不相隶属机关之间商洽工作、询问和答复问题、请求批准和答复审批事项所使用的文种，下列表述正确的有？",
+  "options": [
+   {
+    "key": "A",
+    "text": "应使用“函”"
+   },
+   {
+    "key": "B",
+    "text": "向上级请求指示、批准应使用“请示”"
+   },
+   {
+    "key": "C",
+    "text": "向上级汇报工作、反映情况应使用“报告”"
+   },
+   {
+    "key": "D",
+    "text": "不相隶属机关之间请求批准事项应使用“通知”"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "依据S3，不相隶属机关之间用“函”，向上级请求指示、批准用“请示”，向上级汇报工作、反映情况用“报告”，故A、B、C正确。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P314（公文文种）",
+   "quote": "不相隶属机关之间商洽工作、询问和答复问题、请求批准和答复审批事项，应使用“函”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X194",
+  "type": "single",
+  "stem": "党员干部从事微商行为，在廉洁从业培训中被如何认定和处理？",
+  "options": [
+   {
+    "key": "A",
+    "text": "视同为从事营利活动，不允许"
+   },
+   {
+    "key": "B",
+    "text": "属于正常副业，允许"
+   },
+   {
+    "key": "C",
+    "text": "只要不影响工作即可"
+   },
+   {
+    "key": "D",
+    "text": "经同事同意后可以从事"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确：党员干部从事微商行为是不允许的，将视同为从事营利活动。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块5",
+   "quote": "党员干部从事微商行为是不允许的，将视同为从事营利活动"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X195",
+  "type": "single",
+  "stem": "对于难以拒收的现金、有价证券、贵重物品等，员工应当如何处理？",
+  "options": [
+   {
+    "key": "A",
+    "text": "按照有关规定上交组织"
+   },
+   {
+    "key": "B",
+    "text": "暂时保管待日后归还"
+   },
+   {
+    "key": "C",
+    "text": "自行留存作为补偿"
+   },
+   {
+    "key": "D",
+    "text": "转赠给亲友处置"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "廉洁从业要求明确，难以拒收的现金、有价证券、贵重物品等应按照有关规定上交组织。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块5",
+   "quote": "对于难以拒收的现金、有价证券、贵重物品等，按照有关规定上交组织"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X196",
+  "type": "single",
+  "stem": "员工不得利用企业商业秘密、知识产权和业务渠道从事何种活动？",
+  "options": [
+   {
+    "key": "A",
+    "text": "为本人或者他人从事牟利活动"
+   },
+   {
+    "key": "B",
+    "text": "参加公司内部业务培训"
+   },
+   {
+    "key": "C",
+    "text": "完成本职岗位工作任务"
+   },
+   {
+    "key": "D",
+    "text": "遵守企业保密规定"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材要求遵守保密规定，不利用商业秘密、知识产权和业务渠道为本人或他人牟利。",
+  "origin": "docs",
+  "source": {
+   "file": "培训考点0807(纯文字).docx",
+   "locator": "块5",
+   "quote": "不利用企业商业秘密、知识产权和业务渠道为本人或者他人从事牟利活动"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X197",
+  "type": "single",
+  "stem": "严禁向具有上下级关系人员、管理服务对象或业务合作方索取、收受可能影响公正履职的财物，对无法拒收的财物应如何处理？",
+  "options": [
+   {
+    "key": "A",
+    "text": "及时报告并按规定上交"
+   },
+   {
+    "key": "B",
+    "text": "隐瞒并自行占有"
+   },
+   {
+    "key": "C",
+    "text": "变相收受后私下处理"
+   },
+   {
+    "key": "D",
+    "text": "留作日后人情往来"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材规定，无法拒收的现金、有价证券、支付凭证或贵重物品，应及时报告并按规定上交，不得隐瞒、占有或变相收受。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P240",
+   "quote": "对无法拒收的现金、有价证券、支付凭证或贵重物品，应及时报告并按规定上交"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X198",
+  "type": "single",
+  "stem": "关于索取、收受财物金额标准的判断，3万元通常作为什么参考？",
+  "options": [
+   {
+    "key": "A",
+    "text": "入罪判断参考"
+   },
+   {
+    "key": "B",
+    "text": "绩效奖励标准"
+   },
+   {
+    "key": "C",
+    "text": "报销审批上限"
+   },
+   {
+    "key": "D",
+    "text": "礼品登记起点"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材指出，财物价值3万元常作为入罪判断参考，3万元以下通常按违纪问题处理。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P240",
+   "quote": "财物价值3万元常作为入罪判断参考"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X199",
+  "type": "single",
+  "stem": "合同中已约定违约金，一方违约后守约方主张违约金时应遵循哪些要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "应说明合同约定、违约事实、损失及计算依据，并遵守诚信和禁止重复获赔原则"
+   },
+   {
+    "key": "B",
+    "text": "无需说明任何依据，只要对方违约即可按最高标准主张"
+   },
+   {
+    "key": "C",
+    "text": "只能主张违约金，不得提及实际损失情况"
+   },
+   {
+    "key": "D",
+    "text": "违约金一旦约定即不可调整，主张时无须考虑损失大小"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材明确主张违约金需说明合同约定、违约事实、损失及计算依据，并遵守诚信和禁止重复获赔原则，其余选项均与之相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P293",
+   "quote": "主张时应说明合同约定、违约事实、损失及计算依据，并遵守诚信和禁止重复获赔原则"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X200",
+  "type": "single",
+  "stem": "关于违约金的法律定义与功能，下列哪一表述符合法律规定？",
+  "options": [
+   {
+    "key": "A",
+    "text": "违约金是违约后由法院直接确定的赔偿数额，仅具惩罚功能"
+   },
+   {
+    "key": "B",
+    "text": "违约金是合同预先约定、违约时支付的一定数额金钱或损失赔偿计算方法，兼具补偿和督促履约功能"
+   },
+   {
+    "key": "C",
+    "text": "违约金只能以损失赔偿计算方法的形式约定，不能约定具体数额"
+   },
+   {
+    "key": "D",
+    "text": "违约金约定后金额固定不变，任何机构无权调整"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材指出违约金是合同中预先约定的金钱数额或损失赔偿计算方法，兼具补偿和督促履约功能，最终金额可依法调整。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P293",
+   "quote": "违约金是当事人在合同中预先约定，一方不履行或不适当履行合同义务时向对方支付的一定数额金钱"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X201",
+  "type": "single",
+  "stem": "判断意向书、备忘录和战略合作协议是否具有法律约束力，应当依据什么标准？",
+  "options": [
+   {
+    "key": "A",
+    "text": "仅看文件名称是否包含“协议”二字"
+   },
+   {
+    "key": "B",
+    "text": "只要双方签字即必然具有合同效力"
+   },
+   {
+    "key": "C",
+    "text": "应看内容是否具备合同基本条款、是否体现受约束意思及双方履行情况"
+   },
+   {
+    "key": "D",
+    "text": "一律不具有法律约束力，无需审查内容"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-legal",
+  "tags": [
+   "legal"
+  ],
+  "explanation": "素材明确不能只看文件名称，应看内容是否具备合同基本条款、是否体现受约束意思及双方履行情况来判断效力。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P286",
+   "quote": "不能只看文件名称，应看内容是否具备合同基本条款、是否体现受约束意思及双方履行情况"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X202",
+  "type": "single",
+  "stem": "客户投诉达到相应次数后，按照旧文档的处理方式会产生什么结果？",
+  "options": [
+   {
+    "key": "A",
+    "text": "生成工单并进行投诉升级报备"
+   },
+   {
+    "key": "B",
+    "text": "直接关闭投诉并删除记录"
+   },
+   {
+    "key": "C",
+    "text": "仅短信通知客户不再处理"
+   },
+   {
+    "key": "D",
+    "text": "转交第三方机构自行处理"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "依据旧文档，投诉达到相应次数后不会简单关闭或外转，而是生成工单并进行投诉升级报备。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "未知（旧文档）",
+   "quote": "投诉达到相应次数后会生成工单，并进行投诉升级报备。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X203",
+  "type": "single",
+  "stem": "中国移动倡导的核心服务理念是哪一项表述？",
+  "options": [
+   {
+    "key": "A",
+    "text": "客户为根，服务为本"
+   },
+   {
+    "key": "B",
+    "text": "效率优先，规模至上"
+   },
+   {
+    "key": "C",
+    "text": "技术引领，利润为先"
+   },
+   {
+    "key": "D",
+    "text": "渠道为王，营销为本"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材明确中国移动的核心服务理念是“客户为根，服务为本”，其余选项均与素材表述不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P152",
+   "quote": "中国移动的核心服务理念是“客户为根，服务为本”。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X204",
+  "type": "single",
+  "stem": "2026 年业务不知情定制治理的重点投诉类型包括哪两类？",
+  "options": [
+   {
+    "key": "A",
+    "text": "互联网营销投诉和违规外呼投诉"
+   },
+   {
+    "key": "B",
+    "text": "宽带装维投诉和资费争议投诉"
+   },
+   {
+    "key": "C",
+    "text": "网络覆盖投诉和终端质量投诉"
+   },
+   {
+    "key": "D",
+    "text": "营业厅排队投诉和账单查询投诉"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材指出 2026 年治理重点是互联网营销投诉和违规外呼投诉，其他投诉类型未在素材中列为治理重点。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P163",
+   "quote": "2026年业务不知情定制治理重点是互联网营销投诉和违规外呼投诉"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X205",
+  "type": "single",
+  "stem": "2026 年业务不知情定制治理中，关于渠道触点的管理要求是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "渠道触点全量纳管"
+   },
+   {
+    "key": "B",
+    "text": "仅纳管线上自有渠道"
+   },
+   {
+    "key": "C",
+    "text": "渠道触点抽样检查"
+   },
+   {
+    "key": "D",
+    "text": "渠道触点由代理商自管"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材将“渠道触点全量纳管”列为治理具体内容之一，抽样检查或仅管线上渠道均不符合原文要求。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P163",
+   "quote": "渠道触点全量纳管"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X206",
+  "type": "single",
+  "stem": "2026 年业务不知情定制治理中，营销页面方面的管理要求是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "营销页面全面严管"
+   },
+   {
+    "key": "B",
+    "text": "营销页面仅做备案"
+   },
+   {
+    "key": "C",
+    "text": "营销页面由渠道自行审核"
+   },
+   {
+    "key": "D",
+    "text": "营销页面只保留线下版本"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-service",
+  "tags": [
+   "service"
+  ],
+  "explanation": "素材明确治理内容包括“营销页面全面严管”，并非仅备案、渠道自审或只保留线下版本。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P163",
+   "quote": "营销页面全面严管"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X207",
+  "type": "single",
+  "stem": "员工收到管理服务对象赠送且无法拒收的现金，按照廉洁从业要求应当如何处理？",
+  "options": [
+   {
+    "key": "A",
+    "text": "自行妥善保管，事后视情况决定是否上报"
+   },
+   {
+    "key": "B",
+    "text": "及时报告并按规定上交，不得隐瞒或占有"
+   },
+   {
+    "key": "C",
+    "text": "转赠给同事，避免自己直接持有"
+   },
+   {
+    "key": "D",
+    "text": "折价变卖后将所得款项留作部门经费"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材明确对无法拒收的现金、有价证券、支付凭证或贵重物品，应及时报告并按规定上交，不得隐瞒、占有或变相收受。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P240",
+   "quote": "对无法拒收的现金、有价证券、支付凭证或贵重物品，应及时报告并按规定上交"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X208",
+  "type": "single",
+  "stem": "关于索取、收受财物的金额标准，下列哪项表述符合规定的规定？",
+  "options": [
+   {
+    "key": "A",
+    "text": "财物价值3万元常作为入罪判断参考，3万元以下通常按违纪问题处理"
+   },
+   {
+    "key": "B",
+    "text": "财物价值5万元常作为入罪判断参考，5万元以下通常按违纪问题处理"
+   },
+   {
+    "key": "C",
+    "text": "财物价值1万元常作为入罪判断参考，1万元以下通常按违纪问题处理"
+   },
+   {
+    "key": "D",
+    "text": "财物价值10万元常作为入罪判断参考，10万元以下通常按违纪问题处理"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材规定财物价值3万元常作为入罪判断参考，3万元以下通常按违纪问题处理，其余金额均与素材不符。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P240",
+   "quote": "财物价值3万元常作为入罪判断参考，3万元以下通常按违纪问题处理"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X209",
+  "type": "single",
+  "stem": "公司员工安排日常业务接待用餐时，下列哪种做法符合廉洁从业的接待规定？",
+  "options": [
+   {
+    "key": "A",
+    "text": "优先安排在公司餐厅或协议酒店并提供家常菜"
+   },
+   {
+    "key": "B",
+    "text": "安排鱼翅、燕窝等高档菜肴以示重视"
+   },
+   {
+    "key": "C",
+    "text": "用公款购买香烟和高档酒水用于接待"
+   },
+   {
+    "key": "D",
+    "text": "在风景名胜区的私人会所安排超标准接待"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-integrity",
+  "tags": [
+   "integrity"
+  ],
+  "explanation": "素材要求业务接待用餐优先安排在公司餐厅或协议酒店、提供家常菜，并禁止高档菜肴、公款购烟酒及超标准接待。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P240、P246",
+   "quote": "业务接待用餐应优先安排在公司餐厅或协议酒店，提供家常菜"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X210",
+  "type": "multiple",
+  "stem": "关于沟通的定义，下列哪些表述符合培训规定的界定？",
+  "options": [
+   {
+    "key": "A",
+    "text": "沟通围绕一个设定的目标展开"
+   },
+   {
+    "key": "B",
+    "text": "沟通传递的内容包括信息、思想和情感"
+   },
+   {
+    "key": "C",
+    "text": "沟通只发生在个人与个人之间"
+   },
+   {
+    "key": "D",
+    "text": "沟通以达成共同协议为结果"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材明确沟通是为设定目标，在个人或群体间传递信息、思想和情感并达成共同协议的过程，C项将范围限缩为个人之间，与原文不符。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 25 行",
+   "quote": "沟通是为了一个设定的目标，把信息、思想和情感在个人或群体间传递，并且达成共同协议的过程"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X211",
+  "type": "multiple",
+  "stem": "理性宣传具有哪些特征？请从下列表述中选出符合规范界定者。",
+  "options": [
+   {
+    "key": "A",
+    "text": "以事实为基础开展宣传"
+   },
+   {
+    "key": "B",
+    "text": "依靠情绪渲染打动受众"
+   },
+   {
+    "key": "C",
+    "text": "运用科学分析与逻辑论证"
+   },
+   {
+    "key": "D",
+    "text": "强调理性思考和客观证据"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "answer_text": "ACD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材指出理性宣传基于事实、科学分析、逻辑论证，强调理性思考和客观证据，B项的情绪渲染与理性宣传的界定相违背。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 26 行",
+   "quote": "理性宣传：基于事实、科学分析、逻辑论证，强调理性思考和客观证据"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X212",
+  "type": "multiple",
+  "stem": "关于「凡事皆项目，一切皆可以项目化运作」的理解，下列哪些说法正确？",
+  "options": [
+   {
+    "key": "A",
+    "text": "任何工作都可以用项目化方式管理"
+   },
+   {
+    "key": "B",
+    "text": "项目化运作需要明确目标"
+   },
+   {
+    "key": "C",
+    "text": "项目化运作要组织资源并控制工期与预算"
+   },
+   {
+    "key": "D",
+    "text": "只有大型工程才能称为项目"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材强调凡事皆项目，任何工作都可用项目化方式管理，需明确目标、组织资源、控制工期与预算；D项限缩项目范围，与素材相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 27 行",
+   "quote": "凡事皆项目，一切皆可以项目化运作"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X214",
+  "type": "single",
+  "stem": "向上级机关请求指示、批准时，按照公文文种选用规则应使用下列哪个文种？",
+  "options": [
+   {
+    "key": "A",
+    "text": "函"
+   },
+   {
+    "key": "B",
+    "text": "请示"
+   },
+   {
+    "key": "C",
+    "text": "报告"
+   },
+   {
+    "key": "D",
+    "text": "通知"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "素材指出向上级请求指示、批准用“请示”，而“函”用于不相隶属机关，“报告”用于汇报工作，“通知”用于布置工作。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P314（公文文种）",
+   "quote": "向上级请求指示、批准用“请示”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X215",
+  "type": "single",
+  "stem": "向上级机关汇报工作、反映情况时，按照公文文种选用规则应使用的文种是哪个？",
+  "options": [
+   {
+    "key": "A",
+    "text": "函"
+   },
+   {
+    "key": "B",
+    "text": "请示"
+   },
+   {
+    "key": "C",
+    "text": "报告"
+   },
+   {
+    "key": "D",
+    "text": "通知"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "素材明确向上级汇报工作、反映情况用“报告”，与请示、函、通知的适用情形相区别。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P314（公文文种）",
+   "quote": "向上级汇报工作、反映情况用“报告”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X216",
+  "type": "single",
+  "stem": "向下级或有关单位布置工作时，按照公文文种选用规则应使用的文种是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "函"
+   },
+   {
+    "key": "B",
+    "text": "请示"
+   },
+   {
+    "key": "C",
+    "text": "报告"
+   },
+   {
+    "key": "D",
+    "text": "通知"
+   }
+  ],
+  "answer": [
+   "D"
+  ],
+  "answer_text": "D",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "素材说明向下级或有关单位布置工作用“通知”，其他文种分别适用于不相隶属机关、上级请求和汇报工作等情形。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P314（公文文种）",
+   "quote": "向下级或有关单位布置工作用“通知”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X217",
+  "type": "single",
+  "stem": "关于发文时对主送单位的规范要求，下列表述正确的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "主送单位应是负责受理、办理该公文的单位，名称应准确、规范、明确"
+   },
+   {
+    "key": "B",
+    "text": "请示可以同时主送多个上级单位，实行多头主送"
+   },
+   {
+    "key": "C",
+    "text": "主送单位名称可以简写或随意使用俗称即可"
+   },
+   {
+    "key": "D",
+    "text": "请示只须抄送相关单位，不必确定主送单位"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "素材要求主送单位应是负责受理、办理该公文的单位且名称准确规范明确；请示原则上只主送一个上级单位，不得多头主送。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P318",
+   "quote": "主送单位应是负责受理、办理该公文的单位，名称应准确、规范、明确"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X218",
+  "type": "judge",
+  "stem": "理性宣传强调以事实为基础、科学分析和逻辑论证，靠客观证据说服受众。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材明确指出理性宣传基于事实、科学分析、逻辑论证，并强调理性思考和客观证据，题干表述与之一致。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 26 行",
+   "quote": "理性宣传：基于事实、科学分析、逻辑论证，强调理性思考和客观证据"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X219",
+  "type": "judge",
+  "stem": "“凡事皆项目”意味着任何工作都可以采用项目化方式管理，明确目标并控制工期与预算。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材提出凡事皆项目、一切皆可项目化运作，即通过明确目标、组织资源、控制工期与预算来管理各项工作。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 27 行",
+   "quote": "凡事皆项目，一切皆可以项目化运作"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X220",
+  "type": "judge",
+  "stem": "沟通要素中的5W包括Who、Whom、What、How和Way五个方面。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材将沟通要素概括为5W：谁沟通、对谁沟通、沟通什么、怎么沟通以及通过什么渠道，题干五项与之一致。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 43 行",
+   "quote": "沟通要素是什么？"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X221",
+  "type": "judge",
+  "stem": "请示类文件办理时限中，特急件一般要求5个工作日完成办理。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "依据S1，请示类文件自收文之日起至退回办理情况之日止，特急件一般5个工作日，急件10个工作日，普通件15个工作日。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P324",
+   "quote": "特急件一般5个工作日、急件一般10个工作日、普通件一般15个工作日"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X222",
+  "type": "judge",
+  "stem": "不相隶属机关之间请求批准和答复审批事项，应当使用请示这一文种。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "依据S2，不相隶属机关之间商洽工作、询问和答复问题、请求批准和答复审批事项应使用函，向上级请求指示、批准才用请示。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P314（公文文种）",
+   "quote": "不相隶属机关之间商洽工作、询问和答复问题、请求批准和答复审批事项，应使用“函”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X223",
+  "type": "judge",
+  "stem": "请示原则上可以同时主送多个上级单位，以保证事项得到及时办理。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "依据S3，请示原则上只主送一个上级单位，不得多头主送，相关单位可以抄送，故该说法错误。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P318",
+   "quote": "请示原则上只主送一个上级单位，不得多头主送，相关单位可抄送"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X224",
+  "type": "judge",
+  "stem": "我国安全电压的额定值等级中，一般场所常用的安全电压为36V。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "素材指出我国安全电压额定值等级为42V、36V、24V、12V、6V，一般场所常用36V，故该说法正确。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 52 行",
+   "quote": "一般场所常用36V"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X225",
+  "type": "judge",
+  "stem": "在机房安全管理办法中，矿泉水属于可以带入机房内的物品。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "素材明确矿泉水属于禁止带入机房的物品，机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 53 行",
+   "quote": "矿泉水属于禁止带入物品"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X226",
+  "type": "judge",
+  "stem": "安全生产事故调查组需要查明事故发生的原因、过程和人员伤亡、经济损失情况。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "正确",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "素材列出事故调查组职责，其中第一项即为查明事故发生的原因、过程和人员伤亡、经济损失情况，故正确。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 57 行",
+   "quote": "查明事故发生的原因、过程和人员伤亡、经济损失情况"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X227",
+  "type": "judge",
+  "stem": "安全生产事故调查组只需查明事故原因，无须写出事故调查报告。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "素材中事故调查组职责包括写出事故调查报告，因此“无须写出事故调查报告”的说法错误。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 57 行",
+   "quote": "写出事故调查报告"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X228",
+  "type": "multiple",
+  "stem": "关于安全用电，下列表述中符合触电原理和灭火要求的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "人体只要接触火线就一定会触电"
+   },
+   {
+    "key": "B",
+    "text": "发生触电时，人体构成电流的通路"
+   },
+   {
+    "key": "C",
+    "text": "通电导线起火应先断电，再用干粉或二氧化碳灭火器扑救"
+   },
+   {
+    "key": "D",
+    "text": "只要站在绝缘板上就不会触电"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "answer_text": "BC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "触电本质是人体构成电流通路，接触火线未必触电；通电导线起火不能用水，应先断电再用干粉或二氧化碳灭火器，故B、C正确。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 51 行",
+   "quote": "触电的本质是人体构成电流通路"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X229",
+  "type": "multiple",
+  "stem": "根据我国安全电压额定值等级，下列属于安全电压额定值的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "42V"
+   },
+   {
+    "key": "B",
+    "text": "36V"
+   },
+   {
+    "key": "C",
+    "text": "24V"
+   },
+   {
+    "key": "D",
+    "text": "220V"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "我国安全电压额定值等级为42V、36V、24V、12V、6V，一般场所常用36V；220V不属于安全电压额定值。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 52 行",
+   "quote": "我国安全电压额定值等级为42V、36V、24V、12V、6V"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X230",
+  "type": "multiple",
+  "stem": "按照机房安全管理办法，下列物品中不能带入机房内的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "单板"
+   },
+   {
+    "key": "B",
+    "text": "矿泉水"
+   },
+   {
+    "key": "C",
+    "text": "食品饮料"
+   },
+   {
+    "key": "D",
+    "text": "网线"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "answer_text": "BC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品，矿泉水属于禁止带入物品；单板和网线属于作业必需。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 53 行",
+   "quote": "机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X231",
+  "type": "single",
+  "stem": "关于工作与项目的关系，下列哪项表述符合项目化运作的基本理念？",
+  "options": [
+   {
+    "key": "A",
+    "text": "凡事皆项目，一切皆可以项目化运作"
+   },
+   {
+    "key": "B",
+    "text": "只有大型工程才能称为项目"
+   },
+   {
+    "key": "C",
+    "text": "日常事务无法用项目方式管理"
+   },
+   {
+    "key": "D",
+    "text": "项目化运作只适用于外部合作事项"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材指出凡事皆项目，任何工作都可用项目化方式管理，明确目标、组织资源、控制工期与预算，故A正确，其余选项均与这一理念相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 27 行",
+   "quote": "凡事皆项目，一切皆可以项目化运作"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X232",
+  "type": "single",
+  "stem": "按照沟通要素的5W框架，下列哪一组完整涵盖了沟通的五项基本要素？",
+  "options": [
+   {
+    "key": "A",
+    "text": "Who、Whom、What、How、Way"
+   },
+   {
+    "key": "B",
+    "text": "Who、When、Where、What、Why"
+   },
+   {
+    "key": "C",
+    "text": "Who、Whom、When、How、Why"
+   },
+   {
+    "key": "D",
+    "text": "What、How、Way、Where、Whom"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材明确沟通要素为5W：Who、Whom、What、How、Way五项，B、C、D均混入了框架之外的要素，故只有A完整正确。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 43 行",
+   "quote": "沟通要素为5W：Who（谁沟通）、Whom（对谁沟通）、What（沟通什么）、How（怎么沟通）、Way（通过什么渠道）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X233",
+  "type": "single",
+  "stem": "在沟通要素中，Who这一要素所对应的含义是什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "谁沟通"
+   },
+   {
+    "key": "B",
+    "text": "对谁沟通"
+   },
+   {
+    "key": "C",
+    "text": "沟通什么"
+   },
+   {
+    "key": "D",
+    "text": "通过什么渠道"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材对5W逐一作了界定，其中Who指谁沟通，对谁沟通是Whom，沟通什么是What，通过什么渠道是Way，故A正确。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 43 行",
+   "quote": "Who（谁沟通）、Whom（对谁沟通）、What（沟通什么）、How（怎么沟通）、Way（通过什么渠道）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X234",
+  "type": "single",
+  "stem": "沟通要素中的Way，指的是沟通中的哪一个方面？",
+  "options": [
+   {
+    "key": "A",
+    "text": "通过什么渠道"
+   },
+   {
+    "key": "B",
+    "text": "怎么沟通"
+   },
+   {
+    "key": "C",
+    "text": "对谁沟通"
+   },
+   {
+    "key": "D",
+    "text": "谁沟通"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材将Way界定为通过什么渠道，怎么沟通对应How，对谁沟通对应Whom，谁沟通对应Who，因此Way指渠道，A正确。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 43 行",
+   "quote": "How（怎么沟通）、Way（通过什么渠道）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X235",
+  "type": "single",
+  "stem": "关于沟通的定义，下列哪项表述准确概括了沟通的目标与过程？",
+  "options": [
+   {
+    "key": "A",
+    "text": "为一个设定目标，在个人或群体间传递信息、思想和情感并达成共同协议"
+   },
+   {
+    "key": "B",
+    "text": "在个人之间单向传达指令并确保对方服从安排"
+   },
+   {
+    "key": "C",
+    "text": "只在群体之间交换书面材料而不涉及情感"
+   },
+   {
+    "key": "D",
+    "text": "随意交流信息，不设定目标也不要求达成协议"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材指出沟通是为设定目标，把信息、思想和情感在个人或群体间传递并达成共同协议的过程，B、C、D均偏离了目标、内容或协议要求。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 25 行",
+   "quote": "沟通是为了一个设定的目标，把信息、思想和情感在个人或群体间传递，并且达成共同协议的过程"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X236",
+  "type": "single",
+  "stem": "根据机房安全管理办法，下列物品中严禁带入机房内的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "单板"
+   },
+   {
+    "key": "B",
+    "text": "电脑"
+   },
+   {
+    "key": "C",
+    "text": "网线"
+   },
+   {
+    "key": "D",
+    "text": "矿泉水"
+   }
+  ],
+  "answer": [
+   "D"
+  ],
+  "answer_text": "D",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "机房严禁带入食品饮料等可能造成污染、短路或虫害的物品，矿泉水属于禁止带入物品；单板、电脑、网线是作业必需。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 53 行",
+   "quote": "机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X237",
+  "type": "single",
+  "stem": "关于安全生产事故调查组的职责，下列表述中完整涵盖其职责的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "仅查明事故发生的原因和过程"
+   },
+   {
+    "key": "B",
+    "text": "仅确定事故责任者并写出调查报告"
+   },
+   {
+    "key": "C",
+    "text": "查明原因过程及损失、确定责任者、提出处理意见和防范建议、写出调查报告"
+   },
+   {
+    "key": "D",
+    "text": "仅提出事故处理意见和防范措施建议"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "事故调查组职责包括查明原因过程及伤亡损失、确定责任者、提出处理意见和防范建议、写出调查报告，四项应全选。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 57 行",
+   "quote": "查明事故原因、过程及人员伤亡与经济损失"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X239",
+  "type": "single",
+  "stem": "通电导线起火时，按照安全用电要求应当采取的正确做法是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "立即用水泼灭火焰"
+   },
+   {
+    "key": "B",
+    "text": "先断电，再用干粉或二氧化碳灭火器扑救"
+   },
+   {
+    "key": "C",
+    "text": "直接用手拔开燃烧的导线"
+   },
+   {
+    "key": "D",
+    "text": "等待火焰自行熄灭后再处理"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "answer_text": "B",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "通电导线起火绝不能用水扑救，应先断电，再使用干粉或二氧化碳灭火器进行扑救。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 51 行",
+   "quote": "通电导线起火绝不能用水扑救，应先断电再用干粉或二氧化碳灭火器"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X240",
+  "type": "single",
+  "stem": "安全生产事故调查组在调查过程中，需要确定的内容是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "事故责任者"
+   },
+   {
+    "key": "B",
+    "text": "机房内禁止带入的物品清单"
+   },
+   {
+    "key": "C",
+    "text": "触电时人体的电流通路"
+   },
+   {
+    "key": "D",
+    "text": "灭火器的具体型号"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "事故调查组职责之一是确定事故责任者，其余选项分别涉及机房管理、安全用电和消防器材，均非调查组职责。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 57 行",
+   "quote": "确定事故责任者"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X241",
+  "type": "single",
+  "stem": "关于沟通的界定，下列哪项准确描述了沟通的目标与过程？",
+  "options": [
+   {
+    "key": "A",
+    "text": "沟通是为设定目标，在个人或群体间传递信息、思想和情感并达成共同协议的过程"
+   },
+   {
+    "key": "B",
+    "text": "沟通是随意交流信息，不需要设定任何目标的过程"
+   },
+   {
+    "key": "C",
+    "text": "沟通仅指在个人之间传递信息，不涉及思想和情感"
+   },
+   {
+    "key": "D",
+    "text": "沟通是说服对方接受自己观点，不必达成共同协议的过程"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材明确沟通是为设定的目标传递信息、思想和情感并达成共同协议的过程，其余选项均偏离目标性、内容范围或协议要求。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 25 行",
+   "quote": "沟通是为了一个设定的目标，把信息、思想和情感在个人或群体间传递，并且达成共同协议的过程"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X242",
+  "type": "single",
+  "stem": "沟通要素包括 Who、Whom、What、How 以及哪一项渠道要素？",
+  "options": [
+   {
+    "key": "A",
+    "text": "Way"
+   },
+   {
+    "key": "B",
+    "text": "When"
+   },
+   {
+    "key": "C",
+    "text": "Where"
+   },
+   {
+    "key": "D",
+    "text": "Why"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材指出沟通要素为5W，其中渠道要素是Way，与Who、Whom、What、How共同构成五项要素。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 43 行",
+   "quote": "Who（谁沟通）、Whom（对谁沟通）、What（沟通什么）、How（怎么沟通）、Way（通过什么渠道）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X243",
+  "type": "single",
+  "stem": "理性宣传强调以事实为基础，并依靠哪类支撑来说服受众？",
+  "options": [
+   {
+    "key": "A",
+    "text": "科学分析与逻辑论证"
+   },
+   {
+    "key": "B",
+    "text": "情感渲染与从众压力"
+   },
+   {
+    "key": "C",
+    "text": "权威崇拜与个人偏好"
+   },
+   {
+    "key": "D",
+    "text": "重复灌输与模糊表述"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-comm",
+  "tags": [
+   "comm"
+  ],
+  "explanation": "素材明确理性宣传基于事实、科学分析、逻辑论证，强调理性思考和客观证据，其余选项均与理性宣传的特征相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 26 行",
+   "quote": "理性宣传：基于事实、科学分析、逻辑论证，强调理性思考和客观证据"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X244",
+  "type": "multiple",
+  "stem": "在政务、金融等场景中，对数据的安全处理提出了哪些具体要求？",
+  "options": [
+   {
+    "key": "A",
+    "text": "数据应当加密处理"
+   },
+   {
+    "key": "B",
+    "text": "数据应当进行脱敏处理"
+   },
+   {
+    "key": "C",
+    "text": "确保敏感数据不出域"
+   },
+   {
+    "key": "D",
+    "text": "所有数据必须公开共享"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_text": "ABC",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确政务、金融场景要求数据加密、脱敏，并确保敏感数据不出域；公开共享与数据安全要求相悖。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "数据应当加密、脱敏，并确保敏感数据不出域。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X482",
+  "type": "judge",
+  "stem": "面向政务、金融等场景的专属模型，应采用机密模型并支持私有化部署。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确面向政务、金融等场景要求采用机密模型、支持私有化部署，并做好算力资源隔离。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "采用机密模型，支持私有化部署，并做好算力资源隔离"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X483",
+  "type": "judge",
+  "stem": "机器学习是人工智能的广义领域，而人工智能只是机器学习的一类技术。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "F"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材指出人工智能是广义领域，机器学习才是实现人工智能的一类技术，题干把两者关系颠倒了。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "人工智能是广义领域；机器学习是实现人工智能的一类技术"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X484",
+  "type": "judge",
+  "stem": "大模型在政企行业落地中的典型场景包括 AI 名片、AIGC 电商、AIGC 广告、数字人和震泽平台。",
+  "options": [
+   {
+    "key": "T",
+    "text": "正确"
+   },
+   {
+    "key": "F",
+    "text": "错误"
+   }
+  ],
+  "answer": [
+   "T"
+  ],
+  "answer_text": "错误",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材列举的典型政企场景正是 AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台这五项。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P452-P455",
+   "quote": "AI 名片、AIGC 电商、AIGC 广告、数字人、震泽平台"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X485",
+  "type": "single",
+  "stem": "关于触电的本质，下列表述中正确的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "人体只要接触火线就一定会触电"
+   },
+   {
+    "key": "B",
+    "text": "只要站在绝缘板上就不会触电"
+   },
+   {
+    "key": "C",
+    "text": "发生触电时，人体构成电流的通路"
+   },
+   {
+    "key": "D",
+    "text": "触电与人体是否形成电流回路无关"
+   }
+  ],
+  "answer": [
+   "C"
+  ],
+  "answer_text": "C",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "触电的本质是人体构成电流通路。接触火线未必触电，需形成回路；站绝缘板也不绝对安全。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 51 行",
+   "quote": "触电的本质是人体构成电流通路"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X486",
+  "type": "single",
+  "stem": "我国安全电压的额定值中，一般场所常用的工频电压是多少伏？",
+  "options": [
+   {
+    "key": "A",
+    "text": "36V"
+   },
+   {
+    "key": "B",
+    "text": "24V"
+   },
+   {
+    "key": "C",
+    "text": "42V"
+   },
+   {
+    "key": "D",
+    "text": "12V"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "我国安全电压额定值等级为42V、36V、24V、12V、6V，一般场所常用36V。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 52 行",
+   "quote": "一般场所常用36V"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X487",
+  "type": "single",
+  "stem": "按照机房安全管理办法，下列物品中不能带入机房内的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "单板"
+   },
+   {
+    "key": "B",
+    "text": "电脑"
+   },
+   {
+    "key": "C",
+    "text": "网线"
+   },
+   {
+    "key": "D",
+    "text": "矿泉水"
+   }
+  ],
+  "answer": [
+   "D"
+  ],
+  "answer_text": "D",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-safety",
+  "tags": [
+   "safety"
+  ],
+  "explanation": "机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品，矿泉水属于禁止带入物品。",
+  "origin": "docs",
+  "source": {
+   "file": "题库/学习资料.xlsx",
+   "locator": "试题表第 53 行",
+   "quote": "机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X488",
+  "type": "single",
+  "stem": "在人工智能、机器学习、深度学习与大语言模型的层级关系中，处于最外层、涵盖范围最广的是哪一项？",
+  "options": [
+   {
+    "key": "A",
+    "text": "人工智能"
+   },
+   {
+    "key": "B",
+    "text": "机器学习"
+   },
+   {
+    "key": "C",
+    "text": "深度学习"
+   },
+   {
+    "key": "D",
+    "text": "大语言模型"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材明确给出层级为人工智能＞机器学习＞深度学习＞大语言模型，人工智能是广义领域，处于最外层。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "人工智能（AI） ＞ 机器学习（ML） ＞ 深度学习（DL） ＞ 大语言模型（LLM）"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X489",
+  "type": "single",
+  "stem": "大语言模型通常基于哪种结构并使用海量文本训练，从而用于处理语言任务？",
+  "options": [
+   {
+    "key": "A",
+    "text": "Transformer"
+   },
+   {
+    "key": "B",
+    "text": "多层感知机"
+   },
+   {
+    "key": "C",
+    "text": "卷积神经网络"
+   },
+   {
+    "key": "D",
+    "text": "循环神经网络"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材指出大语言模型是深度学习的具体产物，通常基于 Transformer 并使用海量文本训练。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "通常基于 Transformer 并使用海量文本训练"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X490",
+  "type": "single",
+  "stem": "面向政务、金融等场景时，对数据提出的要求包括加密、脱敏以及什么？",
+  "options": [
+   {
+    "key": "A",
+    "text": "确保敏感数据不出域"
+   },
+   {
+    "key": "B",
+    "text": "允许敏感数据跨域共享"
+   },
+   {
+    "key": "C",
+    "text": "敏感数据无需脱敏处理"
+   },
+   {
+    "key": "D",
+    "text": "数据一律公开透明"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-policy-ict",
+  "tags": [
+   "policy-ict"
+  ],
+  "explanation": "素材要求数据应当加密、脱敏，并确保敏感数据不出域，其余选项与素材要求相反。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "五、政企条线",
+   "quote": "数据应当加密、脱敏，并确保敏感数据不出域"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X491",
+  "type": "single",
+  "stem": "关于发文时对主送单位的规范要求，下列表述正确的是？",
+  "options": [
+   {
+    "key": "A",
+    "text": "请示原则上只主送一个上级单位，不得多头主送，相关单位可抄送"
+   },
+   {
+    "key": "B",
+    "text": "请示可以同时主送多个上级单位，以便尽快获得批准"
+   },
+   {
+    "key": "C",
+    "text": "主送单位名称可以简化使用，不必准确规范"
+   },
+   {
+    "key": "D",
+    "text": "主送单位无需是负责受理、办理该公文的单位"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "主送单位应是负责受理、办理该公文的单位，名称准确规范；请示原则上只主送一个上级单位，不得多头主送。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P318",
+   "quote": "请示原则上只主送一个上级单位，不得多头主送，相关单位可抄送"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X492",
+  "type": "single",
+  "stem": "多个单位联合行文时，关于发文字号和联合署名的规范做法是？",
+  "options": [
+   {
+    "key": "A",
+    "text": "只标明主办单位的发文字号，联合署名顺序与发文机关标志排列顺序一致"
+   },
+   {
+    "key": "B",
+    "text": "标明所有联合单位的发文字号，联合署名顺序可随意排列"
+   },
+   {
+    "key": "C",
+    "text": "只标明主办单位的发文字号，联合署名顺序由各单位自行商定"
+   },
+   {
+    "key": "D",
+    "text": "标明所有联合单位的发文字号，联合署名顺序与发文机关标志排列顺序一致"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "answer_text": "A",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-writing",
+  "tags": [
+   "writing"
+  ],
+  "explanation": "联合行文时只标明主办单位的发文字号，联合署名顺序应与发文机关标志排列顺序一致。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P319",
+   "quote": "多个单位联合行文时，只标明主办单位的发文字号；联合署名顺序应与发文机关标志排列顺序一致"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X493",
+  "type": "multiple",
+  "stem": "关于“福小伴”业务的描述，下列哪些选项表述正确？",
+  "options": [
+   {
+    "key": "A",
+    "text": "主要面向银发群体，以“守护”为核心卖点"
+   },
+   {
+    "key": "B",
+    "text": "服务“活力银发”和“中年子女”两类客群"
+   },
+   {
+    "key": "C",
+    "text": "定位为央企首个AI原生工业互联网平台"
+   },
+   {
+    "key": "D",
+    "text": "建设融合健康、安全、娱乐的生活服务平台"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_text": "ABD",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材S1明确“福小伴”面向银发群体、以“守护”为核心，服务两类客群并建设融合健康、安全、娱乐的平台；C项是“移动天工”的定位。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P129",
+   "quote": "“福小伴”主要面向银发群体，以“守护”为核心卖点"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X494",
+  "type": "multiple",
+  "stem": "关于工业互联网自主产品品牌“移动天工”的表述，正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "属于中国移动在工业互联网领域的自主产品品牌"
+   },
+   {
+    "key": "B",
+    "text": "其定位为央企首个AI原生工业互联网平台"
+   },
+   {
+    "key": "C",
+    "text": "获评“2024年度央企十大国之重器”"
+   },
+   {
+    "key": "D",
+    "text": "以“守护”为核心卖点服务银发群体"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材S2指出“移动天工”是中国移动工业互联网领域自主产品品牌，定位为央企首个AI原生工业互联网平台；C项荣誉属于九天大模型，D项属于“福小伴”。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "三、科创与 AI",
+   "quote": "中国移动在工业互联网领域的自主产品品牌包括“移动天工”"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ },
+ {
+  "id": "X495",
+  "type": "multiple",
+  "stem": "关于中国移动九天大模型所获荣誉，下列表述正确的有哪些？",
+  "options": [
+   {
+    "key": "A",
+    "text": "获评“2024年度央企十大国之重器”"
+   },
+   {
+    "key": "B",
+    "text": "该荣誉信息在科创课件中有相关记载"
+   },
+   {
+    "key": "C",
+    "text": "获评“2023年度央企十大国之重器”"
+   },
+   {
+    "key": "D",
+    "text": "被定位为央企首个AI原生工业互联网平台"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "answer_text": "AB",
+  "score": 2,
+  "difficulty": "medium",
+  "kp": "kp-brand",
+  "tags": [
+   "brand"
+  ],
+  "explanation": "素材S3明确九天大模型获评“2024年度央企十大国之重器”，且该内容来自科创课件整理；C项年份错误，D项是“移动天工”的定位。",
+  "origin": "docs",
+  "source": {
+   "file": "移动各条线知识点问题清单.docx",
+   "locator": "P83",
+   "quote": "中国移动九天大模型获评“2024年度央企十大国之重器”。"
+  },
+  "verify": {
+   "status": "ai",
+   "note": "AI 依据原文生成，答案已通过格式与摘录校验，待人工复核"
+  }
+ }
+]

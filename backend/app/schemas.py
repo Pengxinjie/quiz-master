@@ -1,0 +1,108 @@
+"""接口请求/响应模型（Pydantic v2）。"""
+from typing import Any, Dict, List, Optional
+
+from pydantic import BaseModel, Field
+
+
+class SessionCreate(BaseModel):
+    kp: List[str] = Field(default_factory=list, description="知识点 id 列表，空表示全部")
+    types: List[str] = Field(default_factory=list, description="single/multiple/judge")
+    difficulty: List[str] = Field(default_factory=list, description="easy/medium/hard")
+    mode: str = Field("sequence", description="sequence|random|wrong|unanswered|bookmark|weak")
+    limit: int = Field(20, ge=1, le=200)
+    title: Optional[str] = None
+
+
+class AnswerSubmit(BaseModel):
+    question_id: str
+    session_id: Optional[str] = None
+    user_answer: List[str] = Field(default_factory=list)
+    duration_ms: int = 0
+
+
+class AIConfigPayload(BaseModel):
+    provider: Optional[str] = None
+    local_base_url: Optional[str] = None
+    local_model: Optional[str] = None
+    local_think: Optional[str] = None
+    api_base_url: Optional[str] = None
+    api_model: Optional[str] = None
+    api_key: Optional[str] = None
+    temperature: Optional[str] = None
+    max_tokens: Optional[str] = None
+    timeout: Optional[str] = None
+    system_prompt: Optional[str] = None
+
+
+class AIOverride(BaseModel):
+    """单次请求的模型覆盖项，不写回全局设置。"""
+    profile_id: Optional[str] = Field(None, description="model_profiles.id，指定则用该条模型配置")
+    provider: Optional[str] = Field(None, description="local|api|off")
+    model: Optional[str] = None
+    think: Optional[bool] = None
+    temperature: Optional[float] = Field(None, ge=0, le=2)
+
+
+class ExplainRequest(AIOverride):
+    question_id: str
+    mode: str = Field("explain", description="explain|wrong|hint|extend")
+    user_answer: List[str] = Field(default_factory=list)
+
+
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
+
+class ChatRequest(AIOverride):
+    messages: List[ChatMessage] = Field(default_factory=list)
+    question_id: Optional[str] = None
+    scope: Optional[str] = Field(None, description="可选：限定知识点上下文")
+
+
+class RecommendRequest(AIOverride):
+    limit: int = 10
+
+
+class QuestionCreate(BaseModel):
+    type: str
+    stem: str
+    options: List[Dict[str, str]] = Field(default_factory=list)
+    answer: List[str]
+    kp: str
+    explanation: str = ""
+    score: int = 2
+    difficulty: str = "easy"
+    tags: List[str] = Field(default_factory=list)
+    source_note: str = "手动录入"
+
+
+class ModelProfilePayload(BaseModel):
+    name: str = ""
+    provider: str = Field("api", description="local|api")
+    base_url: str = ""
+    model: str = ""
+    api_key: Optional[str] = Field(None, description="留空或传掩码表示沿用已保存的密钥")
+    think: bool = False
+    note: str = ""
+
+
+class FeedbackCreate(BaseModel):
+    question_id: str
+    kind: str = Field("other", description="stem|option|answer|explain|other")
+    content: str = ""
+    user_answer: List[str] = Field(default_factory=list)
+
+
+class FeedbackStatus(BaseModel):
+    status: str = Field("resolved", description="open|resolved")
+
+
+class AIResponse(BaseModel):
+    content: str
+    provider: str
+    model: str
+    latency_ms: int
+    fallback: bool = False
+    message: Optional[str] = None
+    usage: Dict[str, Any] = Field(default_factory=dict)

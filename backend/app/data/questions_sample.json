@@ -1,0 +1,2850 @@
+[
+  {
+    "id": "S001",
+    "type": "single",
+    "stem": "政企ICT项目从传统过单模式向“四个自主”——（ ） 、自主集成、自主交付、自主运维模式转型",
+    "options": [
+      {
+        "key": "A",
+        "text": "自主研发"
+      },
+      {
+        "key": "B",
+        "text": "自主设计"
+      },
+      {
+        "key": "C",
+        "text": "自主招标"
+      },
+      {
+        "key": "D",
+        "text": "自主优化"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "answer_text": "A",
+    "original_answer": "A",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-policy-ict",
+    "tags": [
+      "政企",
+      "四个自主"
+    ],
+    "explanation": "“四个自主”即自主研发、自主集成、自主交付、自主运维，核心是摆脱传统“过单”（转手代理）模式，把项目主导权握在自己手里。自主设计、自主招标、自主优化都不是“四个自主”的官方表述。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 2 行",
+      "quote": "政企ICT项目从传统过单模式向“四个自主”——（ ） 、自主集成、自主交付、自主运维模式转型"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S002",
+    "type": "single",
+    "stem": "全球通以（ ）为目标客群，以尊享回馈服务为品牌运营主线",
+    "options": [
+      {
+        "key": "A",
+        "text": "家庭客户"
+      },
+      {
+        "key": "B",
+        "text": "年轻客户"
+      },
+      {
+        "key": "C",
+        "text": "中小企业客户"
+      },
+      {
+        "key": "D",
+        "text": "高价值客户"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "answer_text": "D",
+    "original_answer": "D",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "全球通",
+      "客群"
+    ],
+    "explanation": "全球通是中国移动面向高价值客户的旗舰品牌，以“尊享回馈”服务为运营主线。家庭客户对应移动爱家、年轻客户对应动感地带、中小企业客户对应移动智企。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 3 行",
+      "quote": "全球通以（ ）为目标客群，以尊享回馈服务为品牌运营主线"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S003",
+    "type": "single",
+    "stem": "移动爱家品牌的愿景是什么?",
+    "options": [
+      {
+        "key": "A",
+        "text": "成为行业第一品牌"
+      },
+      {
+        "key": "B",
+        "text": "提升家庭市场增收贡献"
+      },
+      {
+        "key": "C",
+        "text": "汇聚科技创新成果，让家庭更智慧、更美好"
+      },
+      {
+        "key": "D",
+        "text": "全面推广智慧家庭"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "answer_text": "C",
+    "original_answer": "C",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "移动爱家",
+      "愿景"
+    ],
+    "explanation": "移动爱家的品牌愿景是“汇聚科技创新成果，让家庭更智慧、更美好”。其余选项是工作目标或推进举措，不是愿景原句。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 4 行",
+      "quote": "移动爱家品牌的愿景是什么?"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S004",
+    "type": "single",
+    "stem": "移动智企的品牌口号是什么?",
+    "options": [
+      {
+        "key": "A",
+        "text": "降本增效更智慧"
+      },
+      {
+        "key": "B",
+        "text": "智慧经营更高效"
+      },
+      {
+        "key": "C",
+        "text": "数智经营更轻松"
+      },
+      {
+        "key": "D",
+        "text": "中小企业更实惠"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "answer_text": "B",
+    "original_answer": "B",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "移动智企",
+      "口号"
+    ],
+    "explanation": "移动智企面向中小企业客户，品牌口号为“智慧经营更高效”，突出用数智化手段降低经营成本、提升效率。注意与移动爱家“让家更有AI”、全球通“全球通，我能”区分。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 5 行",
+      "quote": "移动智企的品牌口号是什么?"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S005",
+    "type": "single",
+    "stem": "九天大模型平台是第几批通过中国信通院“大模型训练平台”标准技术评估",
+    "options": [
+      {
+        "key": "A",
+        "text": "首批"
+      },
+      {
+        "key": "B",
+        "text": "第二批"
+      },
+      {
+        "key": "C",
+        "text": "第三批"
+      },
+      {
+        "key": "D",
+        "text": "第四批"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "answer_text": "A",
+    "original_answer": "A",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "九天",
+      "信通院评估"
+    ],
+    "explanation": "九天大模型平台首批通过中国信通院“大模型训练平台”标准技术评估，体现其训练平台能力的领先性。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 6 行",
+      "quote": "九天大模型平台是第几批通过中国信通院“大模型训练平台”标准技术评估"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S006",
+    "type": "single",
+    "stem": "全球通焕新后的口号是什么?",
+    "options": [
+      {
+        "key": "A",
+        "text": "全球通，通全球"
+      },
+      {
+        "key": "B",
+        "text": "创新、进取、品位"
+      },
+      {
+        "key": "C",
+        "text": "积极、掌控、品位"
+      },
+      {
+        "key": "D",
+        "text": "全球通，我能"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "answer_text": "D",
+    "original_answer": "D",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "全球通",
+      "口号"
+    ],
+    "explanation": "全球通焕新后的品牌口号为“全球通，我能”，传递自信、进取、掌控的品牌主张；“创新、进取、品位”属于品牌内涵表述，不是口号。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 7 行",
+      "quote": "全球通焕新后的口号是什么?"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留；口号版本以官方品牌物料为准"
+    }
+  },
+  {
+    "id": "S007",
+    "type": "single",
+    "stem": "防范网络安全之根本是什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "安全软件"
+      },
+      {
+        "key": "B",
+        "text": "使用习惯"
+      },
+      {
+        "key": "C",
+        "text": "管理规范"
+      },
+      {
+        "key": "D",
+        "text": "人"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "answer_text": "D",
+    "original_answer": "D",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "网络安全",
+      "人防"
+    ],
+    "explanation": "防范网络安全的根本是“人”。安全软件、管理规范都是必要手段，但制度靠人执行、习惯靠人养成，人的安全意识是第一道也是最后一道防线。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 8 行",
+      "quote": "防范网络安全之根本是什么？"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S008",
+    "type": "single",
+    "stem": "大模型在以下哪种任务中表现出显著优势?",
+    "options": [
+      {
+        "key": "A",
+        "text": "单一任务"
+      },
+      {
+        "key": "B",
+        "text": "低参数任务"
+      },
+      {
+        "key": "C",
+        "text": "多模态任务"
+      },
+      {
+        "key": "D",
+        "text": "数据标注任务"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "answer_text": "C",
+    "original_answer": "B",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "大模型",
+      "多模态"
+    ],
+    "explanation": "大模型的优势在于跨任务泛化与多模态理解生成：一次训练、多场景复用。单一任务、低参数任务是传统小模型的适用场景；数据标注是模型训练中的人工环节，不是模型擅长的任务。原答案B“低参数任务”与题意相悖，已按题意更正为C。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 9 行",
+      "quote": "大模型在以下哪种任务中表现出显著优势?"
+    },
+    "verify": {
+      "status": "corrected",
+      "note": "原答案 B（低参数任务）→ C（多模态任务）：选项B与大模型“泛化/多模态”定义直接矛盾"
+    }
+  },
+  {
+    "id": "S009",
+    "type": "single",
+    "stem": "中国移动AI系统中的构建模式是怎样的?",
+    "options": [
+      {
+        "key": "A",
+        "text": "点状构建"
+      },
+      {
+        "key": "B",
+        "text": "线状构建"
+      },
+      {
+        "key": "C",
+        "text": "分层构建"
+      },
+      {
+        "key": "D",
+        "text": "单层构建"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "answer_text": "C",
+    "original_answer": "C",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "中国移动AI",
+      "分层架构"
+    ],
+    "explanation": "中国移动AI系统采用“分层构建”：算力层、数据层、平台层、模型层、应用层分层解耦、逐层赋能，而非点状、线状或单层堆叠。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 10 行",
+      "quote": "中国移动AI系统中的构建模式是怎样的?"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S010",
+    "type": "single",
+    "stem": "通用人工智能的目标是什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "仅用于娱乐"
+      },
+      {
+        "key": "B",
+        "text": "完全取代人类"
+      },
+      {
+        "key": "C",
+        "text": "帮助人类解决复杂问题"
+      },
+      {
+        "key": "D",
+        "text": "优化网络连接"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "answer_text": "C",
+    "original_answer": "C",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "通用人工智能"
+    ],
+    "explanation": "通用人工智能（AGI）的目标是具备跨领域通用能力、帮助人类解决复杂问题；取代人类、仅用于娱乐、优化网络连接都只是局部能力或单一应用。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 11 行",
+      "quote": "通用人工智能的目标是什么？"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S011",
+    "type": "judge",
+    "stem": "写作的定义：用文字语言进行的表达交流",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-writing",
+    "tags": [
+      "写作",
+      "定义"
+    ],
+    "explanation": "写作是以文字语言为媒介进行表达与交流的活动，题干定义完整准确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 12 行",
+      "quote": "写作的定义：用文字语言进行的表达交流"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《移动各条线知识点问题清单》综合口“写作定义”一致"
+    }
+  },
+  {
+    "id": "S012",
+    "type": "judge",
+    "stem": "公文写作的六大要素：为何写、能否写、写给谁、写什么、何时写、如何写",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-writing",
+    "tags": [
+      "公文",
+      "六要素"
+    ],
+    "explanation": "公文写作六大要素：为何写（目的）、能否写（可行性/依据）、写给谁（对象）、写什么（内容）、何时写（时限）、如何写（方法），题干与标准表述完全一致。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 13 行",
+      "quote": "公文写作的六大要素：为何写、能否写、写给谁、写什么、何时写、如何写"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《移动各条线知识点问题清单》“公文写作要素”一致"
+    }
+  },
+  {
+    "id": "S013",
+    "type": "judge",
+    "stem": "公司、企业或者其他单位的工作人员，利用职务上的便利，将本单位财物非法占为己有，数额较大的，处三年以下有期徒刑或者拘役，并处罚金",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-legal",
+    "tags": [
+      "刑法",
+      "职务侵占"
+    ],
+    "explanation": "《刑法》第二百七十一条职务侵占罪：公司、企业或其他单位工作人员，利用职务便利将本单位财物非法占为己有、数额较大的，处三年以下有期徒刑或拘役，并处罚金。题干表述与法条一致。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 14 行",
+      "quote": "公司、企业或者其他单位的工作人员，利用职务上的便利，将本单位财物非法占为己有，数额较大的，处三年以下有期徒刑或者拘役，并处罚金"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《刑法》第271条一致"
+    }
+  },
+  {
+    "id": "S014",
+    "type": "judge",
+    "stem": "四步法指令模型包含：角色、背景、目标、要求",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "提示词",
+      "四步法"
+    ],
+    "explanation": "提示词“四步法”指令模型为：角色（你是谁）、背景（什么情况）、目标（要什么结果）、要求（怎么输出），题干四项齐全。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 15 行",
+      "quote": "四步法指令模型包含：角色、背景、目标、要求"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S015",
+    "type": "judge",
+    "stem": "数字人生成的三个关键操作：选择模板、设置背景、生成数字人视频",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "数字人",
+      "AIGC"
+    ],
+    "explanation": "数字人制作的关键操作是：选择模板、设置背景、生成数字人视频（必要时再配音导出），题干三项与操作流程一致。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 16 行",
+      "quote": "数字人生成的三个关键操作：选择模板、设置背景、生成数字人视频"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S016",
+    "type": "judge",
+    "stem": "国家秘密载体可以由个人销毁",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "answer_text": "错误",
+    "original_answer": "错误",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "保密",
+      "秘密载体"
+    ],
+    "explanation": "国家秘密载体必须由保密工作机构或指定单位、专人按规定销毁并履行登记手续，任何个人不得擅自销毁，故题干错误。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 17 行",
+      "quote": "国家秘密载体可以由个人销毁"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与保密管理规定一致"
+    }
+  },
+  {
+    "id": "S017",
+    "type": "judge",
+    "stem": "严禁将未经安全技术处理的退出行用的涉密信息设备赠送、出售、丢弃或者改作其他用途",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "保密",
+      "涉密设备"
+    ],
+    "explanation": "涉密信息设备退出使用必须做安全技术处理或按规定销毁，严禁赠送、出售、丢弃或改作他用，题干表述正确。注：题干“退出行用”应为“退出使用”的笔误。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 18 行",
+      "quote": "严禁将未经安全技术处理的退出行用的涉密信息设备赠送、出售、丢弃或者改作其他用途"
+    },
+    "verify": {
+      "status": "flagged",
+      "note": "题干“退出行用”疑为“退出使用”笔误，答案保留“正确”"
+    }
+  },
+  {
+    "id": "S018",
+    "type": "judge",
+    "stem": "因对外沟通需求，可以卸载、修改涉密信息系统的安全技术程序、管理程序",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "answer_text": "错误",
+    "original_answer": "错误",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "保密",
+      "涉密系统"
+    ],
+    "explanation": "涉密信息系统的安全技术程序和管理程序严禁擅自卸载、修改；“对外沟通需要”不是豁免理由，反而会构成泄密隐患，故题干错误。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 19 行",
+      "quote": "因对外沟通需求，可以卸载、修改涉密信息系统的安全技术程序、管理程序"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《培训考点0807》保密要求一致"
+    }
+  },
+  {
+    "id": "S019",
+    "type": "judge",
+    "stem": "移动爱家的品牌口号是“移动爱家，让家更有AI”",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "移动爱家",
+      "口号"
+    ],
+    "explanation": "移动爱家的品牌口号为“移动爱家，让家更有AI”，题干表述正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 20 行",
+      "quote": "移动爱家的品牌口号是“移动爱家，让家更有AI”"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S020",
+    "type": "judge",
+    "stem": "咪咕品牌屋中的“品牌识别”体系，涵盖了视觉识别、听觉识别、语言识别和动态识别四个维度",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "咪咕",
+      "品牌识别"
+    ],
+    "explanation": "咪咕品牌屋中的“品牌识别”体系覆盖视觉识别、听觉识别、语言识别、动态识别四个维度，题干表述正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 21 行",
+      "quote": "咪咕品牌屋中的“品牌识别”体系，涵盖了视觉识别、听觉识别、语言识别和动态识别四个维度"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S021",
+    "type": "judge",
+    "stem": "“九天”是中国移动旗下的云计算品牌",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "answer_text": "错误",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "九天",
+      "移动云"
+    ],
+    "explanation": "“九天”是中国移动的通用人工智能基础大模型（AI基座）品牌；中国移动的云计算品牌是“移动云”。二者不可混淆，故题干错误。原答案“正确”有误，已更正。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 22 行",
+      "quote": "“九天”是中国移动旗下的云计算品牌"
+    },
+    "verify": {
+      "status": "corrected",
+      "note": "原答案 正确 → 错误：九天=AI大模型基座（见问题清单“九天大模型定义”），移动云=云计算品牌（见《一班复习资料》算力服务构成）"
+    }
+  },
+  {
+    "id": "S022",
+    "type": "judge",
+    "stem": "移动云的品牌定位是“一流云服务品牌”",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "移动云",
+      "定位"
+    ],
+    "explanation": "移动云的品牌定位是“一流云服务品牌”，是公司算力服务（数据中心、移动云、移动云应用）的重要承载。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 23 行",
+      "quote": "移动云的品牌定位是“一流云服务品牌”"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S023",
+    "type": "judge",
+    "stem": "梧桐大数据寓意为\"梧桐花开、凤凰自来”",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-brand",
+    "tags": [
+      "梧桐大数据"
+    ],
+    "explanation": "梧桐大数据寓意“梧桐花开、凤凰自来”，以梧桐引凤比喻汇聚数据伙伴、共建数据生态。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 24 行",
+      "quote": "梧桐大数据寓意为\"梧桐花开、凤凰自来”"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S024",
+    "type": "judge",
+    "stem": "沟通是为了一个设定的目标，把信息、思想和情感在个人或群体间传递，并且达成共同协议的过程",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-comm",
+    "tags": [
+      "沟通",
+      "定义"
+    ],
+    "explanation": "沟通是为设定的目标，把信息、思想和情感在个人或群体间传递，并达成共同协议的过程，题干准确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 25 行",
+      "quote": "沟通是为了一个设定的目标，把信息、思想和情感在个人或群体间传递，并且达成共同协议的过程"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S025",
+    "type": "judge",
+    "stem": "理性宣传：基于事实、科学分析、逻辑论证，强调理性思考和客观证据",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-comm",
+    "tags": [
+      "理性宣传"
+    ],
+    "explanation": "理性宣传强调以事实为基础、以科学分析和逻辑论证为支撑，靠客观证据说服受众，题干正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 26 行",
+      "quote": "理性宣传：基于事实、科学分析、逻辑论证，强调理性思考和客观证据"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S026",
+    "type": "judge",
+    "stem": "凡事皆项目，一切皆可以项目化运作",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-comm",
+    "tags": [
+      "项目化运作"
+    ],
+    "explanation": "“凡事皆项目”强调任何工作都可用项目化方式管理：明确目标、组织资源、控制工期与预算，题干正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 27 行",
+      "quote": "凡事皆项目，一切皆可以项目化运作"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S027",
+    "type": "judge",
+    "stem": "严禁未经授权、未部署防病毒软件的终端接入生产/办公/测试/开发环境",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "终端安全",
+      "三严禁"
+    ],
+    "explanation": "严禁未经授权、未部署防病毒软件的终端接入生产/办公/测试/开发环境，这是终端安全管控的硬性要求，题干正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 28 行",
+      "quote": "严禁未经授权、未部署防病毒软件的终端接入生产/办公/测试/开发环境"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《培训考点0807》终端安全要求一致"
+    }
+  },
+  {
+    "id": "S028",
+    "type": "judge",
+    "stem": "严禁邮件正文/附件中存在与移动项目相关的明文密码、涉密信息不加密，发送、接收带“毒”的文件",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "邮件安全",
+      "涉密"
+    ],
+    "explanation": "严禁邮件正文或附件出现与移动项目相关的明文密码、涉密信息未加密，严禁发送或接收带“毒”文件，题干正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 29 行",
+      "quote": "严禁邮件正文/附件中存在与移动项目相关的明文密码、涉密信息不加密，发送、接收带“毒”的文件"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《培训考点0807》邮件安全要求一致"
+    }
+  },
+  {
+    "id": "S029",
+    "type": "judge",
+    "stem": "严禁未经授权进行生产系统代码或配置变更;严禁未签订保密协议;严禁因利益驱使、商业交换、技术交流等无意/故意泄露",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "代码变更",
+      "保密协议"
+    ],
+    "explanation": "严禁未经授权变更生产系统代码或配置，严禁未签保密协议即接触项目，严禁因利益驱使、商业交换、技术交流等无意或故意泄露，题干正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 30 行",
+      "quote": "严禁未经授权进行生产系统代码或配置变更;严禁未签订保密协议;严禁因利益驱使、商业交换、技术交流等无意/故意泄露"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《培训考点0807》信息安全要求一致"
+    }
+  },
+  {
+    "id": "S030",
+    "type": "judge",
+    "stem": "可以使用互联网云/服务器部署移动相关测试环境",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "answer_text": "错误",
+    "original_answer": "错误",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "测试环境",
+      "上云合规"
+    ],
+    "explanation": "移动相关测试环境严禁部署在互联网云或公网服务器，必须在公司合规的内网/自有云环境中运行，故题干错误。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 31 行",
+      "quote": "可以使用互联网云/服务器部署移动相关测试环境"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S031",
+    "type": "judge",
+    "stem": "3CC技术：对裸眼3D、高清直播等新业务，高话务密集场景重点支撑，现网部署需重点攻关显标优化及速率能优化",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-network",
+    "tags": [
+      "3CC",
+      "载波聚合"
+    ],
+    "explanation": "3CC即三载波聚合，聚合三个载波提升峰值速率与容量，面向裸眼3D、高清直播等新业务及高话务密集场景重点支撑；现网部署需重点攻关覆盖与速率性能优化。题干中“显标优化”“速率能优化”应为录入笔误，不影响判断。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 32 行",
+      "quote": "3CC技术：对裸眼3D、高清直播等新业务，高话务密集场景重点支撑，现网部署需重点攻关显标优化及速率能优化"
+    },
+    "verify": {
+      "status": "flagged",
+      "note": "题干有笔误（“显标优化”“速率能优化”），答案保留“正确”"
+    }
+  },
+  {
+    "id": "S032",
+    "type": "judge",
+    "stem": "无线网络AI技术：依靠智能单板构建智能底座，支持精准业务识别，差异化业务保障，业务攒包调度，高精业务栅格画像，从而实现体验智优、运维智简、能效智绿，支撑增量增收、提效降本、护航客满",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "AI+网络",
+      "智能单板"
+    ],
+    "explanation": "无线网络AI以智能单板构建智能底座，支持精准业务识别、差异化业务保障、业务攒包调度、高精业务栅格画像，实现体验智优、运维智简、能效智绿，题干正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 33 行",
+      "quote": "无线网络AI技术：依靠智能单板构建智能底座，支持精准业务识别，差异化业务保障，业务攒包调度，高精业务栅格画像，从而实现体验智优、运维智简、能效智绿，支撑增量增收、提效降本、护航客满"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S033",
+    "type": "judge",
+    "stem": "AI+网络的特性之一是极简用户体验",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "AI+网络",
+      "体验"
+    ],
+    "explanation": "“AI+”网络具备极简用户体验、极简网络运维等特性，题干正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 34 行",
+      "quote": "AI+网络的特性之一是极简用户体验"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S034",
+    "type": "judge",
+    "stem": "模型的通用性指模型在指定训练数据集中的精确性",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "answer_text": "错误",
+    "original_answer": "错误",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "模型能力",
+      "通用性"
+    ],
+    "explanation": "模型通用性指模型跨任务、跨领域的适应能力；在指定训练数据集上的精确性属于准确性/拟合能力，二者概念不同，故题干错误。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 35 行",
+      "quote": "模型的通用性指模型在指定训练数据集中的精确性"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与AI基础概念一致"
+    }
+  },
+  {
+    "id": "S035",
+    "type": "judge",
+    "stem": "大模型的主要挑战之一是如何减少幻觉率",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "answer_text": "正确",
+    "original_answer": "正确",
+    "score": 2,
+    "difficulty": "easy",
+    "kp": "kp-ai",
+    "tags": [
+      "大模型",
+      "幻觉"
+    ],
+    "explanation": "幻觉是大模型的主要挑战之一，指生成看似合理但与事实不符的内容，降低幻觉率是业界重点攻关方向，题干正确。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 36 行",
+      "quote": "大模型的主要挑战之一是如何减少幻觉率"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与AI基础概念一致"
+    }
+  },
+  {
+    "id": "S036",
+    "type": "multiple",
+    "stem": "公文写作的程序：明确公文写作的内容范围、（ ）、选定材料、设计结构、实施写作、修改定稿、提交发表",
+    "options": [
+      {
+        "key": "A",
+        "text": "明确所使用的公文文种"
+      },
+      {
+        "key": "B",
+        "text": "搜集材料"
+      },
+      {
+        "key": "C",
+        "text": "分析材料"
+      },
+      {
+        "key": "D",
+        "text": "提炼观点"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-writing",
+    "tags": [
+      "公文",
+      "写作程序"
+    ],
+    "explanation": "公文写作程序：明确内容范围→明确所用文种→搜集材料→分析材料→提炼观点→选定材料→设计结构→实施写作→修改定稿→提交发表，四项均属其中环节。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 37 行",
+      "quote": "公文写作的程序：明确公文写作的内容范围、（ ）、选定材料、设计结构、实施写作、修改定稿、提交发表"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《移动各条线知识点问题清单》公文写作程序一致"
+    }
+  },
+  {
+    "id": "S037",
+    "type": "multiple",
+    "stem": "广义公文的种类包含?",
+    "options": [
+      {
+        "key": "A",
+        "text": "规章文书"
+      },
+      {
+        "key": "B",
+        "text": "公务文书"
+      },
+      {
+        "key": "C",
+        "text": "信息文书"
+      },
+      {
+        "key": "D",
+        "text": "会议文书"
+      },
+      {
+        "key": "E",
+        "text": "公关文书"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "answer_text": "ABCDE",
+    "original_answer": "ABCDE",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-writing",
+    "tags": [
+      "公文",
+      "种类"
+    ],
+    "explanation": "广义公文包括规章文书、公务文书、信息文书、会议文书、公关文书五类，五项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 38 行",
+      "quote": "广义公文的种类包含?"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S038",
+    "type": "multiple",
+    "stem": "为他人谋取利益是不分正当或不正当，情形有哪些？",
+    "options": [
+      {
+        "key": "A",
+        "text": "实际或者承诺为他人谋取利益的"
+      },
+      {
+        "key": "B",
+        "text": "明知他人有具体请托事项的"
+      },
+      {
+        "key": "C",
+        "text": "履职时未被请托，但事后基于该履职事由收受他人财物的"
+      },
+      {
+        "key": "D",
+        "text": "未承诺、未实际谋取利益，也无任何请托事项"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "answer_text": "ABC",
+    "original_answer": "ABC",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-legal",
+    "tags": [
+      "廉洁从业",
+      "谋取利益"
+    ],
+    "explanation": "为他人谋取利益不论正当与否的三种情形：实际或承诺为他人谋取利益；明知他人有具体请托事项；履职时未被请托、事后基于该履职事由收受财物。D项“未承诺、未实际谋取、也无请托”不构成。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 39 行",
+      "quote": "为他人谋取利益是不分正当或不正当，情形有哪些？"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《培训考点0807》廉洁从业“为他人谋取利益”认定情形一致"
+    }
+  },
+  {
+    "id": "S039",
+    "type": "multiple",
+    "stem": "不遵纪守法将造成的严重的后果，对单位来说有哪些？",
+    "options": [
+      {
+        "key": "A",
+        "text": "将造成公司企业形象受损"
+      },
+      {
+        "key": "B",
+        "text": "员工的忠诚度减弱"
+      },
+      {
+        "key": "C",
+        "text": "被监管部门限制业务开展"
+      },
+      {
+        "key": "D",
+        "text": "顾客流失"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-legal",
+    "tags": [
+      "遵纪守法",
+      "后果"
+    ],
+    "explanation": "不遵纪守法对单位的后果：企业形象受损、员工忠诚度减弱、被监管部门限制业务开展、顾客流失，四项均成立。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 40 行",
+      "quote": "不遵纪守法将造成的严重的后果，对单位来说有哪些？"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S040",
+    "type": "multiple",
+    "stem": "政企自主项目的全生命周期管理，涵盖（ ）等关键环节",
+    "options": [
+      {
+        "key": "A",
+        "text": "售前线索挖掘"
+      },
+      {
+        "key": "B",
+        "text": "售中合同与验收创新"
+      },
+      {
+        "key": "C",
+        "text": "售后智能运维"
+      },
+      {
+        "key": "D",
+        "text": "运营续约驱动"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-policy-ict",
+    "tags": [
+      "政企",
+      "全生命周期"
+    ],
+    "explanation": "政企自主项目全生命周期覆盖售前线索挖掘、售中合同与验收、售后智能运维、运营续约驱动四段闭环，四项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 41 行",
+      "quote": "政企自主项目的全生命周期管理，涵盖（ ）等关键环节"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S041",
+    "type": "multiple",
+    "stem": "九天大模型具备（ ）的特色",
+    "options": [
+      {
+        "key": "A",
+        "text": "高安全"
+      },
+      {
+        "key": "B",
+        "text": "高可控"
+      },
+      {
+        "key": "C",
+        "text": "全国产"
+      },
+      {
+        "key": "D",
+        "text": "全行业"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-ai",
+    "tags": [
+      "九天",
+      "特色"
+    ],
+    "explanation": "九天大模型具备高安全、高可控、全国产、全行业四大特色，四项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 42 行",
+      "quote": "九天大模型具备（ ）的特色"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《一班复习资料》九天“全栈自主可控、全国产化自研”口径一致"
+    }
+  },
+  {
+    "id": "S042",
+    "type": "multiple",
+    "stem": "沟通要素是什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Who"
+      },
+      {
+        "key": "B",
+        "text": "Whom"
+      },
+      {
+        "key": "C",
+        "text": "What"
+      },
+      {
+        "key": "D",
+        "text": "How"
+      },
+      {
+        "key": "E",
+        "text": "Way"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "answer_text": "ABCDE",
+    "original_answer": "ABCDE",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-comm",
+    "tags": [
+      "沟通",
+      "5W"
+    ],
+    "explanation": "沟通要素为5W：Who（谁沟通）、Whom（对谁沟通）、What（沟通什么）、How（怎么沟通）、Way（通过什么渠道），五项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 43 行",
+      "quote": "沟通要素是什么？"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S043",
+    "type": "multiple",
+    "stem": "项目的基本要素是什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "具体的目标"
+      },
+      {
+        "key": "B",
+        "text": "需要组织管理"
+      },
+      {
+        "key": "C",
+        "text": "有开始时间"
+      },
+      {
+        "key": "D",
+        "text": "工期要求"
+      },
+      {
+        "key": "E",
+        "text": "经费限制"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "answer_text": "ABCDE",
+    "original_answer": "ABCDE",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-comm",
+    "tags": [
+      "项目",
+      "要素"
+    ],
+    "explanation": "项目基本要素：具体的目标、需要组织管理、有开始时间、工期要求、经费限制，五项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 44 行",
+      "quote": "项目的基本要素是什么？"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S044",
+    "type": "multiple",
+    "stem": "“AI+”的主要特征有哪些？",
+    "options": [
+      {
+        "key": "A",
+        "text": "集成AI技术以优化流程"
+      },
+      {
+        "key": "B",
+        "text": "关注多模态信息处理"
+      },
+      {
+        "key": "C",
+        "text": "提升系统的自动化能力"
+      },
+      {
+        "key": "D",
+        "text": "简化业务流程"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-ai",
+    "tags": [
+      "AI+",
+      "特征"
+    ],
+    "explanation": "“AI+”的主要特征：集成AI技术优化流程、关注多模态信息处理、提升系统自动化能力、简化业务流程，四项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 45 行",
+      "quote": "“AI+”的主要特征有哪些？"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S045",
+    "type": "multiple",
+    "stem": "关于中国移动AI的体系化结构，下列说法正确的是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "涵盖云、网、边、端等多个层次"
+      },
+      {
+        "key": "B",
+        "text": "大闭环智能"
+      },
+      {
+        "key": "C",
+        "text": "基于人类推理能力"
+      },
+      {
+        "key": "D",
+        "text": "安全可信"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "answer_text": "ABD",
+    "original_answer": "ABD",
+    "score": 3,
+    "difficulty": "hard",
+    "kp": "kp-ai",
+    "tags": [
+      "中国移动AI",
+      "体系结构"
+    ],
+    "explanation": "中国移动AI体系化结构覆盖云、网、边、端多层次，强调大闭环智能与安全可信。C项“基于人类推理能力”不是体系结构特征，故排除。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 46 行",
+      "quote": "关于中国移动AI的体系化结构，下列说法正确的是？"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S046",
+    "type": "single",
+    "stem": "TCP与UDP相比，TCP的传输速率（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "慢"
+      },
+      {
+        "key": "B",
+        "text": "相同"
+      },
+      {
+        "key": "C",
+        "text": "无法比较"
+      },
+      {
+        "key": "D",
+        "text": "快"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "answer_text": "A",
+    "original_answer": "A",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-network",
+    "tags": [
+      "TCP/UDP"
+    ],
+    "explanation": "TCP面向连接、三次握手、确认重传与拥塞控制，开销大；UDP无连接、开销小。因此TCP的传输速率比UDP慢。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 47 行",
+      "quote": "TCP与UDP相比，TCP的传输速率（ ）"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与TCP/IP协议原理一致"
+    }
+  },
+  {
+    "id": "S047",
+    "type": "single",
+    "stem": "PON技术下行信号OLT选择使用（ ）方式进行发送，ONU选择性接收.",
+    "options": [
+      {
+        "key": "A",
+        "text": "单播"
+      },
+      {
+        "key": "B",
+        "text": "广播"
+      },
+      {
+        "key": "C",
+        "text": "组播"
+      },
+      {
+        "key": "D",
+        "text": "多播"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "answer_text": "B",
+    "original_answer": "B",
+    "score": 3,
+    "difficulty": "medium",
+    "kp": "kp-network",
+    "tags": [
+      "PON",
+      "下行"
+    ],
+    "explanation": "PON下行采用广播方式：OLT把下行帧广播到整个ODN，ONU依据LLID选择性接收属于自己的数据。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 48 行",
+      "quote": "PON技术下行信号OLT选择使用（ ）方式进行发送，ONU选择性接收."
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与PON原理一致"
+    }
+  },
+  {
+    "id": "S048",
+    "type": "single",
+    "stem": "FTTR 网络中，从路由器主要起到什么作用？",
+    "options": [
+      {
+        "key": "A",
+        "text": "接入光纤"
+      },
+      {
+        "key": "B",
+        "text": "扩展 Wi-Fi 覆盖范围"
+      },
+      {
+        "key": "C",
+        "text": "管理网络设备"
+      },
+      {
+        "key": "D",
+        "text": "提供有线网络接口"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "answer_text": "B",
+    "original_answer": "B",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-network",
+    "tags": [
+      "FTTR",
+      "从路由"
+    ],
+    "explanation": "FTTR中主光猫负责接入与路由，从路由器（从光猫）部署在各房间，主要作用是扩展Wi-Fi覆盖，实现全屋千兆与无缝漫游。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 49 行",
+      "quote": "FTTR 网络中，从路由器主要起到什么作用？"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《一班复习资料》FTTR“主从光猫、全屋Wi-Fi覆盖”一致"
+    }
+  },
+  {
+    "id": "S049",
+    "type": "single",
+    "stem": "FTTR 网络适合以下哪种场景？",
+    "options": [
+      {
+        "key": "A",
+        "text": "大型工厂"
+      },
+      {
+        "key": "B",
+        "text": "农村偏远地区"
+      },
+      {
+        "key": "C",
+        "text": "普通家庭"
+      },
+      {
+        "key": "D",
+        "text": "户外公共场所"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "answer_text": "C",
+    "original_answer": "A",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-network",
+    "tags": [
+      "FTTR",
+      "场景"
+    ],
+    "explanation": "FTTR（Fiber to the Room，光纤到房间）用主、从光猫把光纤延伸到每个房间，解决家庭Wi-Fi覆盖不全、信号弱、漫游切换的问题，面向家庭娱乐、在线教育、居家办公，最贴合“普通家庭”。大型工厂、户外公共场所需工业级组网方案。原答案A“大型工厂”与FTTR定位不符，已更正为C。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 50 行",
+      "quote": "FTTR 网络适合以下哪种场景？"
+    },
+    "verify": {
+      "status": "corrected",
+      "note": "原答案 A（大型工厂）→ C（普通家庭）：依据FTTR业务定义“光纤延伸到每个房间、覆盖家庭每个角落”"
+    }
+  },
+  {
+    "id": "S050",
+    "type": "single",
+    "stem": "关于安全用电，下列说法中正确的是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "人体只要接触火线就一定会触电"
+      },
+      {
+        "key": "B",
+        "text": "只要站在绝缘板上就不会触电"
+      },
+      {
+        "key": "C",
+        "text": "发生触电时，人体构成电流的通路"
+      },
+      {
+        "key": "D",
+        "text": "通电导线起火时，应立即用水泼灭"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "answer_text": "C",
+    "original_answer": "C",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-safety",
+    "tags": [
+      "安全用电",
+      "触电"
+    ],
+    "explanation": "触电的本质是人体构成电流通路。接触火线未必触电（需形成回路），站绝缘板也不绝对安全；通电导线起火绝不能用水扑救，应先断电再用干粉或二氧化碳灭火器。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 51 行",
+      "quote": "关于安全用电，下列说法中正确的是（ ）。"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与安全用电常识一致"
+    }
+  },
+  {
+    "id": "S051",
+    "type": "single",
+    "stem": "我国安全电压的额定值是工频电压（）V。",
+    "options": [
+      {
+        "key": "A",
+        "text": "36"
+      },
+      {
+        "key": "B",
+        "text": "24"
+      },
+      {
+        "key": "C",
+        "text": "42"
+      },
+      {
+        "key": "D",
+        "text": "12"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "answer_text": "A",
+    "original_answer": "A",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-safety",
+    "tags": [
+      "安全电压"
+    ],
+    "explanation": "我国安全电压额定值等级为42V、36V、24V、12V、6V，一般场所常用36V，故题干对应36V。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 52 行",
+      "quote": "我国安全电压的额定值是工频电压（）V。"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与安全电压等级标准（GB/T 3805）一致"
+    }
+  },
+  {
+    "id": "S052",
+    "type": "single",
+    "stem": "机房安全管理办法中，哪些不能带入机房内（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "单板"
+      },
+      {
+        "key": "B",
+        "text": "电脑"
+      },
+      {
+        "key": "C",
+        "text": "网线"
+      },
+      {
+        "key": "D",
+        "text": "矿泉水"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "answer_text": "D",
+    "original_answer": "D",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-safety",
+    "tags": [
+      "机房管理"
+    ],
+    "explanation": "机房内严禁带入食品饮料等可能造成污染、短路或虫害的物品，矿泉水属于禁止带入物品；单板、电脑、网线属于作业必需。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 53 行",
+      "quote": "机房安全管理办法中，哪些不能带入机房内（ ）。"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S053",
+    "type": "single",
+    "stem": "OTDR的中文名是（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "光时域反射仪"
+      },
+      {
+        "key": "B",
+        "text": "光路保护仪"
+      },
+      {
+        "key": "C",
+        "text": "光路保护器"
+      },
+      {
+        "key": "D",
+        "text": "光动力仪"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "answer_text": "A",
+    "original_answer": "A",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-network",
+    "tags": [
+      "OTDR",
+      "光时域反射仪"
+    ],
+    "explanation": "OTDR全称Optical Time Domain Reflectometer，中文名光时域反射仪，用于测量光纤长度、损耗、断点与接头位置。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 54 行",
+      "quote": "OTDR的中文名是（ ）"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与光通信仪表常识一致"
+    }
+  },
+  {
+    "id": "S054",
+    "type": "single",
+    "stem": "PON技术上行采用（ ） 方式.",
+    "options": [
+      {
+        "key": "A",
+        "text": "拓传方式"
+      },
+      {
+        "key": "B",
+        "text": "广播方式"
+      },
+      {
+        "key": "C",
+        "text": "直连方式"
+      },
+      {
+        "key": "D",
+        "text": "TDMA方式"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "answer_text": "D",
+    "original_answer": "D",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-network",
+    "tags": [
+      "PON",
+      "上行"
+    ],
+    "explanation": "PON上行采用TDMA（时分多址）方式：各ONU在OLT分配的时隙内突发发送，避免上行冲突。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 55 行",
+      "quote": "PON技术上行采用（ ） 方式."
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与PON原理一致"
+    }
+  },
+  {
+    "id": "S055",
+    "type": "single",
+    "stem": "安全的密码设定应包含以下哪些字符.（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "数字，任意字母即可"
+      },
+      {
+        "key": "B",
+        "text": "数字，字母大小写，特殊字符其中三种"
+      },
+      {
+        "key": "C",
+        "text": "数字，字母大小写，特殊字符其中三种"
+      },
+      {
+        "key": "D",
+        "text": "数字，字母大小写"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "answer_text": "B",
+    "original_answer": "B",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-security",
+    "tags": [
+      "口令安全"
+    ],
+    "explanation": "安全口令应包含数字、大写字母、小写字母、特殊字符中的至少三类，并保证足够长度与定期更换。注意：原题库选项B与C文本完全重复（录入缺陷），答案仍按原题库取B；实际作答选“含三类字符”的表述即可。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 56 行",
+      "quote": "安全的密码设定应包含以下哪些字符.（ ）"
+    },
+    "verify": {
+      "status": "flagged",
+      "note": "选项B与C文本重复，属题库录入缺陷；答案保留B"
+    }
+  },
+  {
+    "id": "S056",
+    "type": "multiple",
+    "stem": "安全生产事故中调查组的职责有哪些.（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "查明事故发生的原因、过程和人员伤亡、经济损失情况。"
+      },
+      {
+        "key": "B",
+        "text": "确定事故责任者。"
+      },
+      {
+        "key": "C",
+        "text": "提出事故处理意见和防范措施建议"
+      },
+      {
+        "key": "D",
+        "text": "写出事故调查报告"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-safety",
+    "tags": [
+      "事故调查"
+    ],
+    "explanation": "事故调查组职责：查明事故原因、过程及人员伤亡与经济损失；确定事故责任者；提出处理意见和防范措施建议；写出事故调查报告，四项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 57 行",
+      "quote": "安全生产事故中调查组的职责有哪些.（ ）"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与《生产安全事故报告和调查处理条例》一致"
+    }
+  },
+  {
+    "id": "S057",
+    "type": "multiple",
+    "stem": "上门服务行为中，行走要求（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "追逐、嘻笑打闹"
+      },
+      {
+        "key": "B",
+        "text": "行走时放轻脚步"
+      },
+      {
+        "key": "C",
+        "text": "先客户后自己"
+      },
+      {
+        "key": "D",
+        "text": "不堵塞电梯厅"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "BCD",
+    "original_answer": "BCD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-service",
+    "tags": [
+      "上门服务",
+      "行为规范"
+    ],
+    "explanation": "上门服务行走要求：放轻脚步、先客户后自己、不堵塞电梯厅；追逐嬉笑打闹属于明令禁止行为，故排除A。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 58 行",
+      "quote": "上门服务行为中，行走要求（ ）"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S058",
+    "type": "multiple",
+    "stem": "使用梯子时，应注意哪些事项（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "不准垫高后使用"
+      },
+      {
+        "key": "B",
+        "text": "使用直梯时需有人在旁边看护"
+      },
+      {
+        "key": "C",
+        "text": "梯子根部应该有防滑措施"
+      },
+      {
+        "key": "D",
+        "text": "严禁坐在梯子上操作"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-safety",
+    "tags": [
+      "梯子",
+      "登高作业"
+    ],
+    "explanation": "使用梯子要求：不准垫高后使用；直梯需有人看护；梯脚应有防滑措施；严禁坐在梯子上操作，四项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 59 行",
+      "quote": "使用梯子时，应注意哪些事项（ ）"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与登高作业安全规程一致"
+    }
+  },
+  {
+    "id": "S059",
+    "type": "multiple",
+    "stem": "故障处理的原则包括以下内容（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "先排除外部，再排除传输"
+      },
+      {
+        "key": "B",
+        "text": "先排除线路，后排除支路"
+      },
+      {
+        "key": "C",
+        "text": "先定位到单站，再定位到单板"
+      },
+      {
+        "key": "D",
+        "text": "先排除高阶，再处理低阶"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-service",
+    "tags": [
+      "故障处理",
+      "原则"
+    ],
+    "explanation": "故障处理遵循“先排除外部再排除传输、先线路后支路、先单站后单板、先高阶后低阶”的逐层排除原则，四项全选。另需记住总体原则“先恢复通信，后查找原因”。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 60 行",
+      "quote": "故障处理的原则包括以下内容（ ）。"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S060",
+    "type": "multiple",
+    "stem": "互联网专线客户大面积投诉的原因有：（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "某接入设备故障或受到攻击"
+      },
+      {
+        "key": "B",
+        "text": "某接入设备主备链路同时中断或者单链设备单一链路中断"
+      },
+      {
+        "key": "C",
+        "text": "链路负荷太高引起或线路质量差引起"
+      },
+      {
+        "key": "D",
+        "text": "厂家设备软件或硬件bug引起"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-service",
+    "tags": [
+      "专线",
+      "投诉"
+    ],
+    "explanation": "互联网专线客户大面积投诉常见原因：接入设备故障或被攻击、主备链路同时中断、负荷过高或线路质量差、厂家设备软硬件Bug，四项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 61 行",
+      "quote": "互联网专线客户大面积投诉的原因有：（ ）"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S061",
+    "type": "multiple",
+    "stem": "防止人身电击的技术措施包括（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "绝缘和屏护措施"
+      },
+      {
+        "key": "B",
+        "text": "在容易电击的场合采用安全电压"
+      },
+      {
+        "key": "C",
+        "text": "电气设备进行安全接地"
+      },
+      {
+        "key": "D",
+        "text": "采用微机保护"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "answer_text": "ABC",
+    "original_answer": "ABC",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-safety",
+    "tags": [
+      "电击防护"
+    ],
+    "explanation": "防止人身电击的技术措施包括绝缘和屏护、在易电击场合采用安全电压、电气设备安全接地；微机保护属于继电保护手段，不属于人身电击防护措施。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 62 行",
+      "quote": "防止人身电击的技术措施包括（ ）"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与电气安全技术措施一致"
+    }
+  },
+  {
+    "id": "S062",
+    "type": "multiple",
+    "stem": "工艺检查中下列哪些以属于槽道、桥架检验内容（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "槽道、桥架的安装位置、高度"
+      },
+      {
+        "key": "B",
+        "text": "槽道的穿过楼板孔或墙洞的地方"
+      },
+      {
+        "key": "C",
+        "text": "吊挂、吊挂构件的吊挂安装、涂漆颜色、补漆颜色"
+      },
+      {
+        "key": "D",
+        "text": "水平槽道、垂直槽道的安装规范性、偏差度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-service",
+    "tags": [
+      "工艺",
+      "槽道桥架"
+    ],
+    "explanation": "槽道、桥架检验内容包括：安装位置与高度、穿越楼板孔洞与墙洞的处理、吊挂构件安装及涂漆颜色、水平与垂直槽道安装规范性与偏差度，四项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 63 行",
+      "quote": "工艺检查中下列哪些以属于槽道、桥架检验内容（ ）"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S063",
+    "type": "multiple",
+    "stem": "静态路由的优点包括",
+    "options": [
+      {
+        "key": "A",
+        "text": "管理简单"
+      },
+      {
+        "key": "B",
+        "text": "自动更新路由"
+      },
+      {
+        "key": "C",
+        "text": "提高网络安全性"
+      },
+      {
+        "key": "D",
+        "text": "节省带宽"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "answer_text": "ACD",
+    "original_answer": "ACD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-network",
+    "tags": [
+      "静态路由"
+    ],
+    "explanation": "静态路由优点：管理简单、可控性强因而提升安全性、不额外占用带宽；缺点是不能自动适应拓扑变化（不自动更新路由），故排除B。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 64 行",
+      "quote": "静态路由的优点包括"
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与路由原理一致"
+    }
+  },
+  {
+    "id": "S064",
+    "type": "multiple",
+    "stem": "故障现场抢修小组负责的工作包括（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "现场故障点定位"
+      },
+      {
+        "key": "B",
+        "text": "抢通、修复故障光缆"
+      },
+      {
+        "key": "C",
+        "text": "反馈现场抢修情况和进度"
+      },
+      {
+        "key": "D",
+        "text": "收集故障现场照片"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer_text": "ABCD",
+    "original_answer": "ABCD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-service",
+    "tags": [
+      "抢修",
+      "现场处置"
+    ],
+    "explanation": "现场抢修小组负责：现场故障点定位、抢通修复故障光缆、反馈抢修情况与进度、收集故障现场照片，四项全选。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 65 行",
+      "quote": "故障现场抢修小组负责的工作包括（ ）"
+    },
+    "verify": {
+      "status": "keyed",
+      "note": "示例题库默认答案，按题库口径保留"
+    }
+  },
+  {
+    "id": "S065",
+    "type": "multiple",
+    "stem": "Internet地址分配组织规定的三个网络地址保留用做私有地址（ ），这三个网络的地址不会在因特网上被分配.",
+    "options": [
+      {
+        "key": "A",
+        "text": "172.16.0.0 ~ 172.31.255.255"
+      },
+      {
+        "key": "B",
+        "text": "10.0.0.0 ~10.255.255.255"
+      },
+      {
+        "key": "C",
+        "text": "172.16.0.0 ~ 172.255.255.255"
+      },
+      {
+        "key": "D",
+        "text": "192.168.0.0 ~ 192.168.255.255"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "answer_text": "ABD",
+    "original_answer": "ABD",
+    "score": 3,
+    "difficulty": "easy",
+    "kp": "kp-network",
+    "tags": [
+      "私有地址",
+      "IP"
+    ],
+    "explanation": "RFC1918规定的三段私有地址：10.0.0.0~10.255.255.255、172.16.0.0~172.31.255.255、192.168.0.0~192.168.255.255。C项上界172.255超出172.31，故排除。",
+    "origin": "sample",
+    "source": {
+      "file": "题库/学习资料.xlsx",
+      "locator": "试题表第 66 行",
+      "quote": "Internet地址分配组织规定的三个网络地址保留用做私有地址（ ），这三个网络的地址不会在因特网上被分配."
+    },
+    "verify": {
+      "status": "verified",
+      "note": "与RFC1918私有地址规定一致"
+    }
+  }
+]

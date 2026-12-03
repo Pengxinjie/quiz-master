@@ -1,0 +1,7 @@
+# 后端依赖（Python 3.9+）
+fastapi>=0.110
+uvicorn[standard]>=0.27
+httpx>=0.26
+pydantic>=2.5
+pandas>=2.0
+openpyxl>=3.1

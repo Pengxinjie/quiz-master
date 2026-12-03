@@ -1,0 +1,126 @@
+// 全局状态（reactive）+ 通用动作
+import { reactive, computed } from 'vue';
+import { api } from './api.js';
+
+const savedTheme = localStorage.getItem('qb.theme')
+  || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+export const store = reactive({
+  theme: savedTheme,
+  meta: null,
+  overview: null,
+  knowledge: null,
+  aiConfig: null,
+  health: null,
+  catalog: null,      // 可选模型清单（/api/ai/models）
+  profiles: null,     // 模型配置（/api/ai/profiles）
+  toasts: [],
+  booted: false,
+  practice: null,     // 当前练习会话
+});
+
+export const kpList = computed(() => store.meta?.knowledge_points || []);
+export const kpMap = computed(() => Object.fromEntries(kpList.value.map((k) => [k.id, k])));
+export const kpName = (id) => kpMap.value[id]?.name || id;
+export const totalQuestions = computed(() => kpList.value.reduce((sum, k) => sum + (k.question_count || 0), 0));
+export const aiReady = computed(() => !!store.health?.ai?.ok);
+export const aiLabel = computed(() => {
+  const ai = store.health?.ai;
+  if (!ai) return '未检测';
+  if (ai.provider === 'off') return '已关闭';
+  return ai.model || '';
+});
+
+export function toast(message, type = '') {
+  const id = Math.random().toString(36).slice(2);
+  store.toasts.push({ id, message, type });
+  setTimeout(() => {
+    const idx = store.toasts.findIndex((t) => t.id === id);
+    if (idx >= 0) store.toasts.splice(idx, 1);
+  }, type === 'err' ? 4200 : 2600);
+}
+
+export function setTheme(theme) {
+  store.theme = theme;
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('qb.theme', theme);
+}
+
+export function toggleTheme() {
+  setTheme(store.theme === 'dark' ? 'light' : 'dark');
+}
+
+export async function loadMeta(force = false) {
+  if (store.meta && !force) return store.meta;
+  store.meta = await api.meta();
+  return store.meta;
+}
+
+export async function refreshStats() {
+  const [overview, knowledge] = await Promise.all([api.overview(), api.knowledge()]);
+  store.overview = overview;
+  store.knowledge = knowledge;
+  return { overview, knowledge };
+}
+
+export async function checkHealth() {
+  try {
+    store.health = await api.health();
+  } catch (e) {
+    store.health = { status: 'down', ai: { ok: false, message: e.message, provider: 'off' } };
+  }
+  return store.health;
+}
+
+export async function bootstrap() {
+  await Promise.all([loadMeta(true), refreshStats(), checkHealth()]);
+  store.booted = true;
+}
+
+// 可选模型清单：多处复用，做一次缓存；配置变更后传 force 刷新
+export async function loadCatalog(force = false) {
+  if (store.catalog && !force) return store.catalog;
+  store.catalog = await api.models();
+  return store.catalog;
+}
+
+export async function loadProfiles(force = false) {
+  if (store.profiles && !force) return store.profiles;
+  store.profiles = await api.profiles();
+  return store.profiles;
+}
+
+// 默认模型：把当前默认的那条配置取出来，作为选择器的初始值
+export function defaultPick() {
+  const cur = store.catalog?.current;
+  if (!cur) return { profileId: '', provider: 'local', model: '', label: '', think: false };
+  return {
+    profileId: cur.profile_id || '',
+    provider: cur.provider || 'local',
+    model: cur.model || '',
+    label: cur.label || cur.model || '',
+    think: !!cur.think,
+  };
+}
+
+// 练习会话本地暂存，刷新页面可恢复
+export function savePractice(session) {
+  store.practice = session;
+  try {
+    if (session) localStorage.setItem('qb.practice', JSON.stringify(session));
+    else localStorage.removeItem('qb.practice');
+  } catch (e) { /* 容量不足时忽略 */ }
+}
+
+export function restorePractice() {
+  try {
+    const raw = localStorage.getItem('qb.practice');
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (data?.questionIds?.length) {
+      store.practice = data;
+      return data;
+    }
+  } catch (e) { /* 忽略损坏数据 */ }
+  return null;
+}

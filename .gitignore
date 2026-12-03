@@ -1,0 +1,13 @@
+# 运行时数据（作答记录/收藏/会话）
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# 前端依赖与产物（dist 保留以便无 Node 环境直接部署；如需忽略请删除下一行注释）
+frontend/node_modules/
+frontend/.vite/
+
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
