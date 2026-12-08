@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue';
 import Icon from './Icon.vue';
 import MarkdownView from './MarkdownView.vue';
 import ModelPicker from './ModelPicker.vue';
@@ -16,13 +16,19 @@ const props = defineProps({
 
 const turns = ref([]);          // { id, role, content, reasoning, model, provider, startedAt, latency, fallback, streaming }
 const streaming = ref(false);
+const sending = ref(false);
 const showThink = ref(false);
 const followUp = ref('');
+const composing = ref(false);
 const pick = reactive({ profileId: '', provider: '', model: '', label: '', think: false });
 
+const inputEl = ref(null);
+const logEl = ref(null);
 let seq = 0;
+let controller = null;
 
 const hasResult = computed(() => turns.value.some((t) => t.role === 'assistant'));
+const canSend = computed(() => !!followUp.value.trim() && !streaming.value && !sending.value);
 
 function fmtTime(ms) {
   if (!ms) return '';
@@ -50,33 +56,57 @@ function override() {
   };
 }
 
+function autosize() {
+  const el = inputEl.value;
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = `${Math.min(el.scrollHeight, 132)}px`;
+}
+
+function scrollLog() {
+  nextTick(() => {
+    const el = logEl.value;
+    if (el) el.scrollTop = el.scrollHeight;
+  });
+}
+
 async function ask() {
-  if (streaming.value) return;
+  if (streaming.value || sending.value) return;
   turns.value = [];
+  followUp.value = '';
   await runTurn('/api/ai/explain', {
     question_id: props.questionId,
     mode: props.mode,
     user_answer: props.userAnswer,
     ...override(),
-  }, null);
+  });
 }
 
+/** 发送追问：先落一条用户消息，再流式生成回答 */
 async function askFollow() {
   const text = followUp.value.trim();
-  if (!text || streaming.value) return;
-  followUp.value = '';
-  const history = turns.value
-    .filter((t) => t.content && !t.streaming)
-    .map((t) => ({ role: t.role === 'assistant' ? 'assistant' : 'user', content: t.content }));
-  turns.value.push({ id: ++seq, role: 'user', content: text, model: '', startedAt: Date.now() });
-  await runTurn('/api/ai/chat', {
-    messages: [...history, { role: 'user', content: text }],
-    question_id: props.questionId,
-    ...override(),
-  }, text);
+  if (!text || streaming.value || sending.value) return;
+  sending.value = true;
+  try {
+    const history = turns.value
+      .filter((t) => t.content && !t.streaming)
+      .map((t) => ({ role: t.role === 'assistant' ? 'assistant' : 'user', content: t.content }));
+    turns.value.push({ id: ++seq, role: 'user', content: text, startedAt: Date.now() });
+    followUp.value = '';
+    nextTick(autosize);
+    scrollLog();
+    await runTurn('/api/ai/chat', {
+      messages: [...history, { role: 'user', content: text }],
+      question_id: props.questionId,
+      ...override(),
+    });
+  } finally {
+    sending.value = false;
+    nextTick(() => inputEl.value?.focus());
+  }
 }
 
-async function runTurn(path, body, userText) {
+async function runTurn(path, body) {
   const turn = {
     id: ++seq, role: 'assistant', content: '', reasoning: '',
     model: pick.model || '', provider: pick.provider || '',
@@ -84,42 +114,114 @@ async function runTurn(path, body, userText) {
   };
   turns.value.push(turn);
   streaming.value = true;
+  controller = new AbortController();
   const startedAt = Date.now();
-  await streamAI(path, body, {
-    onStart: (p) => {
-      turn.model = p.model || turn.model;
-      turn.provider = p.provider || turn.provider;
-      turn.think = p.think === true;
-    },
-    onReasoning: (piece) => { turn.reasoning += piece; },
-    onContent: (piece) => { turn.content += piece; },
-    onFallback: (text, hint) => {
-      turn.fallback = true;
-      if (!turn.content) turn.content = text;
-      if (hint) toast(hint, 'err');
-    },
-    onNotice: (msg) => toast(msg),
-    onError: (msg) => {
-      turn.fallback = true;
-      if (!turn.content) turn.content = `调用失败：${msg}`;
-      toast(`AI 不可用：${msg}`, 'err');
-    },
-    onDone: (p) => {
-      turn.latency = p?.latency_ms ?? Date.now() - startedAt;
-      if (p?.model) turn.model = p.model;
-      if (p?.provider) turn.provider = p.provider;
-      if (p?.fallback && !turn.content) turn.fallback = true;
-      turn.streaming = false;
-    },
-  });
-  turn.streaming = false;
+  try {
+    await streamAI(path, body, {
+      signal: controller.signal,
+      onStart: (p) => {
+        turn.model = p.model || turn.model;
+        turn.provider = p.provider || turn.provider;
+        turn.think = p.think === true;
+      },
+      onReasoning: (piece) => { turn.reasoning += piece; },
+      onContent: (piece) => {
+        turn.content += piece;
+        if (turns.value[turns.value.length - 1]?.id === turn.id) scrollLog();
+      },
+      onFallback: (text, hint) => {
+        turn.fallback = true;
+        if (!turn.content) turn.content = text;
+        if (hint) toast(hint, 'err');
+      },
+      onNotice: (msg) => toast(msg),
+      onAbort: () => {
+        if (!turn.content) turn.content = '（已停止生成）';
+        else turn.content += '\n\n（已停止生成）';
+      },
+      onError: (msg) => {
+        turn.fallback = true;
+        if (!turn.content) turn.content = `调用失败：${msg}`;
+        toast(`AI 不可用：${msg}`, 'err');
+      },
+      onDone: (p) => {
+        turn.latency = p?.latency_ms ?? Date.now() - startedAt;
+        if (p?.model) turn.model = p.model;
+        if (p?.provider) turn.provider = p.provider;
+        if (p?.fallback && !turn.content) turn.fallback = true;
+      },
+    });
+  } finally {
+    turn.streaming = false;
+    streaming.value = false;
+    controller = null;
+    scrollLog();
+  }
   if (!turn.content) {
     turn.fallback = true;
     turn.content = '没有获取到内容，请重试或检查模型配置。';
   }
-  streaming.value = false;
-  if (userText) followUp.value = '';
 }
+
+function stop() {
+  controller?.abort();
+}
+
+/** 重新编辑已发送的追问：回滚到该条之前并回填输入框 */
+function editTurn(turn) {
+  if (streaming.value) return;
+  const idx = turns.value.findIndex((t) => t.id === turn.id);
+  if (idx < 0) return;
+  turns.value = turns.value.slice(0, idx);
+  followUp.value = turn.content;
+  nextTick(() => {
+    autosize();
+    inputEl.value?.focus();
+    const el = inputEl.value;
+    if (el) el.setSelectionRange(el.value.length, el.value.length);
+  });
+  toast('已回填到输入框，可修改后重新发送');
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('已复制', 'ok');
+  } catch (e) {
+    toast('复制失败，请手动选择文本', 'err');
+  }
+}
+
+/** 回车发送：中文输入法选词、Shift 换行、流式中都不发 */
+function onKeydown(e) {
+  // 组合输入（拼音选词）阶段一律不发送
+  if (composing.value || e.isComposing || e.keyCode === 229) return;
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (canSend.value) askFollow();
+    return;
+  }
+  // 其余按键不要冒泡到全局快捷键（空格暂停、Enter 交卷等）
+  e.stopPropagation();
+}
+
+function onInput(e) {
+  followUp.value = e.target.value;
+  autosize();
+}
+
+watch(() => props.questionId, () => {
+  if (streaming.value) controller?.abort();
+  turns.value = [];
+  followUp.value = '';
+  streaming.value = false;
+  nextTick(autosize);
+});
+
+onBeforeUnmount(() => {
+  if (streaming.value) controller?.abort();
+});
 </script>
 
 <template>
@@ -139,7 +241,7 @@ async function runTurn(path, body, userText) {
 
     <div v-if="!hasResult" class="ai-body">{{ initial }}</div>
 
-    <div v-else class="ai-log">
+    <div v-else ref="logEl" class="ai-log">
       <div v-for="t in turns" :key="t.id" class="ai-turn" :class="t.role">
         <div v-if="t.reasoning" class="think-box">
           <button class="think-toggle" @click="showThink = !showThink">
@@ -148,22 +250,41 @@ async function runTurn(path, body, userText) {
           </button>
           <pre v-if="showThink" class="think-body">{{ t.reasoning }}</pre>
         </div>
-        <MarkdownView v-if="t.content" class="ai-body md" :text="t.content" :streaming="t.streaming" />
-        <div v-if="t.role === 'assistant'" class="ai-turn-meta">
-          <span class="tag" :class="t.fallback ? 'tag-orange' : 'tag-purple'">{{ modelOf(t) }}</span>
-          <span v-if="t.think" class="tag tag-purple">思考</span>
+        <div v-if="t.role === 'user'" class="ai-user-bubble">
+          <MarkdownView class="ai-body md" :text="t.content" />
+        </div>
+        <template v-else>
+          <MarkdownView v-if="t.content" class="ai-body md" :text="t.content" :streaming="t.streaming" />
+          <div class="ai-turn-meta">
+            <span class="tag" :class="t.fallback ? 'tag-orange' : 'tag-purple'">{{ modelOf(t) }}</span>
+            <span v-if="t.think" class="tag tag-purple">思考</span>
+            <span class="meta-item">{{ fmtTime(t.startedAt) }}</span>
+            <span v-if="t.latency !== null" class="meta-item">耗时 {{ fmtLatency(t.latency) }}</span>
+            <button v-if="!t.streaming && t.content" class="meta-btn" @click="copyText(t.content)">复制</button>
+          </div>
+        </template>
+        <div v-if="t.role === 'user'" class="ai-turn-meta" style="justify-content: flex-end">
           <span class="meta-item">{{ fmtTime(t.startedAt) }}</span>
-          <span v-if="t.latency !== null" class="meta-item">耗时 {{ fmtLatency(t.latency) }}</span>
+          <button v-if="!streaming" class="meta-btn" @click="editTurn(t)">重新编辑</button>
+          <button class="meta-btn" @click="copyText(t.content)">复制</button>
         </div>
       </div>
     </div>
 
     <div v-if="hasResult" class="ai-ask">
-      <input
-        v-model="followUp" class="input" placeholder="继续追问，例如：为什么 D 是错的？"
-        :disabled="streaming" @keydown.enter.stop.prevent="askFollow" @keydown.stop
+      <textarea
+        ref="inputEl" class="textarea ai-ask-input" rows="1"
+        :value="followUp" :disabled="streaming"
+        placeholder="继续追问，例如：为什么 D 是错的？（Enter 发送，Shift+Enter 换行）"
+        @input="onInput"
+        @keydown="onKeydown"
+        @compositionstart="composing = true"
+        @compositionend="composing = false"
       />
-      <button class="btn btn-sm btn-ai" :disabled="streaming || !followUp.trim()" @click="askFollow">
+      <button v-if="streaming" class="btn btn-sm" @click="stop">
+        <Icon name="x" :size="12" /> 停止
+      </button>
+      <button class="btn btn-sm btn-ai" :disabled="!canSend" @click="askFollow">
         <Icon name="send" :size="12" /> 追问
       </button>
     </div>

@@ -289,8 +289,12 @@ function autoGrow() {
   el.style.height = `${Math.min(el.scrollHeight, 168)}px`;
 }
 
+const composing = ref(false);
+
 function onKeydown(e) {
-  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+  // 中文输入法选词时的回车不能直接发送
+  if (composing.value || e.isComposing || e.keyCode === 229) return;
+  if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
     send();
   }
@@ -421,8 +425,9 @@ onBeforeUnmount(() => {
       <div class="composer">
         <textarea
           ref="textareaEl" v-model="input" class="composer-input" rows="1"
-          placeholder="问点什么，例如：判断推理题的答题技巧有哪些？"
+          placeholder="问点什么，例如：判断推理题的答题技巧有哪些？（Enter 发送，Shift+Enter 换行）"
           @input="autoGrow" @keydown="onKeydown"
+          @compositionstart="composing = true" @compositionend="composing = false"
         />
 
         <div class="composer-bar">

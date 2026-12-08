@@ -854,14 +854,23 @@ html[data-theme='dark'] ::-webkit-scrollbar-thumb { background: rgba(255, 255, 2
 /* AI 讲解内的多轮追问 */
 .ai-picker { margin-left: 4px; }
 .ai-picker .pill { height: 26px; font-size: 12px; padding: 0 9px; }
-.ai-log { display: flex; flex-direction: column; gap: 12px; }
-.ai-turn.user {
-  align-self: flex-end; max-width: 88%; padding: 8px 12px; border-radius: 10px;
-  background: var(--blue-soft); color: var(--text); font-size: 14px;
+.ai-log {
+  display: flex; flex-direction: column; gap: 10px;
+  max-height: 440px; overflow-y: auto; padding-right: 6px;
 }
+.ai-turn { display: flex; flex-direction: column; }
+.ai-turn.user { align-items: flex-end; }
+.ai-user-bubble {
+  max-width: 88%; padding: 9px 13px; border-radius: 12px 12px 4px 12px;
+  background: var(--blue-soft); color: var(--text); font-size: 14.5px;
+}
+.ai-user-bubble .md { font-size: 14.5px; }
 .ai-turn-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-.ai-ask { display: flex; gap: 8px; margin-top: 12px; }
-.ai-ask .input { height: 36px; font-size: 13.5px; }
+.ai-ask { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; }
+.ai-ask-input {
+  flex: 1; min-height: 38px; max-height: 132px; resize: none;
+  line-height: 1.55; padding: 9px 12px; font-size: 14px;
+}
 
 /* 题目反馈 */
 .fb { margin-top: 10px; }
