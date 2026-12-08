@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from .. import db
 from ..schemas import NotePayload
-from ..services import grading
+from ..services import analytics, grading
 
 router = APIRouter(prefix="/api/questions", tags=["questions"])
 
@@ -71,6 +71,13 @@ def list_questions(
     elif status in ("wrong", "correct"):
         want = 1 if status == "correct" else 0
         where.append(f"q.id IN (SELECT question_id FROM ranked WHERE rn=1 AND is_correct={want})")
+    elif status == "partial":
+        # 多选题只选了部分正确项（少选）：判分口径与「错题本 → 多选少选」一致
+        picked = [x["id"] for x in analytics.partial_multiple(500, eid)["items"]]
+        if not picked:
+            return {"total": 0, "page": page, "page_size": page_size, "exam": eid, "items": []}
+        where.append("q.id IN (%s)" % ",".join("?" * len(picked)))
+        params += picked
 
     clause = " AND ".join(where)
     total = db.query_one(f"{LATEST} SELECT COUNT(*) c FROM questions q WHERE {clause}", params)

@@ -20,6 +20,7 @@ const pageSize = 20;
 const loading = ref(true);
 const expanded = ref('');
 const tags = ref([]);
+const partialCount = ref(0);
 const query = reactive({ search: '', kp: '', type: '', tag: '', status: 'all', origin: '', verify: '' });
 const edits = reactive({});       // { [qid]: { note, tags } }
 const savingId = ref('');
@@ -57,6 +58,15 @@ async function loadTags() {
     tags.value = res.items;
   } catch (e) {
     tags.value = [];
+  }
+}
+
+async function loadPartialCount() {
+  try {
+    const res = await api.partialQuestions(1);
+    partialCount.value = res.total || 0;
+  } catch (e) {
+    partialCount.value = 0;
   }
 }
 
@@ -139,7 +149,7 @@ function stemHtml(q) {
   return kw ? highlight(q.stem, kw.split(/\s+/)) : escapeHtml(q.stem);
 }
 
-onMounted(() => { load(); loadTags(); });
+onMounted(() => { load(); loadTags(); loadPartialCount(); });
 
 // 由快速搜题跳转过来时，带上关键词直接筛选
 watch(() => route.query.search, (kw) => {
@@ -190,6 +200,7 @@ watch(activeExam, () => {
         <option value="all">全部状态</option>
         <option value="unanswered">未做过</option>
         <option value="wrong">最近做错</option>
+        <option value="partial">多选少选{{ partialCount ? `（${partialCount}）` : '' }}</option>
         <option value="correct">最近做对</option>
         <option value="bookmarked">已收藏</option>
         <option value="noted">有笔记</option>
@@ -201,6 +212,10 @@ watch(activeExam, () => {
       <button class="btn btn-sm btn-ghost" @click="() => { Object.assign(query, { search: '', kp: '', type: '', tag: '', status: 'all', origin: '', verify: '' }); reload(); }">
         <Icon name="refresh" :size="13" /> 重置
       </button>
+    </div>
+
+    <div v-if="query.status === 'partial'" class="small muted" style="margin-bottom: 8px">
+      当前筛选：多选题中只选了部分正确项（少选）的题，共 {{ total }} 题；选错项的题不在此列。
     </div>
 
     <div class="card list-card">
