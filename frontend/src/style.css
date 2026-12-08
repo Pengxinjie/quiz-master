@@ -1027,3 +1027,179 @@ html[data-theme='dark'] ::-webkit-scrollbar-thumb { background: rgba(255, 255, 2
   .opt { padding: 12px 13px; }
   .sheet-cell { font-size: 12px; }
 }
+
+/* ============================================================
+   外观 2.0 · 更大字号与图标、更紧凑留白、更精致的层次
+   （追加在末尾，统一覆盖上面的基准值）
+   ============================================================ */
+:root { --sidebar-w: 268px; --topbar-h: 58px; }
+
+body {
+  font-size: 16px;
+  line-height: 1.62;
+  background:
+    radial-gradient(1100px 520px at 8% -12%, rgba(10, 132, 255, 0.10), transparent 62%),
+    radial-gradient(900px 480px at 108% 4%, rgba(175, 82, 222, 0.08), transparent 58%),
+    var(--bg);
+  background-attachment: fixed;
+}
+html[data-theme='dark'] body {
+  background:
+    radial-gradient(1100px 520px at 8% -12%, rgba(10, 132, 255, 0.14), transparent 62%),
+    radial-gradient(900px 480px at 108% 4%, rgba(191, 90, 242, 0.12), transparent 58%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* 图标统一按当前字号比例放大，避免各处硬编码 size 造成大小不一 */
+svg { width: 1.16em; height: 1.16em; vertical-align: -0.15em; flex: 0 0 auto; }
+
+/* —— 布局：收窄外边距，同时放大内容区 —— */
+.page { max-width: 1460px; padding: 20px 26px 40px; }
+.page-head { margin-bottom: 15px; gap: 12px; }
+.topbar { padding: 0 24px; }
+.sidebar { padding: 0 12px 14px; border-right: 1px solid var(--line); }
+.card-pad { padding: 18px 20px; }
+.card-head { margin-bottom: 12px; gap: 10px; }
+.card { border-radius: 14px; }
+.grid { gap: 12px; }
+.divider { margin: 11px 0; }
+.empty { padding: 34px 18px; }
+.hero { padding: 24px 26px; }
+.hero-actions { margin-top: 14px; gap: 8px; }
+.kp-grid { grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 11px; }
+
+/* —— 字号：整体再放大一档 —— */
+.page-title { font-size: 27px; }
+.page-desc { font-size: 14px; margin-top: 3px; }
+.card-title { font-size: 15.5px; }
+.card-sub { font-size: 13px; }
+.small { font-size: 13px; }
+.muted { color: var(--text-3); }
+
+.btn { height: 36px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 13px; border-radius: 9px; }
+.btn-lg { height: 46px; padding: 0 24px; font-size: 15.5px; border-radius: 12px; }
+.chip { height: 34px; padding: 0 14px; font-size: 14px; border-radius: 20px; }
+.chip-count { font-size: 12px; }
+.tag { font-size: 12.5px; padding: 3px 9px; }
+.input, .select, .textarea { height: 40px; font-size: 14.5px; border-radius: 10px; }
+.textarea { min-height: 88px; padding: 11px 13px; }
+.field-label { font-size: 13.5px; }
+.small.muted, .field-hint { font-size: 12.5px; }
+
+.nav-item { height: 39px; font-size: 14.5px; border-radius: 10px; gap: 11px; }
+.nav-ico { width: 19px; height: 19px; flex: 0 0 19px; }
+.nav-count { font-size: 12px; }
+.side-label { font-size: 11.5px; letter-spacing: 0.06em; }
+
+.stat { padding: 16px 17px; }
+.stat-label { font-size: 13px; gap: 6px; }
+.stat-value { font-size: 32px; }
+.stat-value small { font-size: 14px; }
+.stat-foot { font-size: 12.5px; }
+
+.kp-card { padding: 14px 15px; }
+.kp-name { font-size: 15px; }
+.kp-meta { font-size: 12.5px; }
+
+.hero h2 { font-size: 24px; }
+.hero p { font-size: 14.5px; }
+
+.q-stem { font-size: 19px; line-height: 1.72; }
+.q-id { font-size: 12.5px; }
+.q-card { padding: 22px 24px 18px; }
+.opt { padding: 13px 15px; }
+.opt-text { font-size: 15.5px; }
+.explain-text { font-size: 15px; }
+.banner { font-size: 14.5px; }
+.q-row { padding: 15px 18px; }
+.q-row-stem { font-size: 15px; }
+.opt-mini { font-size: 14px; }
+.ai-body, .md, .bubble, .composer-input { font-size: 15px; }
+.dropzone { padding: 24px 16px; font-size: 14px; }
+.test-result { font-size: 13.5px; }
+
+/* —— 质感：渐变、层次与交互反馈 —— */
+.sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+  backdrop-filter: saturate(180%) blur(24px);
+}
+html[data-theme='dark'] .sidebar {
+  background: linear-gradient(180deg, rgba(34, 34, 38, 0.94), rgba(24, 24, 27, 0.88));
+}
+.brand-mark {
+  width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; font-size: 18px;
+  box-shadow: 0 8px 18px -10px rgba(0, 122, 255, 0.95);
+}
+.brand-name { font-size: 16px; }
+.nav-item.router-link-active {
+  background: linear-gradient(135deg, #1a86ff, #0066e0);
+  box-shadow: 0 8px 18px -10px rgba(0, 102, 232, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 14px 32px -26px rgba(0, 0, 0, 0.34);
+}
+.card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.stat { position: relative; overflow: hidden; }
+.stat::before {
+  content: ''; position: absolute; left: 0; top: 14%; bottom: 14%; width: 3px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, rgba(0, 122, 255, 0.95), rgba(0, 122, 255, 0.25));
+}
+.stat:nth-child(2)::before { background: linear-gradient(180deg, rgba(52, 199, 89, 0.95), rgba(52, 199, 89, 0.25)); }
+.stat:nth-child(3)::before { background: linear-gradient(180deg, rgba(255, 149, 0, 0.95), rgba(255, 149, 0, 0.25)); }
+.stat:nth-child(4)::before { background: linear-gradient(180deg, rgba(255, 59, 48, 0.9), rgba(255, 59, 48, 0.22)); }
+
+.hero {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(620px 260px at 96% -30%, rgba(175, 82, 222, 0.16), transparent 70%),
+    linear-gradient(120deg, rgba(0, 122, 255, 0.12), rgba(255, 255, 255, 0) 62%),
+    var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -32px rgba(0, 62, 160, 0.42);
+}
+html[data-theme='dark'] .hero {
+  background:
+    radial-gradient(620px 260px at 96% -30%, rgba(191, 90, 242, 0.22), transparent 70%),
+    linear-gradient(120deg, rgba(10, 132, 255, 0.18), rgba(255, 255, 255, 0) 62%),
+    var(--surface);
+}
+
+.btn { transition: transform 120ms var(--ease), box-shadow 180ms var(--ease), background 180ms var(--ease), border-color 180ms var(--ease); }
+.btn:active { transform: scale(0.975); }
+.btn-primary { background: linear-gradient(180deg, #1f8bff, #0066e6); box-shadow: 0 8px 18px -12px rgba(0, 102, 230, 0.95); }
+.btn-primary:hover { background: linear-gradient(180deg, #3399ff, #0a6ff0); }
+.btn-ai { box-shadow: 0 8px 20px -12px rgba(125, 75, 214, 0.95); }
+.input:focus, .select:focus, .textarea:focus {
+  border-color: rgba(0, 122, 255, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+  outline: none;
+}
+
+.progress { height: 6px; }
+.progress > i { background: linear-gradient(90deg, #59aaff, #007aff); }
+.progress.green > i { background: linear-gradient(90deg, #63df85, #22a745); }
+.progress.orange > i { background: linear-gradient(90deg, #ffc061, #e88a00); }
+
+.tag { font-weight: 560; }
+.chip { transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms; }
+.chip:active { transform: scale(0.975); }
+.sheet-cell { border-radius: 8px; }
+.sheet-cell.cur { box-shadow: 0 0 0 2px var(--blue), 0 4px 10px -6px rgba(0, 122, 255, 0.8); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+
+/* 移动端：字号略收，留白进一步压缩 */
+@media (max-width: 800px) {
+  body { font-size: 15.5px; }
+  .page { padding: 14px 12px 58px; }
+  .page-title { font-size: 23px; }
+  .hero { padding: 18px; }
+  .hero h2 { font-size: 20px; }
+  .card-pad { padding: 15px 14px; }
+  .q-stem { font-size: 17px; }
+  .stat-value { font-size: 27px; }
+  .grid { gap: 10px; }
+}

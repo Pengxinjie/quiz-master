@@ -79,9 +79,13 @@ def request_overrides(payload: Any) -> Dict[str, Any]:
 
 def _from_profile(row: Any, s: Dict[str, str]) -> LLMConfig:
     """按 model_profiles 的一条记录构造配置，生成参数仍取全局设置。"""
+    provider = (row["provider"] or "local").lower()
+    base = (row["base_url"] or "").rstrip("/")
+    if provider == "local" and not base:
+        base = s.get("local_base_url") or "http://127.0.0.1:11434"   # 本地默认走 Ollama 端口
     return LLMConfig(
-        provider=(row["provider"] or "local").lower(),
-        base_url=(row["base_url"] or "").rstrip("/"),
+        provider=provider,
+        base_url=base,
         model=row["model"] or "qwen3.5-4b",
         api_key=row["api_key"] or "",
         temperature=_f(s.get("temperature"), 0.3),

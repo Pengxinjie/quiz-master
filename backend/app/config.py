@@ -19,9 +19,10 @@ PORT = int(os.getenv("QB_PORT", "8000"))
 SERVE_FRONTEND = os.getenv("QB_SERVE_FRONTEND", "1") == "1"
 
 APP_NAME = "智能刷题系统"
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.3.0"
 
 # 模型默认配置（首次启动写入 settings，之后可在界面修改）
+# 默认统一走本地部署的 qwen3.5-4b：解析、讲解、复习规划、出题都无需联网。
 DEFAULT_AI = {
     "provider": os.getenv("QB_AI_PROVIDER", "local"),          # local | api | off
     "active_profile_id": os.getenv("QB_ACTIVE_PROFILE", ""),   # 当前默认模型（model_profiles.id）
