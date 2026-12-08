@@ -1304,3 +1304,37 @@ html[data-theme='dark'] .hero {
 .review-stem { font-size: 14.5px; line-height: 1.72; margin-top: 2px; }
 .review-ans { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 13px; }
 .opt-mini.no { color: var(--red); font-weight: 600; }
+
+/* ============================ Hero 在浅色主题下的可读性 ============================ */
+/* 原样式是深蓝渐变配白字；2.0 把底色改成浅色玻璃后，文字颜色必须跟着换 */
+.hero { color: var(--text); }
+.hero h2 { color: var(--text); }
+.hero p { color: var(--text-2); }
+.hero::after {
+  background: radial-gradient(circle, rgba(0, 122, 255, 0.16), rgba(0, 122, 255, 0));
+}
+html[data-theme='dark'] .hero::after {
+  background: radial-gradient(circle, rgba(191, 90, 242, 0.22), rgba(191, 90, 242, 0));
+}
+.hero .btn {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--text);
+  backdrop-filter: none;
+  box-shadow: var(--shadow-sm);
+}
+.hero .btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.hero .btn-primary {
+  background: linear-gradient(180deg, #1f8bff, #0066e6);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 22px -14px rgba(0, 102, 230, 0.95);
+}
+.hero .btn-primary:hover {
+  background: linear-gradient(180deg, #3399ff, #0a6ff0);
+  color: #fff;
+}
