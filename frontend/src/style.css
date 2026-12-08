@@ -1360,3 +1360,16 @@ html[data-theme='dark'] .hero::after {
 .hist-stats > div { display: flex; flex-direction: column; gap: 2px; }
 .hist-stats b { font-size: 18px; font-weight: 660; font-variant-numeric: tabular-nums; }
 .hist-stats span { font-size: 11.5px; color: var(--text-3); }
+
+/* 概览：AI 计划卡固定高度，内部滚动，避免生成后把页面撑高 */
+.plan-card { display: flex; flex-direction: column; min-height: 268px; }
+.plan-body { max-height: 232px; overflow-y: auto; padding-right: 4px; }
+.dashboard-side { align-content: start; }
+
+/* 练习页：未完成会话提示条 */
+.resume-banner {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px; border-color: var(--blue);
+  background: linear-gradient(120deg, var(--blue-soft), transparent 70%);
+}
+.resume-banner .grow { flex: 1; }

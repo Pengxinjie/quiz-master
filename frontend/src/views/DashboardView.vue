@@ -11,6 +11,7 @@ const router = useRouter();
 const loading = ref(true);
 const plan = ref('');
 const planStreaming = ref(false);
+const planBody = ref(null);
 const planHint = ref('');
 
 const overview = computed(() => store.overview || {});
@@ -86,7 +87,11 @@ async function makePlan() {
   plan.value = '';
   planHint.value = '';
   await streamAI('/api/ai/recommend', { limit: 10 }, {
-    onContent: (t) => { plan.value += t; },
+    onContent: (t) => {
+      plan.value += t;
+      const el = planBody.value;
+      if (el) el.scrollTop = el.scrollHeight;
+    },
     onFallback: (text, hint) => {
       if (!plan.value) plan.value = text;
       planHint.value = hint || '';
@@ -213,7 +218,7 @@ onMounted(load);
           </div>
         </div>
 
-        <div class="card card-pad">
+        <div class="card card-pad plan-card">
           <div class="card-head" style="margin-bottom: 8px">
             <div class="card-title"><Icon name="spark" :size="15" /> AI 复习计划</div>
             <button class="btn btn-sm btn-ai" :disabled="planStreaming" @click="makePlan">
@@ -225,19 +230,21 @@ onMounted(load);
           <div v-if="weakList.length" class="row wrap" style="gap: 6px; margin-bottom: 8px">
             <span v-for="w in weakList" :key="w.id" class="tag tag-orange">{{ w.name }} {{ pct(w.accuracy) }}</span>
           </div>
-          <MarkdownView
-            v-if="plan"
-            class="ai-body md" :text="plan" :streaming="planStreaming"
-          />
-          <div v-else class="ai-body" style="min-height: 68px; color: var(--text-3)">
-            <template v-if="aiReady">让模型根据你的掌握度安排今天的复习重点。</template>
-            <template v-else>
-              模型未连接，可到
-              <router-link to="/models">「模型与密钥」</router-link>
-              配置本地部署或 API 通道。
-            </template>
+          <div ref="planBody" class="plan-body">
+            <MarkdownView
+              v-if="plan"
+              class="ai-body md" :text="plan" :streaming="planStreaming"
+            />
+            <div v-else class="ai-body" style="min-height: 68px; color: var(--text-3)">
+              <template v-if="aiReady">让模型根据你的掌握度安排今天的复习重点。</template>
+              <template v-else>
+                模型未连接，可到
+                <router-link to="/models">「模型与密钥」</router-link>
+                配置本地部署或 API 通道。
+              </template>
+            </div>
+            <p v-if="planHint" class="small" style="color: var(--orange); margin-top: 6px">{{ planHint }}</p>
           </div>
-          <p v-if="planHint" class="small" style="color: var(--orange); margin-top: 6px">{{ planHint }}</p>
         </div>
       </div>
     </div>

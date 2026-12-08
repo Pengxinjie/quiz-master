@@ -38,6 +38,7 @@ const current = ref(null);
 const pending = ref([]);
 const loadingQuestion = ref(false);
 const autoSubmitting = ref(false);
+const resumeSession = ref(null);
 
 const kps = computed(() => kpList.value);
 const types = computed(() => (qTypes.value.length
@@ -131,6 +132,7 @@ function presetFromQuery() {
   if (q.kp) cfg.kp = String(q.kp).split(',').filter(Boolean);
   if (q.types) cfg.types = String(q.types).split(',').filter((t) => TYPE_LABEL[t]);
   if (q.duration) cfg.durationMin = Math.max(1, Math.min(600, Number(q.duration)));
+  if (cfg.mode === 'exam') cfg.onlyUnanswered = q.only_unanswered !== '0';
 }
 
 onMounted(async () => {
@@ -144,9 +146,8 @@ onMounted(async () => {
     savePractice(null);
     presetFromQuery();
   } else if (restored && !restored.finished) {
-    session.value = restored;
-    phase.value = 'quiz';
-    await loadQuestion(restored.index);
+    // 不直接跳进答题：先让用户决定继续还是重新组卷，避免看不到题量/难度设置
+    resumeSession.value = restored;
   } else if (restored?.finished) {
     savePractice(null);
   }
@@ -204,11 +205,27 @@ function pickMode(mode) {
     cfg.limit = 50;
     cfg.durationMin = 60;
     cfg.kp = [];
+    cfg.onlyUnanswered = true;   // 模拟考试默认只抽没做过的题，避免重复
   }
+}
+
+function continuePractice() {
+  const s = resumeSession.value;
+  if (!s) return;
+  resumeSession.value = null;
+  session.value = s;
+  phase.value = 'quiz';
+  loadQuestion(s.index);
+}
+
+function discardPractice() {
+  savePractice(null);
+  resumeSession.value = null;
 }
 
 async function start() {
   if (starting.value) return;
+  resumeSession.value = null;
   starting.value = true;
   try {
     const created = await api.createSession({
@@ -580,6 +597,18 @@ function isWrongPick(q, key) {
   <div class="page">
     <!-- ================= 组卷设置 ================= -->
     <template v-if="phase === 'setup'">
+      <div v-if="resumeSession" class="card card-pad resume-banner">
+        <Icon name="clock" :size="15" />
+        <div>
+          有一组未完成的练习：<b>{{ resumeSession.modeLabel || MODE_LABEL[resumeSession.mode] }}</b>
+          · 已答 {{ Object.keys(resumeSession.answers || {}).length }} /
+          {{ resumeSession.questionIds.length }} 题
+        </div>
+        <span class="grow" />
+        <button class="btn btn-sm btn-primary" @click="continuePractice">继续练习</button>
+        <button class="btn btn-sm btn-ghost" @click="discardPractice">放弃并重新组卷</button>
+      </div>
+
       <div class="page-head">
         <div>
           <h1 class="page-title">开始练习</h1>
@@ -716,6 +745,10 @@ function isWrongPick(q, key) {
             <div class="row-between small" style="padding: 4px 0"><span class="muted">题量</span><b>{{ cfg.limit }} 题</b></div>
             <div v-if="cfg.mode === 'exam'" class="row-between small" style="padding: 4px 0">
               <span class="muted">时长</span><b>{{ cfg.durationMin }} 分钟</b>
+            </div>
+            <div class="row-between small" style="padding: 4px 0">
+              <span class="muted">选题范围</span>
+              <b>{{ cfg.onlyUnanswered ? '只抽未做过的题' : '全部题目' }}</b>
             </div>
             <div class="row-between small" style="padding: 4px 0">
               <span class="muted">题型</span>
