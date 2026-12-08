@@ -321,6 +321,15 @@ async def astream(cfg: LLMConfig, messages: List[Dict[str, str]]) -> AsyncIterat
         raise LLMError("模型响应超时", f"超过 {cfg.timeout:.0f}s") from exc
 
 
+async def complete(cfg: LLMConfig, messages: List[Dict[str, str]]) -> str:
+    """非流式语义的补全：复用 astream 汇总正文，便于拿完整 JSON 做结构化处理。"""
+    parts: List[str] = []
+    async for chunk in astream(cfg, messages):
+        if chunk["type"] == "content":
+            parts.append(chunk["text"])
+    return "".join(parts).strip()
+
+
 async def probe(cfg: LLMConfig) -> Dict[str, Any]:
     """连通性探测：返回可用状态、可用模型列表、耗时。"""
     started = time.time()

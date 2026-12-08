@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS exams (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     description TEXT DEFAULT '',
+    exam_at TEXT DEFAULT '',            -- 考试日期（时间轴排序依据）
     sort INTEGER DEFAULT 0,
     created_at TEXT NOT NULL
 );
@@ -68,6 +69,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 CREATE TABLE IF NOT EXISTS attempts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    exam_id TEXT DEFAULT '',
     session_id TEXT,
     question_id TEXT NOT NULL,
     user_answer TEXT NOT NULL,
@@ -206,8 +208,10 @@ def list_exams() -> List[sqlite3.Row]:
         " (SELECT COUNT(*) FROM questions q WHERE q.exam_id=e.id) AS question_count,"
         " (SELECT COUNT(DISTINCT a.question_id) FROM attempts a JOIN questions q ON q.id=a.question_id"
         "  WHERE q.exam_id=e.id) AS answered_count,"
-        " (SELECT COUNT(*) FROM knowledge_points k WHERE k.exam_id=e.id) AS kp_count"
-        " FROM exams e ORDER BY e.sort, e.created_at"
+        " (SELECT COUNT(*) FROM knowledge_points k WHERE k.exam_id=e.id) AS kp_count,"
+        " (SELECT COUNT(*) FROM attempts a WHERE a.exam_id=e.id) AS attempt_count,"
+        " (SELECT MAX(a.created_at) FROM attempts a WHERE a.exam_id=e.id) AS last_activity"
+        " FROM exams e ORDER BY e.exam_at, e.sort, e.created_at"
     )
 
 
@@ -217,7 +221,7 @@ def get_exam(exam_id: str) -> Optional[sqlite3.Row]:
     return query_one("SELECT * FROM exams WHERE id=?", (exam_id,))
 
 
-def create_exam(name: str, description: str = "") -> str:
+def create_exam(name: str, description: str = "", exam_at: str = "") -> str:
     base = slugify(name)
     if not re.fullmatch(r"[a-z0-9-]+", base or "") or len(base) > 20:
         base = "exam-" + hashlib.md5(name.encode("utf-8")).hexdigest()[:6]
@@ -230,21 +234,26 @@ def create_exam(name: str, description: str = "") -> str:
         i += 1
     sort = query_one("SELECT COALESCE(MAX(sort),0)+1 s FROM exams")
     execute(
-        "INSERT INTO exams(id,name,description,sort,created_at) VALUES(?,?,?,?,?)",
-        (exam_id, name.strip() or "未命名考试", description.strip(), int(sort["s"]) if sort else 1, now()),
+        "INSERT INTO exams(id,name,description,exam_at,sort,created_at) VALUES(?,?,?,?,?,?)",
+        (exam_id, name.strip() or "未命名考试", description.strip(), (exam_at or "").strip(),
+         int(sort["s"]) if sort else 1, now()),
     )
     return exam_id
 
 
-def update_exam(exam_id: str, name: str = "", description: Optional[str] = None) -> None:
+def update_exam(exam_id: str, name: str = "", description: Optional[str] = None,
+                exam_at: Optional[str] = None) -> None:
     if name:
         execute("UPDATE exams SET name=? WHERE id=?", (name.strip(), exam_id))
     if description is not None:
         execute("UPDATE exams SET description=? WHERE id=?", (description.strip(), exam_id))
+    if exam_at is not None:
+        execute("UPDATE exams SET exam_at=? WHERE id=?", (exam_at.strip(), exam_id))
 
 
 def delete_exam(exam_id: str) -> None:
     """删除考试及其题目、知识点、作答、收藏、笔记（模型配置等全局数据保留）。"""
+    execute("DELETE FROM attempts WHERE exam_id=?", (exam_id,))
     qids = [r["id"] for r in query("SELECT id FROM questions WHERE exam_id=?", (exam_id,))]
     for i in range(0, len(qids), 300):
         part = qids[i:i + 300]
@@ -413,10 +422,12 @@ def migrate() -> None:
     with _lock, connect() as conn:
         conn.executescript(SCHEMA)
         for table, cols in (
+            ("exams", [("exam_at", "TEXT DEFAULT ''")]),
             ("knowledge_points", [("exam_id", f"TEXT NOT NULL DEFAULT '{DEFAULT_EXAM_ID}'")]),
             ("questions", [("exam_id", f"TEXT NOT NULL DEFAULT '{DEFAULT_EXAM_ID}'")]),
             ("sessions", [("exam_id", f"TEXT DEFAULT '{DEFAULT_EXAM_ID}'"),
                           ("duration_sec", "INTEGER DEFAULT 0")]),
+            ("attempts", [("exam_id", "TEXT DEFAULT ''")]),
             ("imports", [("exam_id", "TEXT DEFAULT ''")]),
         ):
             existing = _columns(conn, table)
@@ -433,6 +444,10 @@ def migrate() -> None:
     execute("UPDATE knowledge_points SET exam_id=? WHERE exam_id IS NULL OR exam_id=''", (DEFAULT_EXAM_ID,))
     execute("UPDATE questions SET exam_id=? WHERE exam_id IS NULL OR exam_id=''", (DEFAULT_EXAM_ID,))
     execute("UPDATE sessions SET exam_id=? WHERE exam_id IS NULL OR exam_id=''", (DEFAULT_EXAM_ID,))
+    # 作答记录补上考试归属，后续统计不再依赖题目表 join
+    execute("UPDATE attempts SET exam_id=(SELECT q.exam_id FROM questions q WHERE q.id=attempts.question_id)"
+            " WHERE exam_id IS NULL OR exam_id=''")
+    execute("UPDATE attempts SET exam_id=? WHERE exam_id IS NULL OR exam_id=''", (DEFAULT_EXAM_ID,))
 
 
 # ---------------------------------------------------------------- seeding

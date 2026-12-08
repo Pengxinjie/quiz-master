@@ -38,11 +38,21 @@ class BatchSubmit(BaseModel):
 class ExamPayload(BaseModel):
     name: str = Field(..., min_length=1, max_length=40)
     description: str = ""
+    exam_at: str = Field("", description="考试日期 YYYY-MM-DD，用于时间轴排序")
 
 
 class ExamUpdate(BaseModel):
     name: Optional[str] = Field(None, max_length=40)
     description: Optional[str] = None
+    exam_at: Optional[str] = None
+
+
+class GeneratePayload(BaseModel):
+    """材料自动生成题库：给一段原文，让模型按指定题型出题。"""
+    material: str = Field("", description="材料原文，可空（此时用题目/知识点做扩写）")
+    kp: str = Field("", description="归入的知识点名称，空则按关键词自动归类")
+    count: int = Field(5, ge=1, le=30)
+    types: List[str] = Field(default_factory=lambda: ["single", "judge"])
 
 
 class NotePayload(BaseModel):

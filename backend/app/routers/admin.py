@@ -277,8 +277,8 @@ def delete_question(question_id: str) -> Dict[str, Any]:
     row = db.query_one("SELECT origin FROM questions WHERE id=?", (question_id,))
     if not row:
         raise HTTPException(404, "题目不存在")
-    if row["origin"] not in ("custom", "import"):
-        raise HTTPException(400, "只允许删除手动录入或导入的题目")
+    if row["origin"] not in ("custom", "import", "ai"):
+        raise HTTPException(400, "只允许删除手动录入、导入或 AI 生成的题目")
     db.execute("DELETE FROM questions WHERE id=?", (question_id,))
     db.execute("DELETE FROM bookmarks WHERE question_id=?", (question_id,))
     db.execute("DELETE FROM notes WHERE question_id=?", (question_id,))

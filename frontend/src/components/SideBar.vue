@@ -94,6 +94,13 @@ function go(path) {
       <div class="side-label">系统</div>
       <nav class="nav">
         <button
+          class="nav-item" :class="{ 'router-link-active': route.path === '/exams' }"
+          @click="go('/exams')"
+        >
+          <Icon name="clock" :size="16" class="nav-ico" />
+          <span>考试管理</span>
+        </button>
+        <button
           class="nav-item" :class="{ 'router-link-active': route.path === '/models' }"
           @click="go('/models')"
         >

@@ -23,7 +23,7 @@ const kpWithWrong = computed(() => {
 async function load() {
   loading.value = true;
   try {
-    const res = await api.wrong(200);
+    const res = await api.wrong(200, '', activeExam.value);
     items.value = res.items;
     await refreshStats();
   } catch (e) {
@@ -37,7 +37,9 @@ async function startRetry() {
   if (starting.value) return;
   starting.value = true;
   try {
-    const created = await api.createSession({ mode: 'wrong', limit: Math.max(items.value.length, 10) });
+    const created = await api.createSession({
+      mode: 'wrong', limit: Math.max(items.value.length, 10), exam_id: activeExam.value,
+    });
     savePractice({
       sessionId: created.session_id, mode: 'wrong', modeLabel: '错题重练',
       questionIds: created.question_ids, index: 0, answers: {}, cache: {}, started: {},

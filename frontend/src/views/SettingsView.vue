@@ -4,7 +4,7 @@ import Icon from '../components/Icon.vue';
 import { api } from '../api.js';
 import {
   store, loadMeta, loadProfiles, refreshStats, checkHealth, toast, toggleTheme,
-  activeExam, activeExamName, switchExam,
+  activeExam, activeExamName,
 } from '../store.js';
 
 const form = reactive({
@@ -34,8 +34,6 @@ const currentProfile = computed(() => profiles.value.find((p) => p.id === active
 const aiOff = computed(() => form.provider === 'off');
 
 const exams = ref([]);
-const newExam = reactive({ name: '', description: '' });
-const creating = ref(false);
 const importExam = ref('');
 
 async function load() {
@@ -107,56 +105,6 @@ async function loadExams() {
     const res = await api.exams();
     exams.value = res.items;
     if (!importExam.value) importExam.value = res.active || activeExam.value;
-  } catch (e) {
-    toast(e.message, 'err');
-  }
-}
-
-async function createExam() {
-  if (!newExam.name.trim()) { toast('请填写考试名称', 'err'); return; }
-  creating.value = true;
-  try {
-    const created = await api.createExam({ name: newExam.name.trim(), description: newExam.description.trim() });
-    newExam.name = '';
-    newExam.description = '';
-    await loadExams();
-    importExam.value = created.id;
-    toast('考试已创建，可导入题库', 'ok');
-  } catch (e) {
-    toast(e.message, 'err');
-  } finally {
-    creating.value = false;
-  }
-}
-
-async function useExam(item) {
-  try {
-    await switchExam(item.id);
-    await loadExams();
-    toast(`当前考试：${item.name}`, 'ok');
-  } catch (e) {
-    toast(e.message, 'err');
-  }
-}
-
-async function renameExam(item) {
-  const name = window.prompt('修改考试名称', item.name);
-  if (!name || !name.trim() || name.trim() === item.name) return;
-  try {
-    await api.updateExam(item.id, { name: name.trim() });
-    await Promise.all([loadExams(), loadMeta(true)]);
-    toast('已更新考试名称', 'ok');
-  } catch (e) {
-    toast(e.message, 'err');
-  }
-}
-
-async function removeExam(item) {
-  if (!window.confirm(`删除考试「${item.name}」及其 ${item.question_count} 道题目与作答记录？`)) return;
-  try {
-    await api.deleteExam(item.id);
-    await Promise.all([loadExams(), loadMeta(true), refreshStats()]);
-    toast('考试已删除', 'ok');
   } catch (e) {
     toast(e.message, 'err');
   }
@@ -350,44 +298,13 @@ watch(activeExam, (val) => {
       <div class="grid">
         <div class="card card-pad">
           <div class="card-head">
-            <div class="card-title"><Icon name="layers" :size="15" /> 考试管理</div>
-            <span class="small muted">当前：{{ activeExamName }}</span>
+            <div class="card-title"><Icon name="clock" :size="15" /> 考试管理</div>
+            <router-link class="btn btn-sm" to="/exams">打开考试管理 <Icon name="arrowRight" :size="12" /></router-link>
           </div>
-          <div class="exam-list">
-            <div v-for="e in exams" :key="e.id" class="exam-item" :class="{ on: e.id === activeExam }">
-              <div class="exam-main">
-                <div class="exam-name">
-                  {{ e.name }}
-                  <span v-if="e.id === activeExam" class="tag tag-blue">当前</span>
-                </div>
-                <div class="small muted">
-                  {{ e.question_count }} 题 · {{ e.kp_count }} 个知识点 · 已答 {{ e.answered_count }} 题
-                </div>
-              </div>
-              <div class="row" style="gap: 4px">
-                <button class="btn btn-sm" :disabled="e.id === activeExam" @click="useExam(e)">切换</button>
-                <button class="btn btn-sm" @click="renameExam(e)">改名</button>
-                <button class="btn btn-sm btn-ghost" style="color: var(--red)" @click="removeExam(e)">删除</button>
-              </div>
-            </div>
-            <div v-if="!exams.length" class="small muted">还没有考试，先在下方新建一场</div>
-          </div>
-          <div class="divider" />
-          <div class="form-grid two-col">
-            <div class="field">
-              <label class="field-label">新建考试</label>
-              <input v-model="newExam.name" class="input" placeholder="例如：算力业务部考试" @keydown.stop />
-            </div>
-            <div class="field">
-              <label class="field-label">说明（可选）</label>
-              <input v-model="newExam.description" class="input" placeholder="题库来源、适用岗位等" @keydown.stop />
-            </div>
-          </div>
-          <div class="row" style="margin-top: 10px">
-            <span class="grow" />
-            <button class="btn btn-sm btn-primary" :disabled="creating" @click="createExam">
-              <span v-if="creating" class="spinner" /> 新建考试
-            </button>
+          <div class="small muted" style="line-height: 1.9">
+            当前考试：<b>{{ activeExamName }}</b>，共 {{ exams.reduce((s, e) => s + e.question_count, 0) }} 题。
+            新建考试、设置考试日期、导入题库或让模型依据材料自动出题，都在「考试管理」页按时间轴处理；
+            每场考试的题目、作答与统计互相隔离。
           </div>
         </div>
 

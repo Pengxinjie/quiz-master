@@ -29,7 +29,7 @@ const isChoice = (t) => t === 'single' || t === 'multiple' || t === 'judge';
 async function load() {
   loading.value = true;
   try {
-    const params = { page: page.value, page_size: pageSize, status: query.status };
+    const params = { page: page.value, page_size: pageSize, status: query.status, exam: activeExam.value };
     if (query.kp) params.kp = query.kp;
     if (query.type) params.type = query.type;
     if (query.tag) params.tag = query.tag;

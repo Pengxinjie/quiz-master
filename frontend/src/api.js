@@ -37,11 +37,14 @@ async function request(path, { method = 'GET', body, raw, headers = {} } = {}) {
 }
 
 export const api = {
-  meta: () => request('/api/meta'),
+  meta: (exam = '') => request(`/api/meta${exam ? `?exam=${encodeURIComponent(exam)}` : ''}`),
   health: () => request('/api/health'),
-  overview: () => request('/api/stats/overview'),
-  knowledge: () => request('/api/stats/knowledge'),
-  wrong: (limit = 200, kp = '') => request(`/api/stats/wrong?limit=${limit}${kp ? `&kp=${kp}` : ''}`),
+  overview: (exam = '') => request(`/api/stats/overview${exam ? `?exam=${encodeURIComponent(exam)}` : ''}`),
+  knowledge: (exam = '') => request(`/api/stats/knowledge${exam ? `?exam=${encodeURIComponent(exam)}` : ''}`),
+  wrong: (limit = 200, kp = '', exam = '') => request(
+    `/api/stats/wrong?limit=${limit}${kp ? `&kp=${encodeURIComponent(kp)}` : ''}`
+    + `${exam ? `&exam=${encodeURIComponent(exam)}` : ''}`,
+  ),
   questions: (query) => request(`/api/questions?${new URLSearchParams(query)}`),
   question: (id, reveal = 1) => request(`/api/questions/${id}?reveal=${reveal}`),
   bookmark: (id, on) => request(`/api/questions/${id}/bookmark`, { method: on ? 'POST' : 'DELETE' }),
@@ -56,6 +59,7 @@ export const api = {
   updateExam: (id, body) => request(`/api/exams/${id}`, { method: 'PUT', body }),
   deleteExam: (id) => request(`/api/exams/${id}`, { method: 'DELETE' }),
   activateExam: (id) => request(`/api/exams/${id}/activate`, { method: 'POST' }),
+  generateQuestions: (id, body) => request(`/api/exams/${id}/generate`, { method: 'POST', body }),
   tags: () => request('/api/questions/tags'),
   saveNote: (id, content) => request(`/api/questions/${id}/note`, { method: 'PUT', body: { content } }),
   saveTags: (id, content) => request(`/api/questions/${id}/tags`, { method: 'PUT', body: { content } }),

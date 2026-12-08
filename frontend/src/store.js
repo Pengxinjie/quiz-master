@@ -57,12 +57,13 @@ export function toggleTheme() {
 
 export async function loadMeta(force = false) {
   if (store.meta && !force) return store.meta;
-  store.meta = await api.meta();
+  store.meta = await api.meta(activeExam.value);
   return store.meta;
 }
 
 export async function refreshStats() {
-  const [overview, knowledge] = await Promise.all([api.overview(), api.knowledge()]);
+  const exam = activeExam.value;
+  const [overview, knowledge] = await Promise.all([api.overview(exam), api.knowledge(exam)]);
   store.overview = overview;
   store.knowledge = knowledge;
   return { overview, knowledge };
@@ -73,7 +74,7 @@ export async function switchExam(examId) {
   if (!examId || examId === activeExam.value) return store.meta;
   await api.activateExam(examId);
   savePractice(null);
-  store.meta = await api.meta();
+  store.meta = await api.meta(examId);
   await refreshStats();
   return store.meta;
 }

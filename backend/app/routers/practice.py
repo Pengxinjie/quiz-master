@@ -117,11 +117,16 @@ def submit_attempt(payload: AnswerSubmit) -> Dict[str, Any]:
     row = db.query_one("SELECT * FROM questions WHERE id=?", (payload.question_id,))
     if not row:
         raise HTTPException(404, "题目不存在")
+    # 隔离校验：练习会话与题目必须属于同一场考试
+    if payload.session_id:
+        sess = db.query_one("SELECT exam_id FROM sessions WHERE id=?", (payload.session_id,))
+        if sess and sess["exam_id"] and sess["exam_id"] != row["exam_id"]:
+            raise HTTPException(400, "该题不属于本次练习的考试，已拒绝记录")
     graded = _grade_one(row, payload.user_answer)
     db.execute(
-        "INSERT INTO attempts(session_id,question_id,user_answer,is_correct,score,duration_ms,created_at)"
-        " VALUES(?,?,?,?,?,?,?)",
-        (payload.session_id, payload.question_id, json.dumps(graded["user"], ensure_ascii=False),
+        "INSERT INTO attempts(exam_id,session_id,question_id,user_answer,is_correct,score,duration_ms,created_at)"
+        " VALUES(?,?,?,?,?,?,?,?)",
+        (row["exam_id"], payload.session_id, payload.question_id, json.dumps(graded["user"], ensure_ascii=False),
          1 if graded["correct"] else 0, row["score"] if graded["correct"] else 0,
          max(0, payload.duration_ms), db.now()),
     )
@@ -154,10 +159,16 @@ def submit_batch(payload: BatchSubmit) -> Dict[str, Any]:
     correct_count = 0
     score_total = 0
     score_full = 0
+    session_exam = ""
+    if payload.session_id:
+        sess = db.query_one("SELECT exam_id FROM sessions WHERE id=?", (payload.session_id,))
+        session_exam = sess["exam_id"] if sess else ""
     for item in payload.items:
         row = db.query_one("SELECT * FROM questions WHERE id=?", (item.question_id,))
         if not row:
             continue
+        if session_exam and row["exam_id"] != session_exam:
+            continue    # 跨考试题目直接丢弃，保证成绩只反映本场考试
         score_full += int(row["score"] or 0)
         try:
             graded = _grade_one(row, item.user_answer)
@@ -167,9 +178,9 @@ def submit_batch(payload: BatchSubmit) -> Dict[str, Any]:
                           "answer_text": row["answer_text"], "explanation": row["explanation"]})
             continue
         db.execute(
-            "INSERT INTO attempts(session_id,question_id,user_answer,is_correct,score,duration_ms,created_at)"
-            " VALUES(?,?,?,?,?,?,?)",
-            (payload.session_id, item.question_id, json.dumps(graded["user"], ensure_ascii=False),
+            "INSERT INTO attempts(exam_id,session_id,question_id,user_answer,is_correct,score,duration_ms,created_at)"
+            " VALUES(?,?,?,?,?,?,?,?)",
+            (row["exam_id"], payload.session_id, item.question_id, json.dumps(graded["user"], ensure_ascii=False),
              1 if graded["correct"] else 0, row["score"] if graded["correct"] else 0,
              max(0, item.duration_ms), db.now()),
         )

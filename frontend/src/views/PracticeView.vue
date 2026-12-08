@@ -212,6 +212,7 @@ async function start() {
   starting.value = true;
   try {
     const created = await api.createSession({
+      exam_id: activeExam.value,
       mode: cfg.mode, limit: cfg.limit, types: cfg.types, kp: cfg.kp,
       difficulty: cfg.difficulty, duration_min: cfg.mode === 'exam' ? cfg.durationMin : 0,
     });
@@ -415,7 +416,9 @@ async function retryWrong() {
   const wrongIds = session.value.questionIds.filter((id) => session.value.answers[id] && !session.value.answers[id].correct);
   if (!wrongIds.length) return;
   try {
-    const created = await api.createSession({ mode: 'wrong', limit: Math.max(5, wrongIds.length) });
+    const created = await api.createSession({
+      mode: 'wrong', limit: Math.max(5, wrongIds.length), exam_id: activeExam.value,
+    });
     session.value = {
       sessionId: created.session_id, mode: 'wrong', modeLabel: '错题重练',
       questionIds: created.question_ids, index: 0, answers: {}, cache: {}, started: {}, acc: {},
