@@ -1,13 +1,16 @@
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import Icon from '../components/Icon.vue';
 import AiExplain from '../components/AiExplain.vue';
+import QuestionEditor from '../components/QuestionEditor.vue';
 import { api } from '../api.js';
 import { store, kpList, kpName, qTypes, activeExam, activeExamName, toast } from '../store.js';
 import { TYPE_LABEL, TYPE_TAG, DIFF_LABEL, DIFF_TAG, VERIFY_LABEL, VERIFY_TAG, debounce } from '../utils.js';
 
 const router = useRouter();
+const route = useRoute();
+const editing = ref(null);
 const items = ref([]);
 const total = ref(0);
 const page = ref(1);
@@ -98,7 +101,41 @@ async function saveExtras(q) {
   }
 }
 
+async function openEditor(q) {
+  // 列表已带答案，但详情更全（含解析核对信息），优先取详情
+  try {
+    const detail = await api.question(q.id, 1);
+    editing.value = detail;
+  } catch (e) {
+    editing.value = q;
+  }
+}
+
+async function openById(id) {
+  try {
+    editing.value = await api.question(id, 1);
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+}
+
+function onSaved() {
+  editing.value = null;
+  load();
+  loadTags();
+  toast('题目已更新', 'ok');
+}
+
+function onDeleted() {
+  editing.value = null;
+  load();
+  toast('题目已删除', 'ok');
+}
+
 onMounted(() => { load(); loadTags(); });
+
+// 从反馈页点「修题」跳过来时，直接打开对应题目
+watch(() => route.query.q, (id) => { if (id) openById(String(id)); }, { immediate: true });
 
 watch(activeExam, () => {
   Object.assign(query, { search: '', kp: '', type: '', tag: '', status: 'all', origin: '', verify: '' });
@@ -222,7 +259,7 @@ watch(activeExam, () => {
             </div>
 
             <AiExplain :question-id="q.id" mode="explain" :label="'AI 解析'" style="margin-top: 10px" />
-            <div class="row" style="margin-top: 10px">
+            <div class="row wrap" style="margin-top: 10px; gap: 6px">
               <button class="btn btn-sm" @click="toggleBookmark(q)">
                 <Icon name="star" :size="13" /> {{ q.bookmarked ? '取消收藏' : '收藏' }}
               </button>
@@ -231,6 +268,9 @@ watch(activeExam, () => {
                 @click="router.push({ path: '/practice', query: { kp: q.kp, limit: 10, mode: 'random', auto: 1 } })"
               >
                 <Icon name="play" :size="13" /> 练同类题
+              </button>
+              <button class="btn btn-sm" @click="openEditor(q)">
+                <Icon name="gear" :size="13" /> 编辑题目
               </button>
             </div>
           </div>
@@ -243,5 +283,10 @@ watch(activeExam, () => {
       <span class="pager-info">第 {{ page }} / {{ totalPages }} 页 · 共 {{ total }} 题</span>
       <button class="btn btn-sm" :disabled="page >= totalPages" @click="changePage(1)"><Icon name="arrowRight" :size="13" /></button>
     </div>
+
+    <QuestionEditor
+      v-if="editing" :question="editing"
+      @close="editing = null" @saved="onSaved" @deleted="onDeleted"
+    />
   </div>
 </template>

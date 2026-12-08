@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from .. import db
-from ..schemas import QuestionCreate
+from ..schemas import QuestionCreate, QuestionUpdate
 from ..services import grading
 
 router = APIRouter(prefix="/api", tags=["admin"])
@@ -272,14 +272,117 @@ def create_question(payload: QuestionCreate) -> Dict[str, Any]:
     return {"id": qid, "exam": exam_id}
 
 
+@router.put("/questions/{question_id}")
+def edit_question(question_id: str, payload: QuestionUpdate) -> Dict[str, Any]:
+    """人工修订题目。保存后置 locked，题库同步不会再覆盖这条内容。"""
+    row = db.query_one("SELECT * FROM questions WHERE id=?", (question_id,))
+    if not row:
+        raise HTTPException(404, "题目不存在")
+    qtype = payload.type if payload.type in grading.ALL_TYPES else "single"
+    stem = (payload.stem or "").strip()
+    if not stem:
+        raise HTTPException(400, "题干不能为空")
+
+    if qtype == "judge":
+        options = [{"key": "T", "text": "正确"}, {"key": "F", "text": "错误"}]
+        answer = grading.normalize_answer("judge", payload.answer) or ["T"]
+        answer_text = "正确" if answer == ["T"] else "错误"
+    elif qtype in ("blank", "short"):
+        options = []
+        answer = [str(x).strip() for x in payload.answer if str(x).strip()]
+        if not answer:
+            raise HTTPException(400, "答案不能为空")
+        answer_text = "；".join(f"{i + 1}. {a}" for i, a in enumerate(answer)) if qtype == "blank" else " / ".join(answer)
+    else:
+        options = [{"key": str(o.get("key", "")).upper()[:1], "text": str(o.get("text", "")).strip()}
+                   for o in payload.options if str(o.get("text", "")).strip()]
+        if len(options) < 2:
+            raise HTTPException(400, "选择题至少需要两个选项")
+        answer = grading.normalize_answer(qtype, payload.answer)
+        answer = [a for a in answer if a in {o["key"] for o in options}]
+        if not answer:
+            raise HTTPException(400, "答案必须落在选项范围内")
+        answer_text = "".join(answer)
+
+    db.edit_question(question_id, {
+        "type": qtype, "stem": stem, "options": options, "answer": answer, "answer_text": answer_text,
+        "explanation": (payload.explanation or "").strip(), "kp_id": _resolve_kp(payload.kp, row["exam_id"]),
+        "difficulty": payload.difficulty if payload.difficulty in ("easy", "medium", "hard") else "easy",
+        "score": max(1, min(10, int(payload.score or 2))),
+        "tags": [t.strip() for t in payload.tags if str(t).strip()],
+    })
+    # 题目改动后旧作答的判分可能失真，直接清掉该题的作答记录，让统计回到“未练”
+    db.execute("DELETE FROM attempts WHERE question_id=?", (question_id,))
+    return {"ok": True, "id": question_id}
+
+
 @router.delete("/questions/{question_id}")
 def delete_question(question_id: str) -> Dict[str, Any]:
     row = db.query_one("SELECT origin FROM questions WHERE id=?", (question_id,))
     if not row:
         raise HTTPException(404, "题目不存在")
-    if row["origin"] not in ("custom", "import", "ai"):
-        raise HTTPException(400, "只允许删除手动录入、导入或 AI 生成的题目")
     db.execute("DELETE FROM questions WHERE id=?", (question_id,))
+    db.execute("DELETE FROM attempts WHERE question_id=?", (question_id,))
     db.execute("DELETE FROM bookmarks WHERE question_id=?", (question_id,))
     db.execute("DELETE FROM notes WHERE question_id=?", (question_id,))
+    db.execute("DELETE FROM question_feedback WHERE question_id=?", (question_id,))
+    # 来源题库的题要留墓碑，否则下次启动会被种子数据复活
+    if row["origin"] in ("docs", "sample"):
+        db.tombstone_question(question_id)
     return {"deleted": True}
+
+
+@router.post("/extract")
+async def extract_text(request: Request, filename: str = Query("")) -> Dict[str, Any]:
+    """从资料文件里抽纯文本：txt / md / csv / docx / pdf。
+
+    资料不一定是试题，抽出来的文本可交给「材料生成题目」让模型先理解再出题。
+    """
+    raw = await request.body()
+    if not raw:
+        raise HTTPException(400, "未接收到文件内容")
+    name = (filename or "").lower()
+    try:
+        if name.endswith((".txt", ".md", ".markdown", ".csv")):
+            for enc in ("utf-8", "utf-8-sig", "gb18030"):
+                try:
+                    text = raw.decode(enc)
+                    break
+                except UnicodeDecodeError:
+                    continue
+            else:
+                raise HTTPException(400, "文本编码无法识别，请另存为 UTF-8")
+        elif name.endswith(".docx"):
+            import docx  # python-docx
+            doc = docx.Document(io.BytesIO(raw))
+            parts = [p.text for p in doc.paragraphs if p.text.strip()]
+            for table in doc.tables:
+                for row in table.rows:
+                    cells = [c.text.strip() for c in row.cells if c.text.strip()]
+                    if cells:
+                        parts.append(" | ".join(cells))
+            text = "\n".join(parts)
+        elif name.endswith(".pdf"):
+            import pypdf
+            reader = pypdf.PdfReader(io.BytesIO(raw))
+            pages = [(page.extract_text() or "") for page in reader.pages[:80]]
+            text = "\n".join(pages)
+        elif name.endswith((".xlsx", ".xls")):
+            import pandas as pd
+            df = pd.read_excel(io.BytesIO(raw), sheet_name=None, header=None).fillna("")
+            parts = []
+            for sheet, frame in df.items():
+                parts.append(f"【工作表 {sheet}】")
+                parts.extend(" | ".join(str(c) for c in row if str(c).strip()) for row in frame.values)
+            text = "\n".join(parts)
+        else:
+            raise HTTPException(400, "暂不支持该格式，请用 txt / md / csv / docx / pdf / xlsx")
+    except HTTPException:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(400, f"解析失败：{exc}") from exc
+
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if not text:
+        raise HTTPException(400, "没有抽取到文本，可能是扫描版 PDF，请改用图片传图出题")
+    return {"filename": filename, "chars": len(text), "text": text[:20000]}

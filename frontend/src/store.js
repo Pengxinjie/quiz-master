@@ -109,8 +109,10 @@ export async function loadVision(force = false) {
 
 // 可选模型清单：多处复用，做一次缓存；配置变更后传 force 刷新
 export async function loadCatalog(force = false) {
-  if (store.catalog && !force) return store.catalog;
+  // 10 秒内复用，避免一个页面里多个选择器重复请求
+  if (store.catalog && (!force || Date.now() - (store.catalogAt || 0) < 10_000)) return store.catalog;
   store.catalog = await api.models();
+  store.catalogAt = Date.now();
   return store.catalog;
 }
 

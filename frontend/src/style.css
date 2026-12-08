@@ -1251,3 +1251,37 @@ html[data-theme='dark'] .hero {
 .ai-user-imgs img {
   width: 78px; height: 78px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line);
 }
+
+/* ============================ 流式输出与题目编辑弹层 ============================ */
+.stream-plain { white-space: pre-wrap; word-break: break-word; }
+.stream-caret { color: var(--purple); animation: blink 1s steps(2, start) infinite; }
+
+.modal-mask {
+  position: fixed; inset: 0; z-index: 120; padding: 22px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.42); backdrop-filter: blur(3px);
+}
+.modal-card {
+  width: min(780px, 100%); max-height: 88vh; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.modal-head, .modal-foot { display: flex; align-items: center; gap: 8px; padding: 13px 17px; }
+.modal-head { border-bottom: 1px solid var(--line); }
+.modal-foot { border-top: 1px solid var(--line); background: var(--surface-2); }
+.modal-body { padding: 15px 17px; overflow-y: auto; }
+
+.opt-edit-list { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.opt-edit { display: flex; align-items: center; gap: 8px; width: 100%; }
+.opt-key-btn {
+  width: 31px; height: 31px; flex: 0 0 31px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  font-weight: 650; color: var(--text-2); cursor: pointer;
+  transition: all 150ms var(--ease);
+}
+.opt-key-btn.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
+@media (max-width: 800px) {
+  .modal-mask { padding: 0; align-items: flex-end; }
+  .modal-card { max-height: 92vh; border-radius: 16px 16px 0 0; }
+}

@@ -140,10 +140,15 @@ function openGen(exam) {
 
 async function readMaterial(file) {
   if (!file) return;
-  const ok = /\.(txt|md|markdown|csv)$/i.test(file.name);
-  if (!ok) { toast('请选择 txt / md 文本材料；表格请用「导入题库」', 'err'); return; }
-  gen.material = (await file.text()).slice(0, 12000);
-  toast(`已载入材料 ${gen.material.length} 字`, 'ok');
+  const ok = /\.(txt|md|markdown|csv|docx|pdf|xlsx|xls)$/i.test(file.name);
+  if (!ok) { toast('支持 txt / md / csv / docx / pdf / xlsx', 'err'); return; }
+  try {
+    const res = await api.extractFile(file);
+    gen.material = res.text || '';
+    toast(`已从 ${file.name} 提取 ${res.chars} 字材料`, 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  }
 }
 
 async function runGenerate() {
@@ -233,8 +238,11 @@ onMounted(load);
       </div>
       <div class="row wrap" style="margin-top: 10px; gap: 10px">
         <label class="btn btn-sm">
-          <Icon name="upload" :size="13" /> 上传 txt/md
-          <input type="file" accept=".txt,.md,.markdown,.csv" hidden @change="readMaterial($event.target.files?.[0])" />
+          <Icon name="upload" :size="13" /> 上传资料（txt/md/docx/pdf/xlsx）
+          <input
+            type="file" hidden accept=".txt,.md,.markdown,.csv,.docx,.pdf,.xlsx,.xls"
+            @change="readMaterial($event.target.files?.[0])"
+          />
         </label>
         <span class="small muted">已载入 {{ gen.material.length }} 字</span>
         <span class="grow" />
@@ -263,7 +271,8 @@ onMounted(load);
         <div v-for="err in genResult.errors" :key="err" class="small" style="color: var(--orange)">· {{ err }}</div>
       </div>
       <p class="small muted" style="margin-top: 8px; line-height: 1.7">
-        生成题目标记为「AI 生成·待核对」，入库后可在题库页筛选并逐题复核。模型不可用时会直接报错，不会静默失败。
+        资料不必是现成试题：讲义、规范、公告、产品文档都可以，模型会先提炼知识点再出题。
+        生成题目标记为「AI 生成·待核对」，入库后可在题库页筛选并逐题复核；模型不可用时会直接报错，不会静默失败。
       </p>
     </div>
 

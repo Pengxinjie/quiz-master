@@ -74,7 +74,8 @@ watch(thinkSupported, (ok) => {
 
 onMounted(async () => {
   window.addEventListener('keydown', onKey);
-  if (!store.catalog) await refresh(false);
+  // 每次挂载都拉一次清单，确保显示的是服务端当前的默认模型（10 秒内自动复用）
+  await refresh(true);
   if (!current.value.model && store.catalog) {
     const pick = defaultPick();
     emit('update:modelValue', { ...pick, think: !!pick.think && !!thinkSupported.value });

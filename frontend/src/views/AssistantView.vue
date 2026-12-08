@@ -29,25 +29,27 @@ let seq = 0;
 
 /* ------------------------------------------------------------ 模型选择 */
 const sel = reactive({ profileId: '', provider: 'local', model: '', label: '', think: false });
-const STORAGE_KEY = 'qb.ai.pick';
+// 只有用户在当前页面手动切过模型，才停止跟随服务端默认模型
+const pickedByUser = ref(false);
 
 const currentLabel = computed(() => sel.label || sel.model || '未选择模型');
 const providerLabel = computed(() => (sel.provider === 'api' ? 'API 通道' : '本地模型'));
 
-function loadPick() {
-  const fallback = defaultPick();
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return { ...fallback, ...JSON.parse(raw) };
-  } catch (e) { /* 忽略损坏数据 */ }
-  return fallback;
+function applyDefaultPick() {
+  const pick = defaultPick();
+  if (!pick.model) return;
+  Object.assign(sel, pick);
 }
 
-watch(sel, () => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...sel }));
-  } catch (e) { /* 隐私模式下忽略 */ }
-}, { deep: true });
+function onPickModel(value) {
+  pickedByUser.value = true;
+  Object.assign(sel, value);
+}
+
+// 服务端默认模型变化（例如在「模型与密钥」里切换）时自动跟随
+watch(() => store.catalog?.current, (cur) => {
+  if (cur && !pickedByUser.value) applyDefaultPick();
+});
 
 /* ------------------------------------------------------------ 消息渲染 */
 function scrollToBottom(force = false) {
@@ -62,6 +64,17 @@ function onScroll() {
   const el = scroller.value;
   if (!el) return;
   stick.value = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+}
+
+// 流式渲染节流：每 90ms 刷一次界面，流式中先用纯文本渲染，结束后再交给 Markdown
+let viewTimer = null;
+function scheduleView(reply) {
+  if (viewTimer) return;
+  viewTimer = setTimeout(() => {
+    viewTimer = null;
+    reply.view = reply.content;
+    scrollToBottom();
+  }, 90);
 }
 
 function greet() {
@@ -141,6 +154,7 @@ async function runStream(path, body, userText, userImages = []) {
     id: ++seq,
     role: 'assistant',
     content: '',
+    view: '',
     reasoning: '',
     thinkingOpen: false,
     model: sel.model,
@@ -181,7 +195,7 @@ async function runStream(path, body, userText, userImages = []) {
     },
     onContent: (piece) => {
       reply.content += piece;
-      scrollToBottom();
+      scheduleView(reply);
     },
     onFallback: (text, hint) => {
       reply.fallback = true;
@@ -210,11 +224,13 @@ async function runStream(path, body, userText, userImages = []) {
   });
 
   reply.streaming = false;
-  finish();
   if (!reply.content) {
     reply.fallback = true;
     reply.content = '没有获取到内容，请重试或检查模型配置。';
   }
+  reply.view = reply.content;
+  if (viewTimer) { clearTimeout(viewTimer); viewTimer = null; }
+  finish();
   scrollToBottom();
 }
 
@@ -348,11 +364,11 @@ async function refreshModels() {
 
 onMounted(async () => {
   try {
-    await loadCatalog();
+    await loadCatalog(true);
   } catch (e) {
     toast(`模型列表获取失败：${e.message}`, 'err');
   }
-  Object.assign(sel, loadPick());
+  applyDefaultPick();
   greet();
   autoGrow();
   scrollToBottom(true);
@@ -406,9 +422,12 @@ onBeforeUnmount(() => {
               <div v-if="m.role === 'user' && m.images?.length" class="msg-imgs">
                 <img v-for="(src, i) in m.images" :key="i" :src="src" alt="附图" @click="openImage(src)" />
               </div>
+              <div v-if="m.role === 'assistant' && m.streaming" class="md stream-plain">
+                {{ m.view || m.content }}<span v-if="!m.content" class="stream-caret">▍</span>
+              </div>
               <MarkdownView
-                v-if="m.role === 'assistant'"
-                :text="m.content" :streaming="!!m.streaming"
+                v-else-if="m.role === 'assistant'"
+                :text="m.content"
               />
               <template v-else>{{ m.content }}</template>
 
@@ -477,7 +496,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="composer-bar">
-          <ModelPicker :model-value="sel" @update:model-value="Object.assign(sel, $event)" />
+          <ModelPicker :model-value="sel" @update:model-value="onPickModel" />
 
           <select v-model="selectedKp" class="select composer-kp" title="限定回答范围">
             <option value="">全部知识点</option>

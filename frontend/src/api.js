@@ -78,6 +78,11 @@ export const api = {
   sendFeedback: (body) => request('/api/feedback', { method: 'POST', body }),
   updateFeedback: (id, status) => request(`/api/feedback/${id}`, { method: 'PATCH', body: { status } }),
   deleteFeedback: (id) => request(`/api/feedback/${id}`, { method: 'DELETE' }),
+  editQuestion: (id, body) => request(`/api/questions/${id}`, { method: 'PUT', body }),
+  deleteQuestion: (id) => request(`/api/questions/${id}`, { method: 'DELETE' }),
+  extractFile: (file) => request(`/api/extract?filename=${encodeURIComponent(file.name)}`, {
+    method: 'POST', raw: file, headers: { 'Content-Type': 'application/octet-stream' },
+  }),
   importBank: (file, exam = '') => request(
     `/api/import?filename=${encodeURIComponent(file.name)}${exam ? `&exam=${encodeURIComponent(exam)}` : ''}`,
     { method: 'POST', raw: file, headers: { 'Content-Type': 'application/octet-stream' } },

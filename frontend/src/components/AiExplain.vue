@@ -67,11 +67,29 @@ function autosize() {
   el.style.height = `${Math.min(el.scrollHeight, 132)}px`;
 }
 
+let flushTimer = null;
+
+function atBottom() {
+  const el = logEl.value;
+  if (!el) return true;
+  return el.scrollHeight - el.scrollTop - el.clientHeight < 70;
+}
+
 function scrollLog() {
   nextTick(() => {
     const el = logEl.value;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (el && atBottom()) el.scrollTop = el.scrollHeight;
   });
+}
+
+/** 流式渲染节流：每 90ms 才把累积内容刷到界面，避免每个 token 都重排整段 Markdown */
+function scheduleFlush(turn) {
+  if (flushTimer) return;
+  flushTimer = setTimeout(() => {
+    flushTimer = null;
+    turn.view = turn.content;
+    if (atBottom()) scrollLog();
+  }, 90);
 }
 
 async function ask() {
@@ -122,7 +140,7 @@ async function askFollow() {
 
 async function runTurn(path, body) {
   const turn = {
-    id: ++seq, role: 'assistant', content: '', reasoning: '',
+    id: ++seq, role: 'assistant', content: '', view: '', reasoning: '',
     model: pick.model || '', provider: pick.provider || '',
     startedAt: Date.now(), latency: null, fallback: false, streaming: true,
   };
@@ -141,7 +159,7 @@ async function runTurn(path, body) {
       onReasoning: (piece) => { turn.reasoning += piece; },
       onContent: (piece) => {
         turn.content += piece;
-        if (turns.value[turns.value.length - 1]?.id === turn.id) scrollLog();
+        scheduleFlush(turn);
       },
       onFallback: (text, hint) => {
         turn.fallback = true;
@@ -167,8 +185,10 @@ async function runTurn(path, body) {
     });
   } finally {
     turn.streaming = false;
+    turn.view = turn.content;
     streaming.value = false;
     controller = null;
+    if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
     scrollLog();
   }
   if (!turn.content) {
@@ -272,7 +292,8 @@ onBeforeUnmount(() => {
           <MarkdownView class="ai-body md" :text="t.content" />
         </div>
         <template v-else>
-          <MarkdownView v-if="t.content" class="ai-body md" :text="t.content" :streaming="t.streaming" />
+          <div v-if="t.streaming" class="ai-body md stream-plain">{{ t.view || t.content }}</div>
+          <MarkdownView v-else-if="t.content" class="ai-body md" :text="t.content" />
           <div class="ai-turn-meta">
             <span class="tag" :class="t.fallback ? 'tag-orange' : 'tag-purple'">{{ modelOf(t) }}</span>
             <span v-if="t.think" class="tag tag-purple">思考</span>

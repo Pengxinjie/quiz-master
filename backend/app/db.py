@@ -55,7 +55,12 @@ CREATE TABLE IF NOT EXISTS questions (
     source_quote TEXT DEFAULT '',
     verify_status TEXT DEFAULT 'keyed', -- verified | keyed | flagged | corrected | custom
     verify_note TEXT DEFAULT '',
+    locked INTEGER DEFAULT 0,           -- 人工改过的题，题库同步时不再覆盖
     created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS deleted_questions (
+    id TEXT PRIMARY KEY,
+    deleted_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS sessions (
     id TEXT PRIMARY KEY,
@@ -290,6 +295,24 @@ def resolve_exam(exam_id: Optional[str] = None) -> str:
     return active_exam_id()
 
 
+# ---------------------------------------------------------------- question edits
+def tombstone_question(question_id: str) -> None:
+    """记录被删除的题目，题库同步时不会再把答案/题干刷回来。"""
+    execute("INSERT OR REPLACE INTO deleted_questions(id,deleted_at) VALUES(?,?)", (question_id, now()))
+
+
+def edit_question(question_id: str, data: Dict[str, Any]) -> None:
+    """人工修改题目：置 locked，后续题库同步不再覆盖。"""
+    execute(
+        "UPDATE questions SET type=?, stem=?, options=?, answer=?, answer_text=?, explanation=?,"
+        " kp_id=?, difficulty=?, score=?, tags=?, verify_status='corrected', locked=1 WHERE id=?",
+        (data["type"], data["stem"], json.dumps(data["options"], ensure_ascii=False),
+         json.dumps(data["answer"], ensure_ascii=False), data["answer_text"], data["explanation"],
+         data["kp_id"], data["difficulty"], int(data["score"]), json.dumps(data["tags"], ensure_ascii=False),
+         question_id),
+    )
+
+
 # ---------------------------------------------------------------- notes
 def get_note(question_id: str) -> str:
     row = query_one("SELECT content FROM notes WHERE question_id=?", (question_id,))
@@ -424,7 +447,8 @@ def migrate() -> None:
         for table, cols in (
             ("exams", [("exam_at", "TEXT DEFAULT ''")]),
             ("knowledge_points", [("exam_id", f"TEXT NOT NULL DEFAULT '{DEFAULT_EXAM_ID}'")]),
-            ("questions", [("exam_id", f"TEXT NOT NULL DEFAULT '{DEFAULT_EXAM_ID}'")]),
+            ("questions", [("exam_id", f"TEXT NOT NULL DEFAULT '{DEFAULT_EXAM_ID}'"),
+                           ("locked", "INTEGER DEFAULT 0")]),
             ("sessions", [("exam_id", f"TEXT DEFAULT '{DEFAULT_EXAM_ID}'"),
                           ("duration_sec", "INTEGER DEFAULT 0")]),
             ("attempts", [("exam_id", "TEXT DEFAULT ''")]),
@@ -480,7 +504,12 @@ def init_db(seed_path: Path = None) -> Dict[str, int]:
     )
 
     rows = []
+    # 人工改过的题（locked）与已删除的题不再被题库同步覆盖 / 复活
+    locked_ids = {r["id"] for r in query("SELECT id FROM questions WHERE locked=1")}
+    deleted_ids = {r["id"] for r in query("SELECT id FROM deleted_questions")}
     for q in questions:
+        if q["id"] in locked_ids or q["id"] in deleted_ids:
+            continue
         rows.append((
             q["id"], exam_id, q["type"], q["stem"], json.dumps(q["options"], ensure_ascii=False),
             json.dumps(q["answer"], ensure_ascii=False), q.get("answer_text", ""),
@@ -512,7 +541,8 @@ def init_db(seed_path: Path = None) -> Dict[str, int]:
     keep = {q["id"] for q in questions}
     with _lock, connect() as conn:
         stale = [r["id"] for r in conn.execute(
-            "SELECT id FROM questions WHERE exam_id=? AND origin NOT IN ('custom','import')", (exam_id,))
+            "SELECT id FROM questions WHERE exam_id=? AND origin NOT IN ('custom','import','ai')"
+            " AND COALESCE(locked,0)=0", (exam_id,))
             if r["id"] not in keep]
         for i in range(0, len(stale), 300):
             part = stale[i:i + 300]

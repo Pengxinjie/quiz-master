@@ -121,6 +121,19 @@ class QuestionCreate(BaseModel):
     source_note: str = "手动录入"
 
 
+class QuestionUpdate(BaseModel):
+    """人工修订题目：题干、选项、答案、解析、知识点都可改，保存后锁定不再被题库覆盖。"""
+    type: str = "single"
+    stem: str
+    options: List[Dict[str, str]] = Field(default_factory=list)
+    answer: List[str] = Field(default_factory=list)
+    explanation: str = ""
+    kp: str = ""
+    difficulty: str = "easy"
+    score: int = 2
+    tags: List[str] = Field(default_factory=list)
+
+
 class ModelProfilePayload(BaseModel):
     name: str = ""
     provider: str = Field("api", description="local|api")

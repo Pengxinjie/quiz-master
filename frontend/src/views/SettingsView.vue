@@ -283,6 +283,9 @@ watch(activeExam, (val) => {
               <span class="tag tag-line mono">{{ f.question_id }}</span>
               <span class="small muted">{{ f.created_at }}</span>
               <span class="grow" />
+              <router-link class="btn btn-sm" :to="{ path: '/bank', query: { q: f.question_id } }">
+                <Icon name="gear" :size="12" /> 修题
+              </router-link>
               <button class="btn btn-sm btn-ghost" @click="resolveFeedback(f)">
                 {{ f.status === 'open' ? '标记已处理' : '重新打开' }}
               </button>
