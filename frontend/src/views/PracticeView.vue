@@ -17,7 +17,7 @@ import {
 const route = useRoute();
 const router = useRouter();
 
-const MODES = ['sequence', 'random', 'wrong', 'unanswered', 'bookmark', 'weak'];
+const MODES = ['sequence', 'random', 'wrong', 'unanswered', 'bookmark', 'weak', 'partial'];
 const AMOUNTS = [10, 20, 30, 50];
 const EXAM_AMOUNTS = [20, 50, 100];
 const EXAM_MINUTES = [30, 60, 90, 120];
@@ -207,6 +207,11 @@ function pickMode(mode) {
     cfg.kp = [];
     cfg.onlyUnanswered = true;   // 模拟考试默认只抽没做过的题，避免重复
   }
+  if (mode === 'partial') {
+    cfg.types = ['multiple'];    // 少选只可能出现在多选题
+    cfg.kp = [];
+    cfg.difficulty = [];
+  }
 }
 
 function continuePractice() {
@@ -230,7 +235,8 @@ async function start() {
   try {
     const created = await api.createSession({
       exam_id: activeExam.value,
-      mode: cfg.mode, limit: cfg.limit, types: cfg.types, kp: cfg.kp,
+      mode: cfg.mode, limit: cfg.limit,
+      types: cfg.mode === 'partial' ? ['multiple'] : cfg.types, kp: cfg.kp,
       difficulty: cfg.difficulty, duration_min: cfg.mode === 'exam' ? cfg.durationMin : 0,
       only_unanswered: cfg.onlyUnanswered,
     });

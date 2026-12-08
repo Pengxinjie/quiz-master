@@ -22,3 +22,9 @@ def knowledge(exam: Optional[str] = None) -> Dict[str, Any]:
 @router.get("/wrong")
 def wrong(limit: int = 100, kp: Optional[str] = None, exam: Optional[str] = None) -> Dict[str, Any]:
     return {"items": analytics.wrong_questions(limit, kp, exam)}
+
+
+@router.get("/partial")
+def partial(limit: int = 200, exam: Optional[str] = None) -> Dict[str, Any]:
+    """多选题少选清单：最近一次只选了部分正确项。"""
+    return analytics.partial_multiple(limit, exam)

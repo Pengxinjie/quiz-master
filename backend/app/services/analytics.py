@@ -191,6 +191,67 @@ def wrong_questions(limit: int = 100, kp: Optional[str] = None,
     return out
 
 
+def partial_multiple(limit: int = 200, exam_id: Optional[str] = None) -> Dict[str, Any]:
+    """收集「多选题少选」的题：选了非空子集但没选全，最近一次仍如此。
+
+    返回明细 + 按知识点分布 + 最常漏选的选项，供专项攻克。
+    """
+    eid = _exam(exam_id)
+    rows = db.query(
+        LATEST + """
+        SELECT q.id, q.stem, q.options, q.answer, q.answer_text, q.kp_id,
+               r.user_answer, r.created_at, r.duration_ms
+        FROM ranked r JOIN questions q ON q.id = r.question_id
+        WHERE r.rn = 1 AND q.exam_id = ? AND q.type = 'multiple'
+        """,
+        (eid,),
+    )
+
+    partial_ids: List[str] = []
+    items: List[Dict[str, Any]] = []
+    missing_counter: Dict[str, int] = {}
+    kp_counter: Dict[str, int] = {}
+    for r in rows:
+        correct = set(json.loads(r["answer"] or "[]"))
+        user = set(json.loads(r["user_answer"] or "[]")) if r["user_answer"] else set()
+        if not user or not correct:
+            continue
+        if not user < correct:          # 必须是非空真子集（少选）；全选或错选都不算
+            continue
+        missing = [k for k in sorted(correct) if k not in user]
+        partial_ids.append(r["id"])
+        for key in missing:
+            missing_counter[key] = missing_counter.get(key, 0) + 1
+        kp_counter[r["kp_id"]] = kp_counter.get(r["kp_id"], 0) + 1
+        items.append({
+            "id": r["id"], "stem": r["stem"], "type": "multiple",
+            "kp": r["kp_id"], "answer": sorted(correct),
+            "answer_text": r["answer_text"],
+            "options": json.loads(r["options"] or "[]"),
+            "user_answer": sorted(user),
+            "missing": missing,
+            "last_at": r["created_at"],
+            "last_seconds": round(int(r["duration_ms"] or 0) / 1000.0, 1),
+        })
+
+    items.sort(key=lambda x: (-len(x["missing"]), x["last_at"] or ""))
+    kp_names = {r["id"]: r["name"] for r in db.query(
+        "SELECT id, name FROM knowledge_points WHERE exam_id=?", (eid,))}
+
+    return {
+        "items": items[:limit],
+        "total": len(items),
+        "question_ids": partial_ids,
+        "by_kp": [
+            {"kp": k, "name": kp_names.get(k, k), "count": v}
+            for k, v in sorted(kp_counter.items(), key=lambda kv: -kv[1])
+        ],
+        "missing_options": [
+            {"key": k, "count": v} for k, v in sorted(missing_counter.items(), key=lambda kv: -kv[1])
+        ],
+    }
+
+
 def weak_kps(limit: int = 4, exam_id: Optional[str] = None) -> List[Dict[str, Any]]:
     stats = kp_stats(exam_id)
     scored = [s for s in stats if s["attempts"] > 0]
@@ -222,7 +283,15 @@ def filter_question_ids(kp: List[str], types: List[str], difficulty: List[str],
     if unanswered_only:
         where.append("q.id NOT IN (SELECT question_id FROM attempts)")
 
-    if mode == "wrong":
+    if mode == "partial":
+        picked = [x["id"] for x in partial_multiple(500, eid)["items"]]
+        if not picked:
+            return []
+        where.append("q.id IN (%s)" % ",".join("?" * len(picked)))
+        params += picked
+        sql = ("SELECT q.id FROM questions q WHERE " + " AND ".join(where) +
+               " ORDER BY RANDOM() LIMIT ?")
+    elif mode == "wrong":
         sql = (LATEST + " SELECT q.id FROM ranked r JOIN questions q ON q.id=r.question_id "
                "WHERE r.rn=1 AND r.is_correct=0 AND " + " AND ".join(where) +
                " ORDER BY r.created_at DESC LIMIT ?")

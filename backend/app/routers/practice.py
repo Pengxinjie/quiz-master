@@ -13,7 +13,7 @@ router = APIRouter(prefix="/api", tags=["practice"])
 
 MODE_LABEL = {
     "sequence": "顺序练习", "random": "随机练习", "wrong": "错题重练",
-    "unanswered": "未做新题", "bookmark": "收藏练习", "weak": "薄弱攻克",
+    "unanswered": "未做新题", "bookmark": "收藏练习", "weak": "薄弱攻克", "partial": "少选专项",
     "exam": "模拟考试",
 }
 

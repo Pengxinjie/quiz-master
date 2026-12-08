@@ -16,7 +16,8 @@ export const VERIFY_TAG = {
 };
 export const MODE_LABEL = {
   sequence: '顺序练习', random: '随机练习', wrong: '错题重练',
-  unanswered: '未做新题', bookmark: '收藏练习', weak: '薄弱攻克', exam: '模拟考试',
+  unanswered: '未做新题', bookmark: '收藏练习', weak: '薄弱攻克',
+  partial: '少选专项', exam: '模拟考试',
 };
 export const MODE_DESC = {
   sequence: '按题库顺序，适合系统过一遍',
@@ -25,6 +26,7 @@ export const MODE_DESC = {
   unanswered: '优先覆盖还没做过的题',
   bookmark: '练习你收藏的题目',
   weak: '按知识点正确率自动挑弱项',
+  partial: '专练多选只选了部分正确项的题',
   exam: '限时套卷，交卷后统一判分',
 };
 

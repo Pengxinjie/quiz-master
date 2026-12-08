@@ -42,6 +42,7 @@ export const api = {
   aiCapabilities: () => request('/api/ai/capabilities'),
   overview: (exam = '') => request(`/api/stats/overview${exam ? `?exam=${encodeURIComponent(exam)}` : ''}`),
   knowledge: (exam = '') => request(`/api/stats/knowledge${exam ? `?exam=${encodeURIComponent(exam)}` : ''}`),
+  partialQuestions: (limit = 200) => request(`/api/stats/partial?limit=${limit}`),
   wrong: (limit = 200, kp = '', exam = '') => request(
     `/api/stats/wrong?limit=${limit}${kp ? `&kp=${encodeURIComponent(kp)}` : ''}`
     + `${exam ? `&exam=${encodeURIComponent(exam)}` : ''}`,
