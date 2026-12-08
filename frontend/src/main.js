@@ -12,6 +12,7 @@ import AssistantView from './views/AssistantView.vue';
 import ModelsView from './views/ModelsView.vue';
 import SettingsView from './views/SettingsView.vue';
 import ExamsView from './views/ExamsView.vue';
+import HistoryView from './views/HistoryView.vue';
 
 const routes = [
   { path: '/', redirect: '/dashboard' },
@@ -27,6 +28,7 @@ const routes = [
   },
   { path: '/bank', component: BankView, meta: { title: '题库', subtitle: '按知识点浏览、检索与收藏' } },
   { path: '/wrong', component: WrongView, meta: { title: '错题本', subtitle: '最近一次做错的题目与讲解' } },
+  { path: '/history', component: HistoryView, meta: { title: '练习记录', subtitle: '每次练习的正确率、用时与逐题解析' } },
   { path: '/assistant', component: AssistantView, meta: { title: '智能助手', subtitle: '解析生成 · 错题讲解 · 复习规划' } },
   { path: '/exams', component: ExamsView, meta: { title: '考试管理', subtitle: '时间轴管理多场考试与题库生成' } },
   { path: '/models', component: ModelsView, meta: { title: '模型与密钥', subtitle: '已配置模型的 API Key 与默认模型' } },

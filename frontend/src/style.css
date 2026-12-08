@@ -1342,3 +1342,21 @@ html[data-theme='dark'] .hero::after {
 /* 结果页：本组错题回顾 */
 .wrong-item { padding: 12px 0; border-top: 1px dashed var(--line); }
 .wrong-item:first-of-type { border-top: none; }
+
+/* 练习记录 */
+.history { display: flex; flex-direction: column; gap: 14px; }
+.hist-group { padding-left: 2px; }
+.hist-item { overflow: hidden; }
+.hist-head {
+  display: flex; align-items: center; gap: 10px; padding: 13px 16px;
+  cursor: pointer; transition: background 160ms var(--ease);
+}
+.hist-head:hover { background: var(--surface-hover); }
+.hist-main { flex: 1; min-width: 0; }
+.hist-body { padding: 0 16px 14px; border-top: 1px dashed var(--line); }
+.hist-stats {
+  display: flex; gap: 22px; flex-wrap: wrap; padding: 10px 0 4px;
+}
+.hist-stats > div { display: flex; flex-direction: column; gap: 2px; }
+.hist-stats b { font-size: 18px; font-weight: 660; font-variant-numeric: tabular-nums; }
+.hist-stats span { font-size: 11.5px; color: var(--text-3); }

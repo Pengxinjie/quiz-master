@@ -36,6 +36,10 @@ class BatchSubmit(BaseModel):
     items: List[BatchAnswer] = Field(default_factory=list)
 
 
+class SessionFinish(BaseModel):
+    duration_ms: int = Field(0, ge=0, description="本次练习实际用时")
+
+
 class ExamPayload(BaseModel):
     name: str = Field(..., min_length=1, max_length=40)
     description: str = ""

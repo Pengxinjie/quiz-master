@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, HTTPException, Query
 
 from .. import db
-from ..schemas import AnswerSubmit, BatchSubmit, SessionCreate
+from ..schemas import AnswerSubmit, BatchSubmit, SessionCreate, SessionFinish
 from ..services import analytics, grading
 
 router = APIRouter(prefix="/api", tags=["practice"])
@@ -62,24 +62,35 @@ def create_session(payload: SessionCreate) -> Dict[str, Any]:
 
 
 @router.get("/sessions")
-def list_sessions(limit: int = 10, exam: Optional[str] = None) -> Dict[str, Any]:
-    eid = db.resolve_exam(exam)
-    rows = db.query("SELECT * FROM sessions WHERE exam_id=? ORDER BY created_at DESC LIMIT ?", (eid, limit))
+def list_sessions(limit: int = 20, exam: Optional[str] = None, all_exams: int = 0) -> Dict[str, Any]:
+    """练习记录列表。all_exams=1 时跨考试汇总，否则只看当前考试。"""
+    params: List[Any] = []
+    sql = ("SELECT s.*, e.name AS exam_name FROM sessions s LEFT JOIN exams e ON e.id = s.exam_id")
+    if not all_exams:
+        sql += " WHERE s.exam_id=?"
+        params.append(db.resolve_exam(exam))
+    sql += " ORDER BY s.created_at DESC, s.rowid DESC LIMIT ?"
+    params.append(max(1, min(limit, 200)))
     out = []
-    for r in rows:
+    for r in db.query(sql, params):
         ids = json.loads(r["question_ids"])
         done = db.query_one(
-            "SELECT COUNT(DISTINCT question_id) c, SUM(is_correct) ok, SUM(score) sc"
-            " FROM attempts WHERE session_id=?", (r["id"],))
+            "SELECT COUNT(DISTINCT question_id) c, SUM(is_correct) ok, SUM(score) sc,"
+            " COALESCE(SUM(duration_ms),0) ms FROM attempts WHERE session_id=?", (r["id"],))
+        answered = int(done["c"] or 0) if done else 0
+        correct = int(done["ok"] or 0) if done else 0
         out.append({
-            "id": r["id"], "mode": r["mode"], "mode_label": MODE_LABEL.get(r["mode"], r["mode"]),
-            "total": len(ids), "answered": int(done["c"] or 0) if done else 0,
-            "correct": int(done["ok"] or 0) if done else 0,
+            "id": r["id"], "exam": r["exam_id"], "exam_name": r["exam_name"] or "",
+            "mode": r["mode"], "mode_label": MODE_LABEL.get(r["mode"], r["mode"]),
+            "total": len(ids), "answered": answered, "correct": correct,
+            "wrong": max(0, answered - correct),
+            "accuracy": round(correct * 100.0 / answered, 1) if answered else 0.0,
             "score": int(done["sc"] or 0) if done else 0,
+            "duration_ms": int(r["duration_ms"] or 0) or int(done["ms"] or 0) if done else 0,
             "created_at": r["created_at"], "finished_at": r["finished_at"],
             "filters": json.loads(r["filters"] or "{}"),
         })
-    return {"items": out, "exam": eid}
+    return {"items": out, "exam": db.resolve_exam(exam)}
 
 
 @router.get("/sessions/{session_id}")
@@ -107,12 +118,94 @@ def get_session(session_id: str) -> Dict[str, Any]:
 
 
 @router.post("/sessions/{session_id}/finish")
-def finish_session(session_id: str) -> Dict[str, Any]:
+def finish_session(session_id: str, payload: Optional[SessionFinish] = None) -> Dict[str, Any]:
     row = db.query_one("SELECT id FROM sessions WHERE id=?", (session_id,))
     if not row:
         raise HTTPException(404, "练习不存在")
-    db.execute("UPDATE sessions SET finished_at=? WHERE id=? AND finished_at IS NULL", (db.now(), session_id))
-    return {"finished": True}
+    duration = int((payload.duration_ms if payload else 0) or 0)
+    db.execute(
+        "UPDATE sessions SET finished_at=COALESCE(finished_at, ?),"
+        " duration_ms=CASE WHEN ?>0 THEN ? ELSE duration_ms END WHERE id=?",
+        (db.now(), duration, duration, session_id),
+    )
+    return {"finished": True, "duration_ms": duration}
+
+
+@router.get("/sessions/{session_id}/report")
+def session_report(session_id: str) -> Dict[str, Any]:
+    """某次练习的完整回放：逐题题干、你的作答、判分、解析。"""
+    row = db.query_one(
+        "SELECT s.*, e.name AS exam_name FROM sessions s LEFT JOIN exams e ON e.id=s.exam_id WHERE s.id=?",
+        (session_id,))
+    if not row:
+        raise HTTPException(404, "练习不存在")
+    ids = json.loads(row["question_ids"])
+    attempts = db.query(
+        "SELECT * FROM attempts WHERE session_id=? ORDER BY id", (session_id,))
+    latest: Dict[str, Any] = {}
+    for a in attempts:
+        latest[a["question_id"]] = a
+
+    qrows = []
+    if ids:
+        marks = ",".join("?" * len(ids))
+        qrows = db.query(f"SELECT * FROM questions WHERE id IN ({marks})", ids)
+    qby = {q["id"]: q for q in qrows}
+
+    items = []
+    for qid in ids:
+        q = qby.get(qid)
+        if not q:
+            continue
+        a = latest.get(qid)
+        kp = db.query_one("SELECT name FROM knowledge_points WHERE id=?", (q["kp_id"],))
+        items.append({
+            **grading.question_out(q, True),
+            "kp_name": kp["name"] if kp else q["kp_id"],
+            "answered": bool(a),
+            "user_answer": json.loads(a["user_answer"]) if a else [],
+            "is_correct": None if not a else bool(a["is_correct"]),
+            "duration_ms": int(a["duration_ms"] or 0) if a else 0,
+            "at": a["created_at"] if a else "",
+        })
+
+    answered = sum(1 for i in items if i["answered"])
+    correct = sum(1 for i in items if i["is_correct"])
+    total_ms = int(row["duration_ms"] or 0) or sum(i["duration_ms"] for i in items)
+    return {
+        "session": {
+            "id": row["id"], "exam": row["exam_id"], "exam_name": row["exam_name"] or "",
+            "mode": row["mode"], "mode_label": MODE_LABEL.get(row["mode"], row["mode"]),
+            "total": len(ids), "answered": answered, "correct": correct,
+            "wrong": answered - correct,
+            "unanswered": len(ids) - answered,
+            "accuracy": round(correct * 100.0 / answered, 1) if answered else 0.0,
+            "duration_ms": total_ms,
+            "created_at": row["created_at"], "finished_at": row["finished_at"],
+            "filters": json.loads(row["filters"] or "{}"),
+        },
+        "items": items,
+    }
+
+
+@router.post("/sessions/{session_id}/retry")
+def retry_session(session_id: str) -> Dict[str, Any]:
+    """用这次练习里的错题再开一组。"""
+    row = db.query_one("SELECT * FROM sessions WHERE id=?", (session_id,))
+    if not row:
+        raise HTTPException(404, "练习不存在")
+    wrong = [r["question_id"] for r in db.query(
+        "SELECT question_id FROM attempts WHERE session_id=? AND is_correct=0 ORDER BY id", (session_id,))]
+    if not wrong:
+        raise HTTPException(400, "这次练习没有错题")
+    sid = uuid.uuid4().hex[:12]
+    db.execute(
+        "INSERT INTO sessions(id,exam_id,mode,filters,question_ids,duration_sec,duration_ms,created_at)"
+        " VALUES(?,?,?,?,?,?,?,?)",
+        (sid, row["exam_id"], "wrong", json.dumps({"retry_of": session_id}, ensure_ascii=False),
+         json.dumps(wrong), 0, 0, db.now()),
+    )
+    return {"session_id": sid, "total": len(wrong), "question_ids": wrong}
 
 
 @router.post("/attempts")

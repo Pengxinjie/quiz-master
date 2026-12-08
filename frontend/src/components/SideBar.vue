@@ -16,6 +16,7 @@ const navs = computed(() => [
   { path: '/practice', label: '练习', icon: 'play' },
   { path: '/bank', label: '题库', icon: 'book', count: totalQuestions.value },
   { path: '/wrong', label: '错题本', icon: 'alert', count: store.overview?.wrong_questions || 0 },
+  { path: '/history', label: '练习记录', icon: 'clock' },
   { path: '/assistant', label: '智能助手', icon: 'spark' },
 ]);
 

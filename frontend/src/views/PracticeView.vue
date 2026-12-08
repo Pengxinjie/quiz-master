@@ -383,6 +383,7 @@ async function submitExam() {
     s.finished = true;
     savePractice(s);
     phase.value = 'result';
+    api.finishSession(s.sessionId, Date.now() - (s.startedAt || Date.now())).catch(() => {});
     refreshStats().catch(() => {});
     review.value = [];
     loadReview();
@@ -405,6 +406,9 @@ async function finish() {
   session.value.finished = true;
   savePractice(session.value);
   phase.value = 'result';
+  // 落库练习记录：用时与结束时间，供「练习记录」页回放
+  const usedMs = Date.now() - (session.value.startedAt || Date.now());
+  api.finishSession(session.value.sessionId, usedMs).catch(() => {});
   refreshStats().catch(() => {});
   loadReview();
 }

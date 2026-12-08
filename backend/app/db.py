@@ -69,6 +69,7 @@ CREATE TABLE IF NOT EXISTS sessions (
     filters TEXT DEFAULT '{}',
     question_ids TEXT DEFAULT '[]',
     duration_sec INTEGER DEFAULT 0,     -- 模拟考试时限，0 表示不限时
+    duration_ms INTEGER DEFAULT 0,      -- 实际用时
     created_at TEXT NOT NULL,
     finished_at TEXT
 );
@@ -450,7 +451,8 @@ def migrate() -> None:
             ("questions", [("exam_id", f"TEXT NOT NULL DEFAULT '{DEFAULT_EXAM_ID}'"),
                            ("locked", "INTEGER DEFAULT 0")]),
             ("sessions", [("exam_id", f"TEXT DEFAULT '{DEFAULT_EXAM_ID}'"),
-                          ("duration_sec", "INTEGER DEFAULT 0")]),
+                          ("duration_sec", "INTEGER DEFAULT 0"),
+                          ("duration_ms", "INTEGER DEFAULT 0")]),
             ("attempts", [("exam_id", "TEXT DEFAULT ''")]),
             ("imports", [("exam_id", "TEXT DEFAULT ''")]),
         ):
