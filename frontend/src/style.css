@@ -1338,3 +1338,7 @@ html[data-theme='dark'] .hero::after {
   background: linear-gradient(180deg, #3399ff, #0a6ff0);
   color: #fff;
 }
+
+/* 结果页：本组错题回顾 */
+.wrong-item { padding: 12px 0; border-top: 1px dashed var(--line); }
+.wrong-item:first-of-type { border-top: none; }

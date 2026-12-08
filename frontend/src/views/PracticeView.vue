@@ -414,6 +414,12 @@ const review = ref([]);
 const reviewLoading = ref(false);
 const reviewOpen = ref({});
 
+// 本组错题（带解析的完整回顾）
+const wrongReview = computed(() => review.value.filter((q) => {
+  const a = session.value?.answers?.[q.id];
+  return !!a && !a.correct;
+}));
+
 const isChoiceType = (q) => ['single', 'multiple', 'judge'].includes(q.type);
 const reviewAns = (q) => session.value?.answers?.[q.id];
 const ansLabel = (q) => {
@@ -977,20 +983,59 @@ function isWrongPick(q, key) {
         </div>
       </div>
 
+      <!-- 本组错题回顾：没答对的题逐题给正确项与解析 -->
       <div v-if="result.wrongIds.length" class="card card-pad">
         <div class="card-head">
-          <div class="card-title"><Icon name="alert" :size="15" /> 本次错题（{{ result.wrongIds.length }}）</div>
+          <div class="card-title"><Icon name="alert" :size="15" /> 本组错题回顾（{{ result.wrongIds.length }}）</div>
+          <div class="row" style="gap: 6px; align-items: center">
+            <span class="card-sub">{{ reviewLoading ? '解析加载中…' : '含正确答案与解析' }}</span>
+            <button class="btn btn-sm" @click="retryWrong"><Icon name="refresh" :size="12" /> 重练这组错题</button>
+          </div>
         </div>
-        <div v-for="id in result.wrongIds" :key="id" style="padding: 10px 0; border-top: 1px dashed var(--line)">
-          <div class="row wrap" style="gap: 6px; margin-bottom: 4px">
-            <span class="tag" :class="TYPE_TAG[session.cache[id]?.type]">{{ TYPE_LABEL[session.cache[id]?.type] }}</span>
-            <span class="small muted">{{ kpName(session.cache[id]?.kp) }}</span>
+
+        <div v-if="reviewLoading" class="skeleton" style="height: 110px" />
+
+        <div v-for="(q, i) in wrongReview" :key="q.id" class="wrong-item">
+          <div class="row wrap" style="gap: 6px; margin-bottom: 5px">
+            <span class="tag tag-red">错 {{ i + 1 }}</span>
+            <span class="tag" :class="TYPE_TAG[q.type]">{{ TYPE_LABEL[q.type] }}</span>
+            <span class="small muted">{{ kpName(q.kp) }} · {{ q.id }}</span>
           </div>
-          <div style="font-size: 13.5px">{{ session.cache[id]?.stem }}</div>
-          <div class="small" style="margin-top: 4px">
-            <span style="color: var(--red)">你的答案：{{ (session.answers[id].user || []).join(' / ') || '未作答' }}</span>
-            <span class="muted">　正确：{{ session.answers[id].answer_text || (session.answers[id].answer || []).join(' / ') }}</span>
+          <div class="review-stem">{{ q.stem }}</div>
+
+          <div v-if="isChoiceType(q)" class="opt-list" style="margin-top: 8px; gap: 4px">
+            <div
+              v-for="o in q.options" :key="o.key" class="opt-mini"
+              :class="{ ok: (q.answer || []).includes(o.key), no: ansPicked(q, o.key) }"
+            >
+              <b style="width: 16px">{{ o.key }}</b>{{ o.text }}
+              <span v-if="(q.answer || []).includes(o.key)" class="small" style="margin-left: auto; color: var(--green)">正确</span>
+              <span v-else-if="ansPicked(q, o.key)" class="small" style="margin-left: auto; color: var(--red)">你的选择</span>
+            </div>
           </div>
+
+          <div class="review-ans">
+            <span class="tag tag-red">你的答案</span>
+            {{ (session.answers[q.id]?.user || []).join(' / ') || '未作答' }}
+            <span class="tag tag-green" style="margin-left: 8px">正确答案</span>
+            {{ q.type === 'judge' ? ((q.answer || [])[0] === 'T' ? '正确' : '错误') : (q.answer_text || (q.answer || []).join(' / ')) }}
+          </div>
+
+          <div class="explain-text" style="margin-top: 7px">
+            {{ q.explanation || '该题题库中没有解析，可让 AI 现场讲一遍，或到题库页补充解析。' }}
+          </div>
+
+          <div class="row wrap" style="margin-top: 8px; gap: 8px">
+            <button class="btn btn-sm btn-ghost" @click="goEdit(q.id)">
+              <Icon name="gear" :size="12" /> 去题库编辑
+            </button>
+            <QuestionFeedback :question-id="q.id" :user-answer="session.answers[q.id]?.user || []" />
+          </div>
+          <AiExplain :question-id="q.id" mode="wrong" :user-answer="session.answers[q.id]?.user || []" label="AI 讲讲这题" />
+        </div>
+
+        <div v-if="!reviewLoading && !wrongReview.length" class="small muted">
+          错题解析加载失败，可在下方「逐题解析」里查看。
         </div>
       </div>
       <div v-else class="card card-pad empty">

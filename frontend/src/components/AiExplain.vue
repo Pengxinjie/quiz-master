@@ -5,7 +5,8 @@ import MarkdownView from './MarkdownView.vue';
 import ModelPicker from './ModelPicker.vue';
 import ImageAttach from './ImageAttach.vue';
 import { streamAI } from '../api.js';
-import { toast, visionReady, visionHint, store } from '../store.js';
+import { toast, visionReady, visionHint } from '../store.js';
+import { imageToDataURL } from '../utils.js';
 
 const props = defineProps({
   questionId: { type: String, required: true },
@@ -94,6 +95,7 @@ function scheduleFlush(turn) {
 
 async function ask() {
   if (streaming.value || sending.value) return;
+  const attached = [...images.value];
   turns.value = [];
   followUp.value = '';
   images.value = [];
@@ -101,8 +103,30 @@ async function ask() {
     question_id: props.questionId,
     mode: props.mode,
     user_answer: props.userAnswer,
+    images: attached,
     ...override(),
   });
+}
+
+/** 在讲解面板任意位置直接粘贴截图都能附图（Ctrl/⌘+V） */
+async function onPasteImage(e) {
+  if (!visionReady.value || streaming.value) return;
+  const files = [...(e.clipboardData?.items || [])]
+    .filter((it) => it.type.startsWith('image/'))
+    .map((it) => it.getAsFile())
+    .filter(Boolean);
+  if (!files.length) return;
+  e.preventDefault();
+  const room = Math.max(0, 4 - images.value.length);
+  if (!room) { toast('最多 4 张图片', 'err'); return; }
+  for (const file of files.slice(0, room)) {
+    try {
+      images.value.push(await imageToDataURL(file));
+    } catch (err) {
+      toast(err.message || '图片处理失败', 'err');
+    }
+  }
+  if (files.length > room) toast('最多 4 张图片', 'err');
 }
 
 /** 发送追问：先落一条用户消息，再流式生成回答 */
@@ -260,7 +284,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="ai-box">
+  <div class="ai-box" @paste="onPasteImage">
     <div class="ai-head">
       <Icon name="spark" :size="13" /> AI 讲解
       <ModelPicker
@@ -275,6 +299,9 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-if="!hasResult" class="ai-body">{{ initial }}</div>
+    <p v-if="!hasResult && visionReady" class="small muted" style="margin-top: 6px">
+      也可以直接粘贴题目截图（⌘/Ctrl+V）一起讲解。
+    </p>
 
     <div v-else ref="logEl" class="ai-log">
       <div v-for="t in turns" :key="t.id" class="ai-turn" :class="t.role">
@@ -310,10 +337,10 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div v-if="hasResult" class="ai-attach">
+    <div v-if="hasResult || images.length" class="ai-attach">
       <ImageAttach
         v-model="images" :max="4" compact :disabled="!canAttach"
-        :hint="canAttach ? '可发图片，例如试卷照片、截图' : (visionHint || '当前模型不支持图片')"
+        :hint="canAttach ? '可直接粘贴截图（⌘/Ctrl+V），或点按钮选图' : (visionHint || '当前模型不支持图片')"
       />
     </div>
 
