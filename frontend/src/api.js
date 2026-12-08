@@ -39,6 +39,7 @@ async function request(path, { method = 'GET', body, raw, headers = {} } = {}) {
 export const api = {
   meta: (exam = '') => request(`/api/meta${exam ? `?exam=${encodeURIComponent(exam)}` : ''}`),
   health: () => request('/api/health'),
+  aiCapabilities: () => request('/api/ai/capabilities'),
   overview: (exam = '') => request(`/api/stats/overview${exam ? `?exam=${encodeURIComponent(exam)}` : ''}`),
   knowledge: (exam = '') => request(`/api/stats/knowledge${exam ? `?exam=${encodeURIComponent(exam)}` : ''}`),
   wrong: (limit = 200, kp = '', exam = '') => request(

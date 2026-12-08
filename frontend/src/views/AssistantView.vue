@@ -3,8 +3,12 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 import Icon from '../components/Icon.vue';
 import MarkdownView from '../components/MarkdownView.vue';
 import ModelPicker from '../components/ModelPicker.vue';
+import ImageAttach from '../components/ImageAttach.vue';
 import { streamAI } from '../api.js';
-import { store, kpList, aiReady, toast, loadCatalog, defaultPick } from '../store.js';
+import {
+  store, kpList, aiReady, toast, loadCatalog, defaultPick, visionReady, visionHint,
+} from '../store.js';
+import { imageToDataURL } from '../utils.js';
 
 const GREETING = '你好，我是你的备考辅导老师。\n\n'
   + '可以直接告诉我 **想考哪个知识点**，或者 **发一道题让我解析**；也可以点下面的快捷指令。\n\n'
@@ -15,6 +19,7 @@ const input = ref('');
 const streaming = ref(false);
 const elapsed = ref(0);
 const selectedKp = ref('');
+const images = ref([]);
 const scroller = ref(null);
 const textareaEl = ref(null);
 const stick = ref(true);
@@ -117,17 +122,20 @@ function finish() {
   controller = null;
 }
 
-async function runStream(path, body, userText) {
+async function runStream(path, body, userText, userImages = []) {
   if (streaming.value) return;
   if (userText) {
-    messages.value.push({ id: ++seq, role: 'user', content: userText, startedAt: Date.now() });
+    messages.value.push({
+      id: ++seq, role: 'user', content: userText,
+      images: [...userImages], startedAt: Date.now(),
+    });
   }
   // 未显式给出上下文时，用当前会话历史（已含刚落下的这条用户消息）
   const messages_ = body.messages
     || messages.value
       .filter((m) => m.content && !m.streaming && !m.error)
       .slice(-8)
-      .map((m) => ({ role: m.role, content: m.content }));
+      .map((m) => ({ role: m.role, content: m.content, images: m.images || [] }));
 
   const reply = reactive({
     id: ++seq,
@@ -212,10 +220,13 @@ async function runStream(path, body, userText) {
 
 async function send() {
   const text = input.value.trim();
-  if (!text || streaming.value) return;
+  const attached = [...images.value];
+  if ((!text && !attached.length) || streaming.value) return;
+  const content = text || '请看这张图片。';
   input.value = '';
+  images.value = [];
   autoGrow();
-  await runStream('/api/ai/chat', { scope: selectedKp.value || undefined }, text);
+  await runStream('/api/ai/chat', { scope: selectedKp.value || undefined }, content, attached);
 }
 
 async function quick(action) {
@@ -254,9 +265,10 @@ function editMessage(msg) {
   if (streaming.value) return;
   const idx = messages.value.findIndex((m) => m.id === msg.id);
   if (idx < 0) return;
-  // 回滚到这条提问之前，把它放回输入框，改完可直接重新发送
+  // 回滚到这条提问之前，把它（含图片）放回输入框，改完可直接重新发送
   messages.value = messages.value.slice(0, idx);
   input.value = msg.content;
+  images.value = [...(msg.images || [])];
   nextTick(() => {
     autoGrow();
     textareaEl.value?.focus();
@@ -290,6 +302,29 @@ function autoGrow() {
 }
 
 const composing = ref(false);
+
+/** 直接粘贴截图进输入框 */
+async function onPasteImage(e) {
+  if (!visionReady.value || streaming.value) return;
+  const files = [...(e.clipboardData?.items || [])]
+    .filter((it) => it.type.startsWith('image/'))
+    .map((it) => it.getAsFile())
+    .filter(Boolean);
+  if (!files.length) return;
+  e.preventDefault();
+  const room = Math.max(0, 4 - images.value.length);
+  for (const file of files.slice(0, room)) {
+    try {
+      images.value.push(await imageToDataURL(file));
+    } catch (err) {
+      toast(err.message || '图片处理失败', 'err');
+    }
+  }
+}
+
+function openImage(src) {
+  window.open(src, '_blank');
+}
 
 function onKeydown(e) {
   // 中文输入法选词时的回车不能直接发送
@@ -368,6 +403,9 @@ onBeforeUnmount(() => {
                 <pre v-if="m.thinkingOpen" class="think-body">{{ m.reasoning }}</pre>
               </div>
 
+              <div v-if="m.role === 'user' && m.images?.length" class="msg-imgs">
+                <img v-for="(src, i) in m.images" :key="i" :src="src" alt="附图" @click="openImage(src)" />
+              </div>
               <MarkdownView
                 v-if="m.role === 'assistant'"
                 :text="m.content" :streaming="!!m.streaming"
@@ -428,7 +466,15 @@ onBeforeUnmount(() => {
           placeholder="问点什么，例如：判断推理题的答题技巧有哪些？（Enter 发送，Shift+Enter 换行）"
           @input="autoGrow" @keydown="onKeydown"
           @compositionstart="composing = true" @compositionend="composing = false"
+          @paste="onPasteImage"
         />
+
+        <div v-if="images.length || visionReady" class="composer-attach">
+          <ImageAttach
+            v-model="images" :max="4" compact :disabled="!visionReady"
+            :hint="visionReady ? (images.length ? '将随本条消息发送' : '可传题目截图、试卷照片') : (visionHint || '当前模型不支持图片')"
+          />
+        </div>
 
         <div class="composer-bar">
           <ModelPicker :model-value="sel" @update:model-value="Object.assign(sel, $event)" />
@@ -443,7 +489,7 @@ onBeforeUnmount(() => {
           <button v-if="streaming" class="btn btn-sm" @click="stop">
             <Icon name="x" :size="13" /> 停止
           </button>
-          <button v-else class="btn btn-primary btn-sm" :disabled="!input.trim()" @click="send">
+          <button v-else class="btn btn-primary btn-sm" :disabled="!input.trim() && !images.length" @click="send">
             <Icon name="send" :size="13" /> 发送
           </button>
         </div>

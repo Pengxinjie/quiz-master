@@ -2,8 +2,11 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Icon from '../components/Icon.vue';
+import ImageAttach from '../components/ImageAttach.vue';
 import { api } from '../api.js';
-import { store, loadMeta, refreshStats, toast, switchExam, activeExam } from '../store.js';
+import {
+  store, loadMeta, refreshStats, toast, switchExam, activeExam, visionReady, visionHint,
+} from '../store.js';
 import { TYPE_LABEL } from '../utils.js';
 
 const router = useRouter();
@@ -11,7 +14,10 @@ const items = ref([]);
 const loading = ref(true);
 const editor = reactive({ open: false, id: '', name: '', exam_at: '', description: '' });
 const saving = ref(false);
-const gen = reactive({ open: false, examId: '', examName: '', material: '', count: 5, types: ['single', 'judge'], kp: '' });
+const gen = reactive({
+  open: false, examId: '', examName: '', material: '', images: [],
+  count: 5, types: ['single', 'judge'], kp: '',
+});
 const generating = ref(false);
 const genResult = ref(null);
 const importing = ref('');
@@ -126,7 +132,10 @@ function pickFile(exam) {
 
 function openGen(exam) {
   genResult.value = null;
-  Object.assign(gen, { open: true, examId: exam.id, examName: exam.name, material: '', count: 5, types: ['single', 'judge'], kp: '' });
+  Object.assign(gen, {
+    open: true, examId: exam.id, examName: exam.name, material: '', images: [],
+    count: 5, types: ['single', 'judge'], kp: '',
+  });
 }
 
 async function readMaterial(file) {
@@ -138,12 +147,16 @@ async function readMaterial(file) {
 }
 
 async function runGenerate() {
-  if (!gen.material.trim()) { toast('请粘贴或上传材料', 'err'); return; }
+  if (!gen.material.trim() && !gen.images.length) {
+    toast('请粘贴材料文字，或上传材料照片', 'err');
+    return;
+  }
   generating.value = true;
   genResult.value = null;
   try {
     const res = await api.generateQuestions(gen.examId, {
-      material: gen.material, count: gen.count, types: gen.types, kp: gen.kp,
+      material: gen.material, images: gen.images,
+      count: gen.count, types: gen.types, kp: gen.kp,
     });
     genResult.value = res;
     toast(`生成 ${res.generated} 题`, res.generated ? 'ok' : 'err');
@@ -210,6 +223,14 @@ onMounted(load);
         placeholder="粘贴考试材料原文（讲义、规范、公告等），模型会依据材料原文出题，不会编造材料之外的内容…"
         @keydown.stop
       />
+      <div style="margin-top: 10px">
+        <ImageAttach
+          v-model="gen.images" :max="4" :disabled="!visionReady"
+          :hint="visionReady
+            ? '可直接传试卷/讲义照片，模型看图出题'
+            : (visionHint || '当前模型不支持图片，请用文字材料')"
+        />
+      </div>
       <div class="row wrap" style="margin-top: 10px; gap: 10px">
         <label class="btn btn-sm">
           <Icon name="upload" :size="13" /> 上传 txt/md

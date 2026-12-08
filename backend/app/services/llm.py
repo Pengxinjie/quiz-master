@@ -216,11 +216,42 @@ def _openai_style(cfg: LLMConfig) -> bool:
     return (cfg.base_url or "").rstrip("/").lower().endswith("/v1")
 
 
-def _payload(cfg: LLMConfig, messages: List[Dict[str, str]], stream: bool) -> Dict[str, Any]:
+def _strip_data_url(url: str) -> str:
+    """Ollama 只接受纯 base64，前端传的是 data:image/...;base64,xxx。"""
+    text = str(url or "")
+    return text.split(",", 1)[1] if text.startswith("data:") and "," in text else text
+
+
+def _ollama_messages(messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    out = []
+    for m in messages:
+        item = {"role": m.get("role", "user"), "content": m.get("content", "")}
+        images = m.get("images") or []
+        if images:
+            item["images"] = [_strip_data_url(u) for u in images]
+        out.append(item)
+    return out
+
+
+def _openai_messages(messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """标准补全接口用 content 数组承载图片（data URL 直传）。"""
+    out = []
+    for m in messages:
+        images = m.get("images") or []
+        if not images:
+            out.append({"role": m.get("role", "user"), "content": m.get("content", "")})
+            continue
+        parts: List[Dict[str, Any]] = [{"type": "text", "text": m.get("content", "")}]
+        parts += [{"type": "image_url", "image_url": {"url": u}} for u in images]
+        out.append({"role": m.get("role", "user"), "content": parts})
+    return out
+
+
+def _payload(cfg: LLMConfig, messages: List[Dict[str, Any]], stream: bool) -> Dict[str, Any]:
     if cfg.provider == "local" and not _openai_style(cfg):
         body = {
             "model": cfg.model,
-            "messages": messages,
+            "messages": _ollama_messages(messages),
             "stream": stream,
             "think": cfg.think,
             # 常驻显存/内存，避免每次提问都重新加载 3.4G 模型（冷启动 5–15s）
@@ -230,7 +261,7 @@ def _payload(cfg: LLMConfig, messages: List[Dict[str, str]], stream: bool) -> Di
         return body
     return {
         "model": cfg.model,
-        "messages": messages,
+        "messages": _openai_messages(messages),
         "stream": stream,
         "temperature": cfg.temperature,
         "max_tokens": cfg.max_tokens,
@@ -369,6 +400,34 @@ async def probe(cfg: LLMConfig) -> Dict[str, Any]:
         info["message"] = getattr(exc, "message", str(exc))
         info["detail"] = getattr(exc, "detail", "")
     info["latency_ms"] = int((time.time() - started) * 1000)
+    return info
+
+
+async def model_capabilities(cfg: LLMConfig) -> Dict[str, Any]:
+    """当前模型的能力清单。本地 Ollama 用 /api/show 读 capabilities（含 vision）。"""
+    info: Dict[str, Any] = {"vision": False, "capabilities": [], "source": "unknown", "message": ""}
+    if not cfg.enabled:
+        info["message"] = "AI 功能已关闭"
+        return info
+    if cfg.provider == "local" and not _openai_style(cfg):
+        try:
+            async with httpx.AsyncClient(timeout=8) as client:
+                resp = await client.post(_url(cfg, "/api/show"), json={"model": cfg.model}, headers=_headers(cfg))
+                if resp.status_code < 400:
+                    caps = (resp.json().get("capabilities") or [])
+                    info["capabilities"] = caps
+                    info["vision"] = "vision" in caps
+                    info["source"] = "ollama"
+                    info["message"] = "支持图片输入" if info["vision"] else "当前模型不支持图片，需换用视觉模型（如 qwen3-vl）"
+                    return info
+                info["message"] = f"读取模型能力失败：HTTP {resp.status_code}"
+        except Exception as exc:  # noqa: BLE001 - 探测失败不影响对话
+            info["message"] = f"读取模型能力失败：{exc}"
+        return info
+    # 标准补全接口无法统一探测，按支持处理；真不支持时模型会返回错误，前端会提示
+    info["vision"] = True
+    info["source"] = "assumed"
+    info["message"] = "按接口能力假定支持图片"
     return info
 
 

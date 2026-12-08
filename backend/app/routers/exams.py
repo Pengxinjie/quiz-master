@@ -190,18 +190,21 @@ async def generate_questions(exam_id: str, payload: GeneratePayload) -> Dict[str
     if not cfg.enabled:
         raise HTTPException(400, "模型未启用，请先在「模型与密钥」配置本地部署或 API 通道")
     material = (payload.material or "").strip()
-    if not material:
-        raise HTTPException(400, "请先提供材料内容")
+    images = [u for u in (payload.images or []) if str(u).startswith("data:image/")][:4]
+    if not material and not images:
+        raise HTTPException(400, "请提供材料文本或材料照片")
     if len(material) > 12000:
         material = material[:12000]
     type_cn = "、".join(TYPE_CN.get(t, t) for t in payload.types) or "单选题、判断题"
-    messages = [
-        {"role": "system", "content": GEN_PROMPT},
-        {"role": "user", "content": (
-            f"请围绕以下材料出 {payload.count} 道题，题型限定：{type_cn}。\n"
-            f"知识点提示：{payload.kp or '按内容自动判断'}。\n\n材料：\n{material}"
-        )},
-    ]
+    ask = (
+        f"请围绕以下材料出 {payload.count} 道题，题型限定：{type_cn}。\n"
+        f"知识点提示：{payload.kp or '按内容自动判断'}。\n"
+    )
+    ask += f"\n材料：\n{material}" if material else "\n请直接依据随附图片中的材料内容出题。"
+    user_msg: Dict[str, Any] = {"role": "user", "content": ask}
+    if images:
+        user_msg["images"] = images
+    messages = [{"role": "system", "content": GEN_PROMPT}, user_msg]
     try:
         text = await llm.complete(cfg, messages)
     except llm.LLMError as exc:

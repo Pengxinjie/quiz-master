@@ -18,8 +18,11 @@ export const store = reactive({
   booted: false,
   practice: null,     // 当前练习会话
   sidebarOpen: false, // 移动端侧边栏抽屉
+  vision: null,       // 当前模型能力（是否支持图片）
 });
 
+export const visionReady = computed(() => !!store.vision?.vision);
+export const visionHint = computed(() => store.vision?.message || '');
 export const examList = computed(() => store.meta?.exam?.items || []);
 export const activeExam = computed(() => store.meta?.exam?.active || '');
 export const activeExamName = computed(() => store.meta?.exam?.name || '全部考试');
@@ -89,8 +92,19 @@ export async function checkHealth() {
 }
 
 export async function bootstrap() {
-  await Promise.all([loadMeta(true), refreshStats(), checkHealth()]);
+  await Promise.all([loadMeta(true), refreshStats(), checkHealth(), loadVision()]);
   store.booted = true;
+}
+
+// 当前模型能力（是否支持看图），用于决定要不要显示传图入口
+export async function loadVision(force = false) {
+  if (store.vision && !force) return store.vision;
+  try {
+    store.vision = await api.aiCapabilities();
+  } catch (e) {
+    store.vision = { vision: false, message: e.message };
+  }
+  return store.vision;
 }
 
 // 可选模型清单：多处复用，做一次缓存；配置变更后传 force 刷新

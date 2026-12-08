@@ -145,6 +145,45 @@ def _cfg(payload: Optional[AIOverride]) -> llm.LLMConfig:
     return llm.load_config(llm.request_overrides(payload))
 
 
+MAX_IMAGES = 4
+MAX_IMAGE_CHARS = 5_000_000     # 约 3.7MB 原图，前端已先压缩到 1280px
+
+
+def _clean_images(images: List[str]) -> List[str]:
+    """只接受 base64 dataURL，限制张数与单张体积，避免超大请求拖垮本地模型。"""
+    out = []
+    for item in images or []:
+        text = str(item or "").strip()
+        if not text.startswith("data:image/"):
+            continue
+        if len(text) > MAX_IMAGE_CHARS:
+            raise HTTPException(400, "图片过大，请压缩到 3MB 以内再发送")
+        out.append(text)
+        if len(out) >= MAX_IMAGES:
+            break
+    return out
+
+
+def _attach_images(messages: List[Dict[str, Any]], images: List[str]) -> List[Dict[str, Any]]:
+    """把图片挂到「最后一条用户消息」上（Ollama 与 OpenAI 风格由 llm 层分别转换）。"""
+    if not images or not messages:
+        return messages
+    for msg in reversed(messages):
+        if msg.get("role") == "user":
+            msg["images"] = list(images)
+            return messages
+    messages.append({"role": "user", "content": "请看图回答。", "images": list(images)})
+    return messages
+
+
+@router.get("/capabilities")
+async def capabilities() -> Dict[str, Any]:
+    """当前模型的能力（是否支持图片输入等），前端据此决定是否显示传图入口。"""
+    cfg = _cfg(None)
+    info = await llm.model_capabilities(cfg)
+    return {"provider": cfg.provider, "model": cfg.model, **info}
+
+
 @router.get("/models")
 async def models() -> Dict[str, Any]:
     """可选模型清单。
@@ -332,6 +371,7 @@ async def explain(payload: ExplainRequest) -> StreamingResponse:
     }
     kp_name = _kp_name(row["kp_id"])
     messages = prompts.explain_messages(question, kp_name, payload.mode, payload.user_answer)
+    messages = _attach_images(messages, _clean_images(payload.images))
     fallback = row["explanation"]
     if row["source_quote"]:
         fallback += f"\n\n原文依据（{row['source_file']} {row['source_locator']}）：{row['source_quote']}"
@@ -357,7 +397,16 @@ async def chat(payload: ChatRequest) -> StreamingResponse:
     kps = analytics.kp_stats()
     hint = "题库共 %d 题，覆盖 %d 个知识点：%s" % (
         sum(k["total"] for k in kps), len(kps), "、".join(k["name"] for k in kps))
-    messages = prompts.chat_messages([m.model_dump() for m in payload.messages], question, kp_name, hint)
+    history = []
+    for m in payload.messages:
+        item = {"role": m.role, "content": m.content}
+        imgs = _clean_images(m.images)
+        if imgs:
+            item["images"] = imgs
+        history.append(item)
+    messages = prompts.chat_messages(history, question, kp_name, hint)
+    # 兼容「图片随请求单独传」的调用方式：挂到最后一条用户消息
+    messages = _attach_images(messages, _clean_images(payload.images))
     cfg = _cfg(payload)
     return StreamingResponse(_stream("chat", cfg, messages, "", payload.question_id),
                              media_type="text/event-stream",

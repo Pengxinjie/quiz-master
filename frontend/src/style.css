@@ -1212,3 +1212,42 @@ html[data-theme='dark'] .hero {
   .stat-value { font-size: 27px; }
   .grid { gap: 10px; }
 }
+
+/* ============================ 图片输入（视觉问答） ============================ */
+.img-attach { display: flex; flex-direction: column; gap: 7px; }
+.img-thumbs { display: flex; gap: 6px; flex-wrap: wrap; }
+.img-thumb {
+  position: relative; width: 56px; height: 56px; border-radius: 9px;
+  overflow: hidden; border: 1px solid var(--line); background: var(--surface-2);
+}
+.img-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-del {
+  position: absolute; top: 2px; right: 2px; width: 17px; height: 17px;
+  border-radius: 50%; border: none; background: rgba(0, 0, 0, 0.55); color: #fff;
+  display: grid; place-items: center; cursor: pointer;
+}
+.img-del:hover { background: rgba(0, 0, 0, 0.75); }
+.img-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.img-pick { height: 29px !important; padding: 0 10px !important; }
+.img-drop {
+  display: flex; align-items: center; gap: 8px; padding: 11px 12px;
+  border: 1px dashed var(--line-strong); border-radius: 11px;
+  color: var(--text-3); font-size: 12.5px; cursor: pointer;
+  transition: border-color 150ms var(--ease), background 150ms var(--ease), color 150ms var(--ease);
+}
+.img-drop:hover { border-color: var(--blue); color: var(--blue); }
+.img-drop.over { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+.img-drop.off { opacity: 0.6; cursor: not-allowed; }
+.img-drop:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.ai-attach { margin-top: 11px; }
+.composer-attach { padding: 9px 12px 2px; }
+.msg-imgs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.msg-imgs img {
+  width: 92px; height: 92px; object-fit: cover; border-radius: 9px;
+  border: 1px solid var(--line); cursor: zoom-in;
+}
+.ai-user-imgs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
+.ai-user-imgs img {
+  width: 78px; height: 78px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line);
+}

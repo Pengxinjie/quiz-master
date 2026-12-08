@@ -86,7 +86,11 @@ def chat_messages(history: List[Dict[str, str]], question: Dict[str, Any] = None
     # 只带最近 6 轮、每条截断到 800 字：本地 4B 模型 prefill 很贵，长上下文会明显拖慢首字
     for m in history[-6:]:
         role = m.get("role") if m.get("role") in ("user", "assistant") else "user"
-        msgs.append({"role": role, "content": str(m.get("content", ""))[:800]})
+        item = {"role": role, "content": str(m.get("content", ""))[:800]}
+        images = m.get("images") or []
+        if images and role == "user":
+            item["images"] = list(images)[:4]      # 图片直接透传给模型，用于看图讲解
+        msgs.append(item)
     return msgs
 
 

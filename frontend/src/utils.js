@@ -75,3 +75,29 @@ export function clockText(sec) {
   const ss = String(s).padStart(2, '0');
   return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
+
+/** 把图片压缩成 dataURL：长边不超过 maxSize，便于本地模型快速编码。 */
+export async function imageToDataURL(file, maxSize = 1280, quality = 0.82) {
+  if (!file || !file.type.startsWith('image/')) throw new Error('请选择图片文件');
+  if (file.size > 12 * 1024 * 1024) throw new Error('图片过大（>12MB），请先压缩');
+  const raw = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('读取图片失败'));
+    reader.readAsDataURL(file);
+  });
+  const img = await new Promise((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error('图片解码失败'));
+    el.src = raw;
+  });
+  const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+  if (scale === 1 && file.size <= 900 * 1024) return raw;   // 已经够小，直接用原图
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(img.width * scale));
+  canvas.height = Math.max(1, Math.round(img.height * scale));
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', quality);
+}

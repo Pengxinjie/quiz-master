@@ -3,8 +3,9 @@ import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue';
 import Icon from './Icon.vue';
 import MarkdownView from './MarkdownView.vue';
 import ModelPicker from './ModelPicker.vue';
+import ImageAttach from './ImageAttach.vue';
 import { streamAI } from '../api.js';
-import { toast } from '../store.js';
+import { toast, visionReady, visionHint, store } from '../store.js';
 
 const props = defineProps({
   questionId: { type: String, required: true },
@@ -20,6 +21,7 @@ const sending = ref(false);
 const showThink = ref(false);
 const followUp = ref('');
 const composing = ref(false);
+const images = ref([]);
 const pick = reactive({ profileId: '', provider: '', model: '', label: '', think: false });
 
 const inputEl = ref(null);
@@ -28,7 +30,9 @@ let seq = 0;
 let controller = null;
 
 const hasResult = computed(() => turns.value.some((t) => t.role === 'assistant'));
-const canSend = computed(() => !!followUp.value.trim() && !streaming.value && !sending.value);
+const canSend = computed(() => (!!followUp.value.trim() || images.value.length > 0)
+  && !streaming.value && !sending.value);
+const canAttach = computed(() => visionReady.value);
 
 function fmtTime(ms) {
   if (!ms) return '';
@@ -74,6 +78,7 @@ async function ask() {
   if (streaming.value || sending.value) return;
   turns.value = [];
   followUp.value = '';
+  images.value = [];
   await runTurn('/api/ai/explain', {
     question_id: props.questionId,
     mode: props.mode,
@@ -85,18 +90,27 @@ async function ask() {
 /** 发送追问：先落一条用户消息，再流式生成回答 */
 async function askFollow() {
   const text = followUp.value.trim();
-  if (!text || streaming.value || sending.value) return;
+  const attached = [...images.value];
+  if ((!text && !attached.length) || streaming.value || sending.value) return;
   sending.value = true;
   try {
+    const content = text || '请结合这张图片讲解。';
     const history = turns.value
       .filter((t) => t.content && !t.streaming)
-      .map((t) => ({ role: t.role === 'assistant' ? 'assistant' : 'user', content: t.content }));
-    turns.value.push({ id: ++seq, role: 'user', content: text, startedAt: Date.now() });
+      .map((t) => ({
+        role: t.role === 'assistant' ? 'assistant' : 'user',
+        content: t.content,
+        images: t.images || [],
+      }));
+    turns.value.push({
+      id: ++seq, role: 'user', content, images: attached, startedAt: Date.now(),
+    });
     followUp.value = '';
+    images.value = [];
     nextTick(autosize);
     scrollLog();
     await runTurn('/api/ai/chat', {
-      messages: [...history, { role: 'user', content: text }],
+      messages: [...history, { role: 'user', content, images: attached }],
       question_id: props.questionId,
       ...override(),
     });
@@ -215,6 +229,7 @@ watch(() => props.questionId, () => {
   if (streaming.value) controller?.abort();
   turns.value = [];
   followUp.value = '';
+  images.value = [];
   streaming.value = false;
   nextTick(autosize);
 });
@@ -251,6 +266,9 @@ onBeforeUnmount(() => {
           <pre v-if="showThink" class="think-body">{{ t.reasoning }}</pre>
         </div>
         <div v-if="t.role === 'user'" class="ai-user-bubble">
+          <div v-if="t.images?.length" class="ai-user-imgs">
+            <img v-for="(src, i) in t.images" :key="i" :src="src" alt="附图" />
+          </div>
           <MarkdownView class="ai-body md" :text="t.content" />
         </div>
         <template v-else>
@@ -269,6 +287,13 @@ onBeforeUnmount(() => {
           <button class="meta-btn" @click="copyText(t.content)">复制</button>
         </div>
       </div>
+    </div>
+
+    <div v-if="hasResult" class="ai-attach">
+      <ImageAttach
+        v-model="images" :max="4" compact :disabled="!canAttach"
+        :hint="canAttach ? '可发图片，例如试卷照片、截图' : (visionHint || '当前模型不支持图片')"
+      />
     </div>
 
     <div v-if="hasResult" class="ai-ask">

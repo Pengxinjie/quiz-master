@@ -48,8 +48,9 @@ class ExamUpdate(BaseModel):
 
 
 class GeneratePayload(BaseModel):
-    """材料自动生成题库：给一段原文，让模型按指定题型出题。"""
+    """材料自动生成题库：给一段原文或几张材料照片，让模型按指定题型出题。"""
     material: str = Field("", description="材料原文，可空（此时用题目/知识点做扩写）")
+    images: List[str] = Field(default_factory=list, description="材料照片 dataURL，最多 4 张")
     kp: str = Field("", description="归入的知识点名称，空则按关键词自动归类")
     count: int = Field(5, ge=1, le=30)
     types: List[str] = Field(default_factory=lambda: ["single", "judge"])
@@ -86,17 +87,20 @@ class ExplainRequest(AIOverride):
     question_id: str
     mode: str = Field("explain", description="explain|wrong|hint|extend")
     user_answer: List[str] = Field(default_factory=list)
+    images: List[str] = Field(default_factory=list, description="dataURL 列表，最多 4 张")
 
 
 class ChatMessage(BaseModel):
     role: str
     content: str
+    images: List[str] = Field(default_factory=list)
 
 
 class ChatRequest(AIOverride):
     messages: List[ChatMessage] = Field(default_factory=list)
     question_id: Optional[str] = None
     scope: Optional[str] = Field(None, description="可选：限定知识点上下文")
+    images: List[str] = Field(default_factory=list, description="附在最后一条用户消息上的图片")
 
 
 class RecommendRequest(AIOverride):
