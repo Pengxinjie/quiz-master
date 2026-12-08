@@ -48,6 +48,9 @@ export const api = {
   ),
   questions: (query) => request(`/api/questions?${new URLSearchParams(query)}`),
   question: (id, reveal = 1) => request(`/api/questions/${id}?reveal=${reveal}`),
+  questionsBatch: (ids, reveal = 1) => request(
+    `/api/questions/batch?ids=${encodeURIComponent(ids.join(','))}&reveal=${reveal}`,
+  ),
   bookmark: (id, on) => request(`/api/questions/${id}/bookmark`, { method: on ? 'POST' : 'DELETE' }),
   createSession: (payload) => request('/api/sessions', { method: 'POST', body: payload }),
   session: (id) => request(`/api/sessions/${id}`),

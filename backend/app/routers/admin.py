@@ -102,6 +102,31 @@ def _split_options(row: Dict[str, Any], columns: List[str]) -> List[Dict[str, st
     return [{"key": chr(65 + i), "text": t} for i, t in enumerate(items)]
 
 
+def clean_stem(stem: str, options: List[Dict[str, str]]) -> str:
+    """清洗“题干里混进选项与答案”的脏数据。
+
+    很多 Excel 把「题干 | 选项A | 选项B | … | 答案」写在同一列，
+    直接导入会导致题干重复出现选项文字。这里按选项文字命中情况截断。
+    """
+    text = (stem or "").strip()
+    if "|" not in text and "｜" not in text:
+        return text
+    parts = [p.strip() for p in re.split(r"[|｜]", text) if p.strip()]
+    if len(parts) < 2:
+        return text
+    head, rest = parts[0], " ".join(parts[1:])
+    texts = [o["text"] for o in options if o.get("text")]
+    if texts:
+        hits = sum(1 for t in texts if t and t in rest)
+        if hits >= max(2, len(texts) // 2) and len(head) >= 6:
+            return head
+        return text
+    # 题干里带选项但表格没有独立选项列：把后续片段当选项
+    if len(parts) >= 3 and len(head) >= 6:
+        return head
+    return text
+
+
 def _build_answer(qtype: str, raw: str, options: List[Dict[str, str]]) -> Dict[str, Any]:
     """把表格里的答案文本转成 answer 数组 + 展示文本。"""
     raw = raw.strip()
@@ -153,9 +178,16 @@ def _parse_rows(rows: List[Dict[str, Any]], exam_id: str, force_kp: str = "") ->
         if qtype == "judge":
             options = [{"key": "T", "text": "正确"}, {"key": "F", "text": "错误"}]
         elif qtype in ("single", "multiple") and len(options) < 2:
-            skipped += 1
-            errors.append(f"第 {idx} 行：选项不足两项")
-            continue
+            # 选项缺失时，尝试从题干里拆出来
+            parts = [p.strip() for p in re.split(r"[|｜]", stem) if p.strip()]
+            if len(parts) >= 3:
+                stem = parts[0]
+                options = [{"key": chr(65 + i), "text": t} for i, t in enumerate(parts[1:6])]
+            else:
+                skipped += 1
+                errors.append(f"第 {idx} 行：选项不足两项")
+                continue
+        stem = clean_stem(stem, options)
 
         built = _build_answer(qtype, raw_answer, options)
         if not built["answer"] and qtype != "short":

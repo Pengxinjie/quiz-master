@@ -1285,3 +1285,22 @@ html[data-theme='dark'] .hero {
   .modal-mask { padding: 0; align-items: flex-end; }
   .modal-card { max-height: 92vh; border-radius: 16px 16px 0 0; }
 }
+
+/* ============================ 考试中的反馈与交卷后逐题解析 ============================ */
+.exam-fb { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+
+.review-item { border-top: 1px dashed var(--line); }
+.review-item:first-of-type { border-top: none; }
+.review-head {
+  display: flex; align-items: center; gap: 8px; padding: 10px 0;
+  cursor: pointer; border-radius: 8px;
+}
+.review-head:hover { background: var(--surface-hover); }
+.review-stem-line {
+  flex: 1; min-width: 0; font-size: 13px; color: var(--text-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.review-body { padding: 2px 0 14px; }
+.review-stem { font-size: 14.5px; line-height: 1.72; margin-top: 2px; }
+.review-ans { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 13px; }
+.opt-mini.no { color: var(--red); font-weight: 600; }

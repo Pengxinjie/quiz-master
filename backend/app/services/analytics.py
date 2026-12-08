@@ -204,7 +204,8 @@ def weak_kps(limit: int = 4, exam_id: Optional[str] = None) -> List[Dict[str, An
 
 
 def filter_question_ids(kp: List[str], types: List[str], difficulty: List[str],
-                        mode: str, limit: int, exam_id: Optional[str] = None) -> List[str]:
+                        mode: str, limit: int, exam_id: Optional[str] = None,
+                        unanswered_only: bool = False) -> List[str]:
     """按条件挑选题目 ID；mode 决定题目范围与顺序。"""
     eid = _exam(exam_id)
     where, params = ["q.exam_id = ?"], [eid]
@@ -217,6 +218,9 @@ def filter_question_ids(kp: List[str], types: List[str], difficulty: List[str],
     if difficulty:
         where.append("q.difficulty IN (%s)" % ",".join("?" * len(difficulty)))
         params += difficulty
+    # 模拟考试/自选时只抽没做过的题
+    if unanswered_only:
+        where.append("q.id NOT IN (SELECT question_id FROM attempts)")
 
     if mode == "wrong":
         sql = (LATEST + " SELECT q.id FROM ranked r JOIN questions q ON q.id=r.question_id "

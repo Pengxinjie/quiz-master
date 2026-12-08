@@ -12,6 +12,7 @@ class SessionCreate(BaseModel):
     mode: str = Field("sequence", description="sequence|random|wrong|unanswered|bookmark|weak|exam")
     limit: int = Field(20, ge=1, le=500)
     duration_min: int = Field(0, ge=0, le=600, description="模拟考试时长（分钟），0 表示不限时")
+    only_unanswered: bool = Field(False, description="只抽没做过的题（模拟考试常用）")
     title: Optional[str] = None
 
 

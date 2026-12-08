@@ -36,13 +36,16 @@ def create_session(payload: SessionCreate) -> Dict[str, Any]:
     eid = db.resolve_exam(payload.exam_id)
     limit = payload.limit
     ids = analytics.filter_question_ids(
-        payload.kp, payload.types, payload.difficulty, payload.mode, limit, eid)
+        payload.kp, payload.types, payload.difficulty, payload.mode, limit, eid,
+        unanswered_only=payload.only_unanswered)
     if not ids:
-        raise HTTPException(400, "当前筛选条件下没有可练习的题目，请放宽条件")
+        hint = "，未做过的题已用完" if payload.only_unanswered else ""
+        raise HTTPException(400, f"当前筛选条件下没有可练习的题目{hint}，请放宽条件")
     sid = uuid.uuid4().hex[:12]
     filters = {
         "kp": payload.kp, "types": payload.types, "difficulty": payload.difficulty,
         "mode": payload.mode, "limit": limit, "duration_min": payload.duration_min,
+        "only_unanswered": payload.only_unanswered,
     }
     db.execute(
         "INSERT INTO sessions(id,exam_id,mode,filters,question_ids,duration_sec,created_at)"

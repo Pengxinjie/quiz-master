@@ -25,7 +25,7 @@ const EXAM_MINUTES = [30, 60, 90, 120];
 const phase = ref('setup');       // setup | quiz | result
 const cfg = reactive({
   mode: 'sequence', limit: 20, types: ['single', 'multiple', 'judge', 'blank', 'short'],
-  kp: [], difficulty: [], durationMin: 60,
+  kp: [], difficulty: [], durationMin: 60, onlyUnanswered: false,
 });
 const customAmount = ref('');
 const starting = ref(false);
@@ -215,6 +215,7 @@ async function start() {
       exam_id: activeExam.value,
       mode: cfg.mode, limit: cfg.limit, types: cfg.types, kp: cfg.kp,
       difficulty: cfg.difficulty, duration_min: cfg.mode === 'exam' ? cfg.durationMin : 0,
+      only_unanswered: cfg.onlyUnanswered,
     });
     session.value = {
       sessionId: created.session_id,
@@ -383,6 +384,8 @@ async function submitExam() {
     savePractice(s);
     phase.value = 'result';
     refreshStats().catch(() => {});
+    review.value = [];
+    loadReview();
   } catch (e) {
     toast(e.message, 'err');
   } finally {
@@ -403,6 +406,63 @@ async function finish() {
   savePractice(session.value);
   phase.value = 'result';
   refreshStats().catch(() => {});
+  loadReview();
+}
+
+// ---------- 交卷后的逐题回顾 ----------
+const review = ref([]);
+const reviewLoading = ref(false);
+const reviewOpen = ref({});
+
+const isChoiceType = (q) => ['single', 'multiple', 'judge'].includes(q.type);
+const reviewAns = (q) => session.value?.answers?.[q.id];
+const ansLabel = (q) => {
+  const a = reviewAns(q);
+  if (!a) return '未作答';
+  return a.correct ? '答对' : '答错';
+};
+const ansClass = (q) => {
+  const a = reviewAns(q);
+  if (!a) return 'tag-line';
+  return a.correct ? 'tag-green' : 'tag-red';
+};
+const ansPicked = (q, key) => {
+  const a = reviewAns(q);
+  return !!a && !a.correct && (a.user || []).includes(key);
+};
+
+function toggleReview(id) {
+  reviewOpen.value = { ...reviewOpen.value, [id]: !reviewOpen.value[id] };
+}
+
+function expandAll(flag) {
+  const map = {};
+  review.value.forEach((q) => { map[q.id] = flag; });
+  reviewOpen.value = map;
+}
+
+function goEdit(id) {
+  router.push({ path: '/bank', query: { q: id } });
+}
+
+async function loadReview() {
+  if (!session.value || reviewLoading.value) return;
+  if (review.value.length === session.value.questionIds.length) return;
+  reviewLoading.value = true;
+  try {
+    const res = await api.questionsBatch(session.value.questionIds, 1);
+    review.value = res.items;
+    const openMap = {};
+    res.items.forEach((q) => {
+      const a = session.value.answers[q.id];
+      if (!a || !a.correct) openMap[q.id] = true;   // 默认展开错题与未作答
+    });
+    reviewOpen.value = openMap;
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    reviewLoading.value = false;
+  }
 }
 
 function restart() {
@@ -566,6 +626,22 @@ function isWrongPick(q, key) {
                 v-for="m in EXAM_MINUTES" :key="m" class="chip" :class="{ on: cfg.durationMin === m }"
                 @click="cfg.durationMin = m"
               >{{ m }} 分钟</button>
+            </div>
+          </div>
+
+          <div class="setup-block">
+            <div class="setup-head">
+              <span class="setup-label">选题范围</span>
+              <span class="small muted">{{ cfg.onlyUnanswered ? '只抽未做过' : '全部题目' }}</span>
+            </div>
+            <div class="setup-hint">勾选后只从没做过的题里抽，适合第一次模考</div>
+            <div class="chip-row">
+              <button class="chip" :class="{ on: !cfg.onlyUnanswered }" @click="cfg.onlyUnanswered = false">
+                全部题目
+              </button>
+              <button class="chip" :class="{ on: cfg.onlyUnanswered }" @click="cfg.onlyUnanswered = true">
+                只用未做过的新题
+              </button>
             </div>
           </div>
 
@@ -802,6 +878,11 @@ function isWrongPick(q, key) {
               </template>
             </div>
 
+            <!-- 模拟考试未判分时也能反馈题目问题 -->
+            <div v-if="isExam && !revealed" class="exam-fb">
+              <QuestionFeedback :question-id="current.id" :user-answer="pending" />
+            </div>
+
             <div v-if="revealed" class="answer-panel">
               <div class="banner" :class="currentAnswer.correct ? 'ok' : 'no'">
                 <Icon :name="currentAnswer.correct ? 'check' : 'x'" :size="16" />
@@ -915,6 +996,64 @@ function isWrongPick(q, key) {
       <div v-else class="card card-pad empty">
         <div class="empty-title">全部答对</div>
         可以换一组随机题，或用「薄弱攻克」挑战其他知识点。
+      </div>
+
+      <!-- 逐题解析：交卷后可回看全部题目（含未作答） -->
+      <div class="card card-pad" style="margin-top: 14px">
+        <div class="card-head">
+          <div class="card-title"><Icon name="book" :size="15" /> 逐题解析（{{ session.questionIds.length }} 题）</div>
+          <div class="row" style="gap: 6px">
+            <button class="btn btn-sm" @click="expandAll(true)">全部展开</button>
+            <button class="btn btn-sm btn-ghost" @click="expandAll(false)">全部收起</button>
+          </div>
+        </div>
+        <div v-if="reviewLoading" class="skeleton" style="height: 120px" />
+        <div v-else-if="!review.length" class="small muted">解析加载失败，可稍后在题库页查看该题。</div>
+        <div v-for="(q, i) in review" :key="q.id" class="review-item">
+          <div class="review-head" @click="toggleReview(q.id)">
+            <span class="tag" :class="TYPE_TAG[q.type]">{{ TYPE_LABEL[q.type] }}</span>
+            <span class="small muted">第 {{ i + 1 }} 题 · {{ q.id }}</span>
+            <span class="tag" :class="ansClass(q)">{{ ansLabel(q) }}</span>
+            <span class="review-stem-line">{{ q.stem }}</span>
+            <Icon :name="reviewOpen[q.id] ? 'chevronDown' : 'arrowRight'" :size="12" />
+          </div>
+          <div v-if="reviewOpen[q.id]" class="review-body">
+            <div class="review-stem">{{ q.stem }}</div>
+            <div v-if="isChoiceType(q)" class="opt-list" style="margin-top: 8px; gap: 4px">
+              <div
+                v-for="o in q.options" :key="o.key" class="opt-mini"
+                :class="{ ok: (q.answer || []).includes(o.key), no: ansPicked(q, o.key) }"
+              >
+                <b style="width: 16px">{{ o.key }}</b>{{ o.text }}
+              </div>
+            </div>
+            <div class="review-ans">
+              <span class="tag tag-green">正确答案</span>
+              {{ q.type === 'judge' ? ((q.answer || [])[0] === 'T' ? '正确' : '错误') : (q.answer_text || (q.answer || []).join(' / ')) }}
+            </div>
+            <div class="review-ans">
+              <span class="tag" :class="ansClass(q)">你的答案</span>
+              {{ (session.answers[q.id]?.user || []).join(' / ') || '未作答' }}
+            </div>
+            <div class="explain-text" style="margin-top: 6px">
+              {{ q.explanation || '该题题库中没有解析，可让 AI 现场讲一遍，或到题库页补充解析。' }}
+            </div>
+            <AiExplain
+              :question-id="q.id" mode="explain"
+              :label="q.explanation ? 'AI 深入讲解' : 'AI 补一段解析'"
+            />
+            <div v-if="q.source?.file" class="source-box" style="margin-top: 8px">
+              <div class="source-head"><Icon name="file" :size="12" /> {{ q.source.file }}<template v-if="q.source.locator">（{{ q.source.locator }}）</template></div>
+              {{ q.source.quote || '—' }}
+            </div>
+            <div class="row wrap" style="margin-top: 8px; gap: 8px">
+              <button class="btn btn-sm btn-ghost" @click="goEdit(q.id)">
+                <Icon name="gear" :size="12" /> 去题库编辑
+              </button>
+              <QuestionFeedback :question-id="q.id" :user-answer="session.answers[q.id]?.user || []" />
+            </div>
+          </div>
+        </div>
       </div>
     </template>
   </div>

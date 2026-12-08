@@ -114,6 +114,34 @@ def list_tags(exam: Optional[str] = None) -> Dict[str, Any]:
     return {"items": [{"name": k, "count": v} for k, v in items]}
 
 
+@router.get("/batch")
+def batch_questions(
+    ids: str = Query(..., description="题目 id，逗号分隔，最多 200 个"),
+    reveal: int = 1,
+) -> Dict[str, Any]:
+    """批量取题详情：模拟考试交卷后一次性拉全卷解析，避免逐题请求。"""
+    wanted = [x for x in (ids or "").split(",") if x][:200]
+    if not wanted:
+        return {"items": []}
+    marks = ",".join("?" * len(wanted))
+    rows = db.query(f"SELECT * FROM questions WHERE id IN ({marks})", wanted)
+    by_id = {r["id"]: r for r in rows}
+    marked = {r["question_id"] for r in db.query(
+        f"SELECT question_id FROM bookmarks WHERE question_id IN ({marks})", wanted)}
+    notes = {r["question_id"]: r["content"] for r in db.query(
+        f"SELECT question_id, content FROM notes WHERE question_id IN ({marks})", wanted)}
+    items = []
+    for qid in wanted:
+        row = by_id.get(qid)
+        if not row:
+            continue
+        items.append(dict(grading.question_out(row, bool(reveal)), **{
+            "bookmarked": qid in marked,
+            "note": notes.get(qid, ""),
+        }))
+    return {"items": items}
+
+
 @router.get("/{question_id}")
 def get_question(question_id: str, reveal: int = 1) -> Dict[str, Any]:
     row = db.query_one("SELECT * FROM questions WHERE id=?", (question_id,))
