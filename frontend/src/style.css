@@ -908,6 +908,55 @@ html[data-theme='dark'] ::-webkit-scrollbar-thumb { background: rgba(255, 255, 2
 .fb-item { padding: 11px 0; border-top: 1px dashed var(--line); }
 .fb-item:first-of-type { border-top: none; }
 
+/* ============================ 考试切换 / 新题型 / 移动端抽屉 ============================ */
+.side-exam { padding: 2px 6px 12px; }
+.side-exam-select { width: 100%; height: 34px; font-size: 12.5px; }
+.side-close {
+  display: none; margin-left: auto; padding: 4px; border: 0; background: none;
+  color: var(--text-3); cursor: pointer;
+}
+.nav-toggle {
+  display: none; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--text-2); cursor: pointer;
+}
+.nav-mask { display: none; }
+
+.exam-countdown {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums;
+  color: var(--blue); background: var(--blue-soft);
+}
+.exam-countdown.urgent { color: var(--red); background: var(--red-soft); }
+.chip-exam { border-color: var(--orange); color: var(--orange); font-weight: 620; }
+.chip-exam.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+.tag-pink { background: rgba(255, 45, 85, 0.10); color: #ff2d55; }
+.sheet-cell.done { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
+
+.blank-list { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+.blank-item { display: flex; align-items: center; gap: 9px; }
+.blank-no {
+  width: 21px; height: 21px; flex: 0 0 21px; border-radius: 7px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 650; background: var(--surface-hover); color: var(--text-2);
+}
+.blank-input { flex: 1; }
+.blank-item.ok .blank-input { border-color: var(--green); }
+.blank-item.no .blank-input { border-color: var(--red); }
+.short-wrap { margin-top: 16px; }
+.short-input { min-height: 122px; resize: vertical; line-height: 1.75; font-size: 14px; }
+
+.exam-list { display: flex; flex-direction: column; gap: 8px; }
+.exam-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+}
+.exam-item.on { border-color: var(--blue); background: var(--blue-soft); }
+.exam-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 620; margin-bottom: 2px; }
+
+.note-editor { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.note-tags { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.note-tags .input { flex: 1; height: 34px; }
+
 /* 响应式 */
 @media (max-width: 1080px) {
   .form-grid.two-col { grid-template-columns: 1fr; }
@@ -917,17 +966,43 @@ html[data-theme='dark'] ::-webkit-scrollbar-thumb { background: rgba(255, 255, 2
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 800px) {
-  :root { --sidebar-w: 64px; }
-  .sidebar { padding: 0 6px 12px; }
-  .brand-text, .side-label, .nav-item span, .side-foot, .window-bar { display: none; }
-  .brand { justify-content: center; padding: 12px 0; }
-  .nav-item { justify-content: center; height: 36px; padding: 0; }
-  .page { padding: 18px 14px 50px; }
-  .topbar { padding: 0 14px; }
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 252px; z-index: 60;
+    transform: translateX(-100%); transition: transform 220ms var(--ease);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+  }
+  .nav-open .sidebar { transform: none; }
+  .nav-mask {
+    display: block; position: fixed; inset: 0; z-index: 55;
+    background: rgba(0, 0, 0, 0.36); opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease);
+  }
+  .nav-open .nav-mask { opacity: 1; pointer-events: auto; }
+  .nav-toggle { display: inline-flex; }
+  .side-close { display: inline-flex; }
+  .content-wrap { margin-left: 0; }
+
+  .page { padding: 16px 12px 60px; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .topbar .btn-sm span { display: none; }
   .hero { flex-direction: column; align-items: flex-start; padding: 20px; }
   .hero-ring { display: none; }
-  .q-stem { font-size: 15px; }
+  .head-actions { width: 100%; }
+  .q-card { padding: 18px 15px 16px; }
+  .q-stem { font-size: 15.5px; }
   .msg { max-width: 94%; }
   .composer-kp { display: none; }
   .pill { max-width: 132px; }
+  .filters .input, .filters .select { width: 100%; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .filters .input, .filters .btn { grid-column: span 2; }
+  .filters .btn { height: 36px; }
+  .exam-item { flex-direction: column; align-items: flex-start; }
+  .q-actions { flex-wrap: wrap; gap: 8px; }
+  .q-actions .btn { flex: 1; }
+  .judge-grid { gap: 8px; }
+  .result-meta { gap: 14px; }
+  .pager { justify-content: center; padding: 10px 0 24px; }
+  /* 触屏友好：选项与按钮加大点击区域 */
+  .opt { padding: 12px 13px; }
+  .sheet-cell { font-size: 12px; }
 }

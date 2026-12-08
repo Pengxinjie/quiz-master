@@ -1,5 +1,7 @@
 """SQLite 数据访问层（仅用标准库 sqlite3，零外部依赖，便于本地部署）。"""
+import hashlib
 import json
+import re
 import sqlite3
 import threading
 from datetime import datetime
@@ -10,9 +12,21 @@ from . import config
 
 _lock = threading.Lock()
 
+# 首个考试：历史题库全部挂到这场考试下
+DEFAULT_EXAM_ID = "exam-zhuanzheng"
+DEFAULT_EXAM_NAME = "转正考试"
+
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS exams (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    description TEXT DEFAULT '',
+    sort INTEGER DEFAULT 0,
+    created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS knowledge_points (
     id TEXT PRIMARY KEY,
+    exam_id TEXT NOT NULL DEFAULT '""" + DEFAULT_EXAM_ID + """',
     name TEXT NOT NULL,
     description TEXT DEFAULT '',
     sort INTEGER DEFAULT 0,
@@ -20,10 +34,11 @@ CREATE TABLE IF NOT EXISTS knowledge_points (
 );
 CREATE TABLE IF NOT EXISTS questions (
     id TEXT PRIMARY KEY,
-    type TEXT NOT NULL,                 -- single | multiple | judge
+    exam_id TEXT NOT NULL DEFAULT '""" + DEFAULT_EXAM_ID + """',
+    type TEXT NOT NULL,                 -- single | multiple | judge | blank | short
     stem TEXT NOT NULL,
     options TEXT NOT NULL,              -- JSON [{key,text}]
-    answer TEXT NOT NULL,               -- JSON ["A"] / ["T"]
+    answer TEXT NOT NULL,               -- JSON ["A"] / ["T"] / 填空逐空答案 / 简答关键词
     answer_text TEXT NOT NULL,          -- 展示用答案
     original_answer TEXT,               -- 原始题库答案（可追溯）
     score INTEGER DEFAULT 2,
@@ -31,7 +46,7 @@ CREATE TABLE IF NOT EXISTS questions (
     kp_id TEXT NOT NULL,
     tags TEXT DEFAULT '[]',
     explanation TEXT DEFAULT '',
-    origin TEXT DEFAULT 'sample',       -- docs | sample | custom
+    origin TEXT DEFAULT 'sample',       -- docs | sample | custom | import
     source_file TEXT,
     source_sheet TEXT,
     source_row INTEGER,
@@ -43,9 +58,11 @@ CREATE TABLE IF NOT EXISTS questions (
 );
 CREATE TABLE IF NOT EXISTS sessions (
     id TEXT PRIMARY KEY,
+    exam_id TEXT DEFAULT '""" + DEFAULT_EXAM_ID + """',
     mode TEXT NOT NULL,
     filters TEXT DEFAULT '{}',
     question_ids TEXT DEFAULT '[]',
+    duration_sec INTEGER DEFAULT 0,     -- 模拟考试时限，0 表示不限时
     created_at TEXT NOT NULL,
     finished_at TEXT
 );
@@ -64,6 +81,11 @@ CREATE INDEX IF NOT EXISTS idx_attempts_session ON attempts(session_id);
 CREATE TABLE IF NOT EXISTS bookmarks (
     question_id TEXT PRIMARY KEY,
     created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS notes (
+    question_id TEXT PRIMARY KEY,
+    content TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS ai_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -84,6 +106,7 @@ CREATE TABLE IF NOT EXISTS settings (
 );
 CREATE TABLE IF NOT EXISTS imports (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    exam_id TEXT DEFAULT '',
     filename TEXT,
     total INTEGER DEFAULT 0,
     inserted INTEGER DEFAULT 0,
@@ -168,6 +191,113 @@ def save_settings(values: Dict[str, Any]) -> Dict[str, str]:
             rows,
         )
     return get_settings()
+
+
+# ---------------------------------------------------------------- exams
+def slugify(name: str, fallback: str = "exam") -> str:
+    text = re.sub(r"[^a-zA-Z0-9\u4e00-\u9fa5]+", "-", (name or "").strip()).strip("-").lower()
+    text = text[:24] or fallback
+    return text
+
+
+def list_exams() -> List[sqlite3.Row]:
+    return query(
+        "SELECT e.*,"
+        " (SELECT COUNT(*) FROM questions q WHERE q.exam_id=e.id) AS question_count,"
+        " (SELECT COUNT(DISTINCT a.question_id) FROM attempts a JOIN questions q ON q.id=a.question_id"
+        "  WHERE q.exam_id=e.id) AS answered_count,"
+        " (SELECT COUNT(*) FROM knowledge_points k WHERE k.exam_id=e.id) AS kp_count"
+        " FROM exams e ORDER BY e.sort, e.created_at"
+    )
+
+
+def get_exam(exam_id: str) -> Optional[sqlite3.Row]:
+    if not exam_id:
+        return None
+    return query_one("SELECT * FROM exams WHERE id=?", (exam_id,))
+
+
+def create_exam(name: str, description: str = "") -> str:
+    base = slugify(name)
+    if not re.fullmatch(r"[a-z0-9-]+", base or "") or len(base) > 20:
+        base = "exam-" + hashlib.md5(name.encode("utf-8")).hexdigest()[:6]
+    else:
+        base = "exam-" + base
+    exam_id = base
+    i = 2
+    while query_one("SELECT 1 FROM exams WHERE id=?", (exam_id,)):
+        exam_id = f"{base}-{i}"
+        i += 1
+    sort = query_one("SELECT COALESCE(MAX(sort),0)+1 s FROM exams")
+    execute(
+        "INSERT INTO exams(id,name,description,sort,created_at) VALUES(?,?,?,?,?)",
+        (exam_id, name.strip() or "未命名考试", description.strip(), int(sort["s"]) if sort else 1, now()),
+    )
+    return exam_id
+
+
+def update_exam(exam_id: str, name: str = "", description: Optional[str] = None) -> None:
+    if name:
+        execute("UPDATE exams SET name=? WHERE id=?", (name.strip(), exam_id))
+    if description is not None:
+        execute("UPDATE exams SET description=? WHERE id=?", (description.strip(), exam_id))
+
+
+def delete_exam(exam_id: str) -> None:
+    """删除考试及其题目、知识点、作答、收藏、笔记（模型配置等全局数据保留）。"""
+    qids = [r["id"] for r in query("SELECT id FROM questions WHERE exam_id=?", (exam_id,))]
+    for i in range(0, len(qids), 300):
+        part = qids[i:i + 300]
+        marks = ",".join("?" * len(part))
+        execute(f"DELETE FROM attempts WHERE question_id IN ({marks})", part)
+        execute(f"DELETE FROM bookmarks WHERE question_id IN ({marks})", part)
+        execute(f"DELETE FROM notes WHERE question_id IN ({marks})", part)
+        execute(f"DELETE FROM question_feedback WHERE question_id IN ({marks})", part)
+        execute(f"DELETE FROM questions WHERE id IN ({marks})", part)
+    execute("DELETE FROM knowledge_points WHERE exam_id=?", (exam_id,))
+    execute("DELETE FROM sessions WHERE exam_id=?", (exam_id,))
+    execute("DELETE FROM exams WHERE id=?", (exam_id,))
+    if active_exam_id() == exam_id:
+        first = query_one("SELECT id FROM exams ORDER BY sort, created_at LIMIT 1")
+        save_settings({"active_exam_id": first["id"] if first else ""})
+
+
+def active_exam_id() -> str:
+    value = get_settings().get("active_exam_id") or ""
+    if value and get_exam(value):
+        return value
+    row = query_one("SELECT id FROM exams ORDER BY sort, created_at LIMIT 1")
+    return row["id"] if row else DEFAULT_EXAM_ID
+
+
+def set_active_exam(exam_id: str) -> None:
+    save_settings({"active_exam_id": exam_id})
+
+
+def resolve_exam(exam_id: Optional[str] = None) -> str:
+    """显式传入的考试优先，其次取当前激活考试。"""
+    if exam_id and get_exam(exam_id):
+        return exam_id
+    return active_exam_id()
+
+
+# ---------------------------------------------------------------- notes
+def get_note(question_id: str) -> str:
+    row = query_one("SELECT content FROM notes WHERE question_id=?", (question_id,))
+    return row["content"] if row else ""
+
+
+def save_note(question_id: str, content: str) -> str:
+    text = (content or "").strip()
+    if not text:
+        execute("DELETE FROM notes WHERE question_id=?", (question_id,))
+        return ""
+    execute(
+        "INSERT INTO notes(question_id,content,updated_at) VALUES(?,?,?) "
+        "ON CONFLICT(question_id) DO UPDATE SET content=excluded.content, updated_at=excluded.updated_at",
+        (question_id, text, now()),
+    )
+    return text
 
 
 # ---------------------------------------------------------------- model profiles
@@ -273,35 +403,71 @@ def delete_feedback(feedback_id: int) -> None:
     execute("DELETE FROM question_feedback WHERE id=?", (feedback_id,))
 
 
-# ---------------------------------------------------------------- seeding
-def init_db(seed_path: Path = None) -> Dict[str, int]:
-    """建表并同步题库。questions 以 seed 为准，作答记录/收藏不受影响。"""
-    seed_path = seed_path or config.SEED_PATH
+# ---------------------------------------------------------------- migration
+def _columns(conn: sqlite3.Connection, table: str) -> List[str]:
+    return [r[1] for r in conn.execute(f"PRAGMA table_info({table})")]
+
+
+def migrate() -> None:
+    """给旧库补列：考试维度、笔记、模拟考试时限等。全部幂等。"""
     with _lock, connect() as conn:
         conn.executescript(SCHEMA)
+        for table, cols in (
+            ("knowledge_points", [("exam_id", f"TEXT NOT NULL DEFAULT '{DEFAULT_EXAM_ID}'")]),
+            ("questions", [("exam_id", f"TEXT NOT NULL DEFAULT '{DEFAULT_EXAM_ID}'")]),
+            ("sessions", [("exam_id", f"TEXT DEFAULT '{DEFAULT_EXAM_ID}'"),
+                          ("duration_sec", "INTEGER DEFAULT 0")]),
+            ("imports", [("exam_id", "TEXT DEFAULT ''")]),
+        ):
+            existing = _columns(conn, table)
+            for name, ddl in cols:
+                if name not in existing:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}")
         conn.commit()
 
+    # 默认考试始终存在，旧数据归入其中
+    if not query_one("SELECT 1 FROM exams WHERE id=?", (DEFAULT_EXAM_ID,)):
+        execute("INSERT INTO exams(id,name,description,sort,created_at) VALUES(?,?,?,?,?)",
+                (DEFAULT_EXAM_ID, DEFAULT_EXAM_NAME, "新工训练营转正考试题库", 0, now()))
+    save_settings({"active_exam_id": active_exam_id()})
+    execute("UPDATE knowledge_points SET exam_id=? WHERE exam_id IS NULL OR exam_id=''", (DEFAULT_EXAM_ID,))
+    execute("UPDATE questions SET exam_id=? WHERE exam_id IS NULL OR exam_id=''", (DEFAULT_EXAM_ID,))
+    execute("UPDATE sessions SET exam_id=? WHERE exam_id IS NULL OR exam_id=''", (DEFAULT_EXAM_ID,))
+
+
+# ---------------------------------------------------------------- seeding
+def init_db(seed_path: Path = None) -> Dict[str, int]:
+    """建表、迁移并同步题库。questions 以 seed 为准，作答记录/收藏不受影响。"""
+    seed_path = seed_path or config.SEED_PATH
+    migrate()
     seed_model_profiles()
 
     if not Path(seed_path).exists():
-        return {"questions": 0, "knowledge_points": 0}
+        return {"questions": 0, "knowledge_points": 0, "exams": 0}
 
     payload = json.loads(Path(seed_path).read_text(encoding="utf-8"))
+    exam_id = payload.get("exam", {}).get("id") or DEFAULT_EXAM_ID
+    exam_name = payload.get("exam", {}).get("name") or DEFAULT_EXAM_NAME
+    if not get_exam(exam_id):
+        execute("INSERT INTO exams(id,name,description,sort,created_at) VALUES(?,?,?,?,?)",
+                (exam_id, exam_name, payload.get("exam", {}).get("description", ""), 0, now()))
+
     kps = payload.get("knowledge_points", [])
     questions = payload.get("questions", [])
     stamp = now()
 
-    kp_rows = [(k["id"], k["name"], k.get("description", ""), int(k.get("sort", 0))) for k in kps]
+    kp_rows = [(k["id"], exam_id, k["name"], k.get("description", ""), int(k.get("sort", 0))) for k in kps]
     executemany(
-        "INSERT INTO knowledge_points(id,name,description,sort) VALUES(?,?,?,?) "
-        "ON CONFLICT(id) DO UPDATE SET name=excluded.name, description=excluded.description, sort=excluded.sort",
+        "INSERT INTO knowledge_points(id,exam_id,name,description,sort) VALUES(?,?,?,?,?) "
+        "ON CONFLICT(id) DO UPDATE SET exam_id=excluded.exam_id, name=excluded.name,"
+        " description=excluded.description, sort=excluded.sort",
         kp_rows,
     )
 
     rows = []
     for q in questions:
         rows.append((
-            q["id"], q["type"], q["stem"], json.dumps(q["options"], ensure_ascii=False),
+            q["id"], exam_id, q["type"], q["stem"], json.dumps(q["options"], ensure_ascii=False),
             json.dumps(q["answer"], ensure_ascii=False), q.get("answer_text", ""),
             q.get("original_answer", ""), int(q.get("score", 2)), q.get("difficulty", "easy"),
             q["kp"], json.dumps(q.get("tags", []), ensure_ascii=False), q.get("explanation", ""),
@@ -313,30 +479,33 @@ def init_db(seed_path: Path = None) -> Dict[str, int]:
             stamp,
         ))
     executemany(
-        "INSERT INTO questions(id,type,stem,options,answer,answer_text,original_answer,score,difficulty,"
+        "INSERT INTO questions(id,exam_id,type,stem,options,answer,answer_text,original_answer,score,difficulty,"
         "kp_id,tags,explanation,origin,source_file,source_sheet,source_row,source_locator,source_quote,"
         "verify_status,verify_note,created_at) "
-        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
-        "ON CONFLICT(id) DO UPDATE SET type=excluded.type, stem=excluded.stem, options=excluded.options,"
-        "answer=excluded.answer, answer_text=excluded.answer_text, original_answer=excluded.original_answer,"
-        "score=excluded.score, difficulty=excluded.difficulty, kp_id=excluded.kp_id, tags=excluded.tags,"
-        "explanation=excluded.explanation, origin=excluded.origin, source_file=excluded.source_file,"
-        "source_sheet=excluded.source_sheet, source_row=excluded.source_row, source_locator=excluded.source_locator,"
-        "source_quote=excluded.source_quote, verify_status=excluded.verify_status, verify_note=excluded.verify_note",
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
+        "ON CONFLICT(id) DO UPDATE SET exam_id=excluded.exam_id, type=excluded.type, stem=excluded.stem,"
+        " options=excluded.options, answer=excluded.answer, answer_text=excluded.answer_text,"
+        " original_answer=excluded.original_answer, score=excluded.score, difficulty=excluded.difficulty,"
+        " kp_id=excluded.kp_id, tags=excluded.tags, explanation=excluded.explanation, origin=excluded.origin,"
+        " source_file=excluded.source_file, source_sheet=excluded.source_sheet, source_row=excluded.source_row,"
+        " source_locator=excluded.source_locator, source_quote=excluded.source_quote,"
+        " verify_status=excluded.verify_status, verify_note=excluded.verify_note",
         rows,
     )
 
-    # 题库重建后清掉已不在 seed 里的题目（手动录入的 custom 保留），避免旧题残留
+    # 题库重建后清掉已不在 seed 里的题目（手动录入 / 其他考试导入的题保留），避免旧题残留
     keep = {q["id"] for q in questions}
     with _lock, connect() as conn:
         stale = [r["id"] for r in conn.execute(
-            "SELECT id FROM questions WHERE origin <> 'custom'") if r["id"] not in keep]
+            "SELECT id FROM questions WHERE exam_id=? AND origin NOT IN ('custom','import')", (exam_id,))
+            if r["id"] not in keep]
         for i in range(0, len(stale), 300):
             part = stale[i:i + 300]
             marks = ",".join("?" * len(part))
             conn.execute(f"DELETE FROM attempts WHERE question_id IN ({marks})", part)
             conn.execute(f"DELETE FROM bookmarks WHERE question_id IN ({marks})", part)
+            conn.execute(f"DELETE FROM notes WHERE question_id IN ({marks})", part)
             conn.execute(f"DELETE FROM question_feedback WHERE question_id IN ({marks})", part)
             conn.execute(f"DELETE FROM questions WHERE id IN ({marks})", part)
         conn.commit()
-    return {"questions": len(rows), "knowledge_points": len(kp_rows)}
+    return {"questions": len(rows), "knowledge_points": len(kp_rows), "exams": len(list_exams())}

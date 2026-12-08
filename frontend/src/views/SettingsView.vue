@@ -1,8 +1,11 @@
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 import Icon from '../components/Icon.vue';
 import { api } from '../api.js';
-import { store, loadMeta, loadProfiles, refreshStats, checkHealth, toast, toggleTheme } from '../store.js';
+import {
+  store, loadMeta, loadProfiles, refreshStats, checkHealth, toast, toggleTheme,
+  activeExam, activeExamName, switchExam,
+} from '../store.js';
 
 const form = reactive({
   provider: 'local',
@@ -29,6 +32,11 @@ const fbStatus = ref('open');
 
 const currentProfile = computed(() => profiles.value.find((p) => p.id === activeId.value) || null);
 const aiOff = computed(() => form.provider === 'off');
+
+const exams = ref([]);
+const newExam = reactive({ name: '', description: '' });
+const creating = ref(false);
+const importExam = ref('');
 
 async function load() {
   loading.value = true;
@@ -94,14 +102,75 @@ async function test() {
   }
 }
 
+async function loadExams() {
+  try {
+    const res = await api.exams();
+    exams.value = res.items;
+    if (!importExam.value) importExam.value = res.active || activeExam.value;
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+}
+
+async function createExam() {
+  if (!newExam.name.trim()) { toast('请填写考试名称', 'err'); return; }
+  creating.value = true;
+  try {
+    const created = await api.createExam({ name: newExam.name.trim(), description: newExam.description.trim() });
+    newExam.name = '';
+    newExam.description = '';
+    await loadExams();
+    importExam.value = created.id;
+    toast('考试已创建，可导入题库', 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    creating.value = false;
+  }
+}
+
+async function useExam(item) {
+  try {
+    await switchExam(item.id);
+    await loadExams();
+    toast(`当前考试：${item.name}`, 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+}
+
+async function renameExam(item) {
+  const name = window.prompt('修改考试名称', item.name);
+  if (!name || !name.trim() || name.trim() === item.name) return;
+  try {
+    await api.updateExam(item.id, { name: name.trim() });
+    await Promise.all([loadExams(), loadMeta(true)]);
+    toast('已更新考试名称', 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+}
+
+async function removeExam(item) {
+  if (!window.confirm(`删除考试「${item.name}」及其 ${item.question_count} 道题目与作答记录？`)) return;
+  try {
+    await api.deleteExam(item.id);
+    await Promise.all([loadExams(), loadMeta(true), refreshStats()]);
+    toast('考试已删除', 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+}
+
 async function onFile(file) {
   if (!file) return;
   const ok = /\.(xlsx|xls|csv)$/i.test(file.name);
   if (!ok) { toast('请选择 xlsx / xls / csv 文件', 'err'); return; }
+  if (!importExam.value) { toast('请先选择导入到哪场考试', 'err'); return; }
   importing.value = true;
   importResult.value = null;
   try {
-    const res = await api.importBank(file);
+    const res = await api.importBank(file, importExam.value);
     importResult.value = res;
     toast(`导入完成：新增 ${res.inserted} 题`, 'ok');
     await Promise.all([loadMeta(true), refreshStats()]);
@@ -144,8 +213,11 @@ async function switchFbStatus(status) {
 }
 
 onMounted(async () => {
-  await load();
-  await loadFeedback();
+  await Promise.all([load(), loadFeedback(), loadExams()]);
+});
+
+watch(activeExam, (val) => {
+  if (val && !importExam.value) importExam.value = val;
 });
 </script>
 
@@ -277,7 +349,56 @@ onMounted(async () => {
 
       <div class="grid">
         <div class="card card-pad">
+          <div class="card-head">
+            <div class="card-title"><Icon name="layers" :size="15" /> 考试管理</div>
+            <span class="small muted">当前：{{ activeExamName }}</span>
+          </div>
+          <div class="exam-list">
+            <div v-for="e in exams" :key="e.id" class="exam-item" :class="{ on: e.id === activeExam }">
+              <div class="exam-main">
+                <div class="exam-name">
+                  {{ e.name }}
+                  <span v-if="e.id === activeExam" class="tag tag-blue">当前</span>
+                </div>
+                <div class="small muted">
+                  {{ e.question_count }} 题 · {{ e.kp_count }} 个知识点 · 已答 {{ e.answered_count }} 题
+                </div>
+              </div>
+              <div class="row" style="gap: 4px">
+                <button class="btn btn-sm" :disabled="e.id === activeExam" @click="useExam(e)">切换</button>
+                <button class="btn btn-sm" @click="renameExam(e)">改名</button>
+                <button class="btn btn-sm btn-ghost" style="color: var(--red)" @click="removeExam(e)">删除</button>
+              </div>
+            </div>
+            <div v-if="!exams.length" class="small muted">还没有考试，先在下方新建一场</div>
+          </div>
+          <div class="divider" />
+          <div class="form-grid two-col">
+            <div class="field">
+              <label class="field-label">新建考试</label>
+              <input v-model="newExam.name" class="input" placeholder="例如：算力业务部考试" @keydown.stop />
+            </div>
+            <div class="field">
+              <label class="field-label">说明（可选）</label>
+              <input v-model="newExam.description" class="input" placeholder="题库来源、适用岗位等" @keydown.stop />
+            </div>
+          </div>
+          <div class="row" style="margin-top: 10px">
+            <span class="grow" />
+            <button class="btn btn-sm btn-primary" :disabled="creating" @click="createExam">
+              <span v-if="creating" class="spinner" /> 新建考试
+            </button>
+          </div>
+        </div>
+
+        <div class="card card-pad">
           <div class="card-head"><div class="card-title"><Icon name="upload" :size="15" /> 导入题库</div></div>
+          <div class="field" style="margin-bottom: 10px">
+            <label class="field-label">导入到</label>
+            <select v-model="importExam" class="select">
+              <option v-for="e in exams" :key="e.id" :value="e.id">{{ e.name }}</option>
+            </select>
+          </div>
           <div
             class="dropzone" :class="{ over: dragging }"
             @click="fileInput?.click()"
@@ -293,11 +414,11 @@ onMounted(async () => {
           </div>
           <input ref="fileInput" type="file" accept=".xlsx,.xls,.csv" style="display: none" @change="onFile($event.target.files[0]); $event.target.value = ''" />
           <p class="small muted" style="margin-top: 8px; line-height: 1.7">
-            需包含列：题干、题型（单选/多选/判断）、选项（用 | 分隔）、答案（A/AB/正确）、解析、知识点（可选）。
-            导入题目会标记为「手动录入」，可在题库页筛选。
+            需包含列：题干、题型（单选/多选/判断/填空/简答）、答案；选项支持「选项A~选项F」独立列或用 | 分隔；
+            解析、知识点、难度、标签可选，缺知识点时按题干关键词自动归类。
           </p>
           <div v-if="importResult" class="test-result ok">
-            新增 <b>{{ importResult.inserted }}</b> 题，跳过 {{ importResult.skipped }} 行。
+            新增 <b>{{ importResult.inserted }}</b> 题，覆盖 {{ importResult.updated }} 题，跳过 {{ importResult.skipped }} 行。
             <div v-if="importResult.errors?.length" class="small" style="margin-top: 4px">
               {{ importResult.errors.join('；') }}
             </div>

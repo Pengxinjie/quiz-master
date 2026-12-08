@@ -1,4 +1,7 @@
-"""学习数据统计：总览、知识点掌握度、错题、练习推荐（规则层，AI 负责解读）。"""
+"""学习数据统计：总览、知识点掌握度、错题、练习推荐（规则层，AI 负责解读）。
+
+所有统计都按考试（exam_id）隔离，缺省取当前激活考试。
+"""
 import json
 from typing import Any, Dict, List, Optional
 
@@ -21,12 +24,17 @@ def _row_get(row: Any, key: str, default: Any = 0) -> Any:
     return default if value is None else value
 
 
-def kp_list() -> List[Dict[str, Any]]:
-    rows = db.query("SELECT * FROM knowledge_points ORDER BY sort, id")
+def _exam(exam_id: Optional[str]) -> str:
+    return db.resolve_exam(exam_id)
+
+
+def kp_list(exam_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    rows = db.query("SELECT * FROM knowledge_points WHERE exam_id=? ORDER BY sort, id", (_exam(exam_id),))
     return [dict(r) for r in rows]
 
 
-def kp_stats() -> List[Dict[str, Any]]:
+def kp_stats(exam_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    eid = _exam(exam_id)
     rows = db.query(
         LATEST + """
         SELECT k.id, k.name, k.description, k.sort,
@@ -36,7 +44,7 @@ def kp_stats() -> List[Dict[str, Any]]:
                COALESCE(SUM(s.attempt_count), 0) AS attempts,
                COALESCE(SUM(s.wrong_count), 0) AS wrongs
         FROM knowledge_points k
-        LEFT JOIN questions q ON q.kp_id = k.id
+        LEFT JOIN questions q ON q.kp_id = k.id AND q.exam_id = k.exam_id
         LEFT JOIN (
             SELECT r.question_id, r.is_correct,
                    (SELECT COUNT(*) FROM attempts a2 WHERE a2.question_id = r.question_id) AS attempt_count,
@@ -44,8 +52,10 @@ def kp_stats() -> List[Dict[str, Any]]:
                    r.rn
             FROM ranked r WHERE r.rn = 1
         ) s ON s.question_id = q.id
+        WHERE k.exam_id = ?
         GROUP BY k.id ORDER BY k.sort, k.id
-        """
+        """,
+        (eid,),
     )
     # 各知识点的平均作答用时（只算 1s~10min 的正常作答）
     timing = {
@@ -53,7 +63,8 @@ def kp_stats() -> List[Dict[str, Any]]:
         for r in db.query(
             "SELECT q.kp_id, COUNT(*) c, COALESCE(SUM(a.duration_ms),0) ms "
             "FROM attempts a JOIN questions q ON q.id=a.question_id "
-            "WHERE a.duration_ms BETWEEN 1000 AND 600000 GROUP BY q.kp_id"
+            "WHERE q.exam_id=? AND a.duration_ms BETWEEN 1000 AND 600000 GROUP BY q.kp_id",
+            (eid,),
         )
     }
     out = []
@@ -78,44 +89,57 @@ def kp_stats() -> List[Dict[str, Any]]:
     return out
 
 
-def overview() -> Dict[str, Any]:
-    total_q = int(_row_get(db.query_one("SELECT COUNT(*) c FROM questions"), "c"))
-    by_type = {r["type"]: r["c"] for r in db.query("SELECT type, COUNT(*) c FROM questions GROUP BY type")}
-    total_attempts = int(_row_get(db.query_one("SELECT COUNT(*) c FROM attempts"), "c"))
-    correct_attempts = int(_row_get(db.query_one("SELECT COUNT(*) c FROM attempts WHERE is_correct=1"), "c"))
-    answered_q = int(_row_get(db.query_one("SELECT COUNT(DISTINCT question_id) c FROM attempts"), "c"))
+def overview(exam_id: Optional[str] = None) -> Dict[str, Any]:
+    eid = _exam(exam_id)
+    total_q = int(_row_get(db.query_one("SELECT COUNT(*) c FROM questions WHERE exam_id=?", (eid,)), "c"))
+    by_type = {r["type"]: r["c"] for r in db.query(
+        "SELECT type, COUNT(*) c FROM questions WHERE exam_id=? GROUP BY type", (eid,))}
+    total_attempts = int(_row_get(db.query_one(
+        "SELECT COUNT(*) c FROM attempts a JOIN questions q ON q.id=a.question_id WHERE q.exam_id=?", (eid,)), "c"))
+    correct_attempts = int(_row_get(db.query_one(
+        "SELECT COUNT(*) c FROM attempts a JOIN questions q ON q.id=a.question_id"
+        " WHERE q.exam_id=? AND a.is_correct=1", (eid,)), "c"))
+    answered_q = int(_row_get(db.query_one(
+        "SELECT COUNT(DISTINCT a.question_id) c FROM attempts a JOIN questions q ON q.id=a.question_id"
+        " WHERE q.exam_id=?", (eid,)), "c"))
     latest = round(correct_attempts * 100.0 / total_attempts, 1) if total_attempts else 0.0
 
-    mastered_row = db.query_one(LATEST + "SELECT COUNT(*) c FROM ranked WHERE rn=1 AND is_correct=1")
+    mastered_row = db.query_one(
+        LATEST + "SELECT COUNT(*) c FROM ranked r JOIN questions q ON q.id=r.question_id"
+        " WHERE r.rn=1 AND r.is_correct=1 AND q.exam_id=?", (eid,))
     mastered = int(_row_get(mastered_row, "c"))
 
     # 只统计 1s~10min 的作答，避免挂机/秒选把时长算歪
     days = db.query(
-        "SELECT substr(created_at,1,10) d, COUNT(*) c, SUM(is_correct) ok, "
-        "SUM(CASE WHEN duration_ms BETWEEN 1000 AND 600000 THEN duration_ms ELSE 0 END) ms "
-        "FROM attempts GROUP BY d ORDER BY d DESC LIMIT 14"
-    )
-    bookmarks = int(_row_get(db.query_one("SELECT COUNT(*) c FROM bookmarks"), "c"))
+        "SELECT substr(a.created_at,1,10) d, COUNT(*) c, SUM(a.is_correct) ok, "
+        "SUM(CASE WHEN a.duration_ms BETWEEN 1000 AND 600000 THEN a.duration_ms ELSE 0 END) ms "
+        "FROM attempts a JOIN questions q ON q.id=a.question_id WHERE q.exam_id=? "
+        "GROUP BY d ORDER BY d DESC LIMIT 14", (eid,))
+    bookmarks = int(_row_get(db.query_one(
+        "SELECT COUNT(*) c FROM bookmarks b JOIN questions q ON q.id=b.question_id WHERE q.exam_id=?", (eid,)), "c"))
     wrong_q = int(_row_get(
-        db.query_one(LATEST + "SELECT COUNT(*) c FROM ranked WHERE rn=1 AND is_correct=0"), "c"))
-    sessions = int(_row_get(db.query_one("SELECT COUNT(*) c FROM sessions"), "c"))
+        db.query_one(LATEST + "SELECT COUNT(*) c FROM ranked r JOIN questions q ON q.id=r.question_id"
+                              " WHERE r.rn=1 AND r.is_correct=0 AND q.exam_id=?", (eid,)), "c"))
+    sessions = int(_row_get(db.query_one("SELECT COUNT(*) c FROM sessions WHERE exam_id=?", (eid,)), "c"))
     today = db.query_one(
         "SELECT COUNT(*) c, "
-        "SUM(CASE WHEN duration_ms BETWEEN 1000 AND 600000 THEN duration_ms ELSE 0 END) ms "
-        "FROM attempts WHERE substr(created_at,1,10)=date('now','localtime')"
-    )
+        "SUM(CASE WHEN a.duration_ms BETWEEN 1000 AND 600000 THEN a.duration_ms ELSE 0 END) ms "
+        "FROM attempts a JOIN questions q ON q.id=a.question_id "
+        "WHERE q.exam_id=? AND substr(a.created_at,1,10)=date('now','localtime')", (eid,))
     time_row = db.query_one(
-        "SELECT COUNT(*) c, COALESCE(SUM(duration_ms),0) ms FROM attempts "
-        "WHERE duration_ms BETWEEN 1000 AND 600000"
-    )
+        "SELECT COUNT(*) c, COALESCE(SUM(duration_ms),0) ms FROM attempts a "
+        "JOIN questions q ON q.id=a.question_id "
+        "WHERE q.exam_id=? AND a.duration_ms BETWEEN 1000 AND 600000", (eid,))
     timed = int(_row_get(time_row, "c"))
     study_ms = int(_row_get(time_row, "ms"))
     today_ms = int(_row_get(today, "ms"))
     today_c = int(_row_get(today, "c"))
     return {
+        "exam_id": eid,
         "total_questions": total_q,
         "by_type": {"single": by_type.get("single", 0), "multiple": by_type.get("multiple", 0),
-                    "judge": by_type.get("judge", 0)},
+                    "judge": by_type.get("judge", 0), "blank": by_type.get("blank", 0),
+                    "short": by_type.get("short", 0)},
         "total_attempts": total_attempts,
         "answered_questions": answered_q,
         "coverage": round(answered_q * 100.0 / total_q, 1) if total_q else 0.0,
@@ -140,14 +164,16 @@ def overview() -> Dict[str, Any]:
     }
 
 
-def wrong_questions(limit: int = 100, kp: Optional[str] = None) -> List[Dict[str, Any]]:
+def wrong_questions(limit: int = 100, kp: Optional[str] = None,
+                    exam_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    eid = _exam(exam_id)
     sql = LATEST + """
     SELECT q.*, r.is_correct, r.created_at AS last_at, r.duration_ms AS last_duration_ms,
            (SELECT COUNT(*) FROM attempts a2 WHERE a2.question_id=q.id AND a2.is_correct=0) AS wrong_count
     FROM ranked r JOIN questions q ON q.id = r.question_id
-    WHERE r.rn = 1 AND r.is_correct = 0
+    WHERE r.rn = 1 AND r.is_correct = 0 AND q.exam_id = ?
     """
-    params: List[Any] = []
+    params: List[Any] = [eid]
     if kp:
         sql += " AND q.kp_id = ?"
         params.append(kp)
@@ -156,7 +182,7 @@ def wrong_questions(limit: int = 100, kp: Optional[str] = None) -> List[Dict[str
     out = []
     for r in db.query(sql, params):
         out.append({
-            "id": r["id"], "stem": r["stem"], "type": r["type"], "kp": r["kp_id"],
+            "id": r["id"], "exam": r["exam_id"], "stem": r["stem"], "type": r["type"], "kp": r["kp_id"],
             "difficulty": r["difficulty"], "wrong_count": r["wrong_count"], "last_at": r["last_at"],
             "last_seconds": round(int(r["last_duration_ms"] or 0) / 1000.0, 1),
             "answer_text": r["answer_text"], "answer": json.loads(r["answer"]),
@@ -165,8 +191,8 @@ def wrong_questions(limit: int = 100, kp: Optional[str] = None) -> List[Dict[str
     return out
 
 
-def weak_kps(limit: int = 4) -> List[Dict[str, Any]]:
-    stats = kp_stats()
+def weak_kps(limit: int = 4, exam_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    stats = kp_stats(exam_id)
     scored = [s for s in stats if s["attempts"] > 0]
     scored.sort(key=lambda s: (s["accuracy"], -s["unmastered"]))
     picked = scored[:limit]
@@ -178,9 +204,10 @@ def weak_kps(limit: int = 4) -> List[Dict[str, Any]]:
 
 
 def filter_question_ids(kp: List[str], types: List[str], difficulty: List[str],
-                        mode: str, limit: int) -> List[str]:
+                        mode: str, limit: int, exam_id: Optional[str] = None) -> List[str]:
     """按条件挑选题目 ID；mode 决定题目范围与顺序。"""
-    where, params = ["1=1"], []
+    eid = _exam(exam_id)
+    where, params = ["q.exam_id = ?"], [eid]
     if kp:
         where.append("q.kp_id IN (%s)" % ",".join("?" * len(kp)))
         params += kp
@@ -202,7 +229,7 @@ def filter_question_ids(kp: List[str], types: List[str], difficulty: List[str],
         sql = ("SELECT q.id FROM questions q WHERE " + " AND ".join(where) +
                " AND q.id NOT IN (SELECT question_id FROM attempts) ORDER BY q.id LIMIT ?")
     elif mode == "weak":
-        ids = [s["id"] for s in weak_kps(3)]
+        ids = [s["id"] for s in weak_kps(3, eid)]
         if ids:
             where.append("q.kp_id IN (%s)" % ",".join("?" * len(ids)))
             params += ids
@@ -210,7 +237,7 @@ def filter_question_ids(kp: List[str], types: List[str], difficulty: List[str],
                " AND q.id NOT IN (SELECT question_id FROM attempts WHERE is_correct=1)"
                " ORDER BY RANDOM() LIMIT ?")
     else:
-        order = "RANDOM()" if mode == "random" else "q.id"
+        order = "RANDOM()" if mode in ("random", "exam") else "q.id"
         sql = "SELECT q.id FROM questions q WHERE " + " AND ".join(where) + f" ORDER BY {order} LIMIT ?"
     params.append(limit)
     return [r["id"] for r in db.query(sql, params)]

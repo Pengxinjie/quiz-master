@@ -17,8 +17,13 @@ export const store = reactive({
   toasts: [],
   booted: false,
   practice: null,     // 当前练习会话
+  sidebarOpen: false, // 移动端侧边栏抽屉
 });
 
+export const examList = computed(() => store.meta?.exam?.items || []);
+export const activeExam = computed(() => store.meta?.exam?.active || '');
+export const activeExamName = computed(() => store.meta?.exam?.name || '全部考试');
+export const qTypes = computed(() => store.meta?.types || []);
 export const kpList = computed(() => store.meta?.knowledge_points || []);
 export const kpMap = computed(() => Object.fromEntries(kpList.value.map((k) => [k.id, k])));
 export const kpName = (id) => kpMap.value[id]?.name || id;
@@ -61,6 +66,16 @@ export async function refreshStats() {
   store.overview = overview;
   store.knowledge = knowledge;
   return { overview, knowledge };
+}
+
+// 切换考试：知识点、统计、题型分布全部按新考试重新拉取
+export async function switchExam(examId) {
+  if (!examId || examId === activeExam.value) return store.meta;
+  await api.activateExam(examId);
+  savePractice(null);
+  store.meta = await api.meta();
+  await refreshStats();
+  return store.meta;
 }
 
 export async function checkHealth() {

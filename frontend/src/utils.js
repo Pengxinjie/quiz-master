@@ -1,18 +1,22 @@
-export const TYPE_LABEL = { single: '单选题', multiple: '多选题', judge: '判断题' };
-export const TYPE_TAG = { single: 'tag-blue', multiple: 'tag-teal', judge: 'tag-purple' };
+export const TYPE_LABEL = {
+  single: '单选题', multiple: '多选题', judge: '判断题', blank: '填空题', short: '简答题',
+};
+export const TYPE_TAG = {
+  single: 'tag-blue', multiple: 'tag-teal', judge: 'tag-purple', blank: 'tag-orange', short: 'tag-pink',
+};
 export const DIFF_LABEL = { easy: '简单', medium: '中等', hard: '较难' };
 export const DIFF_TAG = { easy: 'tag-green', medium: 'tag-orange', hard: 'tag-red' };
 export const VERIFY_LABEL = {
   verified: '原文可查', keyed: '题库口径', flagged: '存在瑕疵', corrected: '已校正',
-  ai: 'AI 扩写·待核对', custom: '手动录入',
+  ai: 'AI 扩写·待核对', custom: '手动录入', import: '批量导入',
 };
 export const VERIFY_TAG = {
   verified: 'tag-green', keyed: 'tag-line', flagged: 'tag-orange', corrected: 'tag-purple',
-  ai: 'tag-teal', custom: 'tag-line',
+  ai: 'tag-teal', custom: 'tag-line', import: 'tag-line',
 };
 export const MODE_LABEL = {
   sequence: '顺序练习', random: '随机练习', wrong: '错题重练',
-  unanswered: '未做新题', bookmark: '收藏练习', weak: '薄弱攻克',
+  unanswered: '未做新题', bookmark: '收藏练习', weak: '薄弱攻克', exam: '模拟考试',
 };
 export const MODE_DESC = {
   sequence: '按题库顺序，适合系统过一遍',
@@ -21,6 +25,7 @@ export const MODE_DESC = {
   unanswered: '优先覆盖还没做过的题',
   bookmark: '练习你收藏的题目',
   weak: '按知识点正确率自动挑弱项',
+  exam: '限时套卷，交卷后统一判分',
 };
 
 export const pct = (v) => `${(Number(v) || 0).toFixed(Number(v) % 1 === 0 ? 0 : 1)}%`;
@@ -29,6 +34,8 @@ export function answerText(q) {
   if (!q) return '';
   if (q.answer_text) return q.answer_text;
   if (q.type === 'judge') return (q.answer || []).includes('T') ? '正确' : '错误';
+  if (q.type === 'short') return (q.answer || []).join(' / ');
+  if (q.type === 'blank') return (q.answer || []).join('；');
   return (q.answer || []).join('');
 }
 
@@ -56,4 +63,15 @@ export function debounce(fn, wait = 300) {
     clearTimeout(timer);
     timer = setTimeout(() => fn(...args), wait);
   };
+}
+
+// 秒 -> mm:ss / h:mm:ss，用于计时与倒计时
+export function clockText(sec) {
+  const total = Math.max(0, Math.floor(Number(sec) || 0));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  const mm = String(m).padStart(2, '0');
+  const ss = String(s).padStart(2, '0');
+  return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }

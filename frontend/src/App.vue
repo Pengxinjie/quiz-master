@@ -43,11 +43,15 @@ async function probeModel() {
 </script>
 
 <template>
-  <div class="shell">
+  <div class="shell" :class="{ 'nav-open': store.sidebarOpen }">
     <SideBar />
+    <div class="nav-mask" @click="store.sidebarOpen = false" />
 
     <div class="content-wrap">
       <header class="topbar">
+        <button class="nav-toggle" title="菜单" @click="store.sidebarOpen = !store.sidebarOpen">
+          <Icon name="list" :size="17" />
+        </button>
         <div>
           <div class="topbar-title">{{ title }}</div>
           <div v-if="subtitle" class="topbar-sub">{{ subtitle }}</div>

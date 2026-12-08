@@ -1,10 +1,10 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import Icon from '../components/Icon.vue';
 import AiExplain from '../components/AiExplain.vue';
 import { api } from '../api.js';
-import { store, kpList, kpName, toast, refreshStats, savePractice } from '../store.js';
+import { store, kpList, kpName, toast, refreshStats, savePractice, activeExam } from '../store.js';
 import { TYPE_LABEL, TYPE_TAG, DIFF_LABEL, relativeTime } from '../utils.js';
 
 const router = useRouter();
@@ -53,6 +53,12 @@ async function startRetry() {
 }
 
 onMounted(load);
+
+watch(activeExam, () => {
+  filterKp.value = '';
+  expanded.value = '';
+  load();
+});
 </script>
 
 <template>

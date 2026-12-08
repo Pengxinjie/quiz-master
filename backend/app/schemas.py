@@ -5,11 +5,13 @@ from pydantic import BaseModel, Field
 
 
 class SessionCreate(BaseModel):
+    exam_id: Optional[str] = Field(None, description="考试 id，缺省用当前激活考试")
     kp: List[str] = Field(default_factory=list, description="知识点 id 列表，空表示全部")
-    types: List[str] = Field(default_factory=list, description="single/multiple/judge")
+    types: List[str] = Field(default_factory=list, description="single/multiple/judge/blank/short")
     difficulty: List[str] = Field(default_factory=list, description="easy/medium/hard")
-    mode: str = Field("sequence", description="sequence|random|wrong|unanswered|bookmark|weak")
-    limit: int = Field(20, ge=1, le=200)
+    mode: str = Field("sequence", description="sequence|random|wrong|unanswered|bookmark|weak|exam")
+    limit: int = Field(20, ge=1, le=500)
+    duration_min: int = Field(0, ge=0, le=600, description="模拟考试时长（分钟），0 表示不限时")
     title: Optional[str] = None
 
 
@@ -18,6 +20,33 @@ class AnswerSubmit(BaseModel):
     session_id: Optional[str] = None
     user_answer: List[str] = Field(default_factory=list)
     duration_ms: int = 0
+    # 模拟考试时只记录、不立即返回答案
+    defer: bool = False
+
+
+class BatchAnswer(BaseModel):
+    question_id: str
+    user_answer: List[str] = Field(default_factory=list)
+    duration_ms: int = 0
+
+
+class BatchSubmit(BaseModel):
+    session_id: Optional[str] = None
+    items: List[BatchAnswer] = Field(default_factory=list)
+
+
+class ExamPayload(BaseModel):
+    name: str = Field(..., min_length=1, max_length=40)
+    description: str = ""
+
+
+class ExamUpdate(BaseModel):
+    name: Optional[str] = Field(None, max_length=40)
+    description: Optional[str] = None
+
+
+class NotePayload(BaseModel):
+    content: str = ""
 
 
 class AIConfigPayload(BaseModel):
@@ -65,11 +94,12 @@ class RecommendRequest(AIOverride):
 
 
 class QuestionCreate(BaseModel):
+    exam_id: Optional[str] = None
     type: str
     stem: str
     options: List[Dict[str, str]] = Field(default_factory=list)
     answer: List[str]
-    kp: str
+    kp: str = ""
     explanation: str = ""
     score: int = 2
     difficulty: str = "easy"

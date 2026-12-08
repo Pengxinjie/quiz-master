@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import config, db
-from .routers import admin, ai, feedback, meta, practice, questions, stats
+from .routers import admin, ai, exams, feedback, meta, practice, questions, stats
 from .services import llm as llm_service
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -49,7 +49,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for r in (meta.router, questions.router, practice.router, stats.router, ai.router,
+for r in (meta.router, exams.router, questions.router, practice.router, stats.router, ai.router,
           feedback.router, admin.router):
     app.include_router(r)
 

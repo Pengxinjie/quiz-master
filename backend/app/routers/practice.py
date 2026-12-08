@@ -1,12 +1,12 @@
-"""练习接口：创建练习（选题量/题型/知识点）、取题、提交作答判分。"""
+"""练习接口：创建练习/模拟考试、取题、提交作答判分、交卷。"""
 import json
 import uuid
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 
 from .. import db
-from ..schemas import AnswerSubmit, SessionCreate
+from ..schemas import AnswerSubmit, BatchSubmit, SessionCreate
 from ..services import analytics, grading
 
 router = APIRouter(prefix="/api", tags=["practice"])
@@ -14,44 +14,69 @@ router = APIRouter(prefix="/api", tags=["practice"])
 MODE_LABEL = {
     "sequence": "顺序练习", "random": "随机练习", "wrong": "错题重练",
     "unanswered": "未做新题", "bookmark": "收藏练习", "weak": "薄弱攻克",
+    "exam": "模拟考试",
 }
+
+
+def _grade_one(row: Any, user_raw: List[str]) -> Dict[str, Any]:
+    """判一道题，返回 correct / 归一化答案 / 判分细节。"""
+    answer = grading.load_answer(row)
+    user = grading.normalize_answer(row["type"], user_raw)
+    if not user:
+        raise HTTPException(400, "请先作答")
+    correct = grading.is_correct(row["type"], answer, user)
+    return {
+        "answer": answer, "user": user, "correct": correct,
+        "detail": grading.grade_detail(row["type"], answer, user),
+    }
 
 
 @router.post("/sessions")
 def create_session(payload: SessionCreate) -> Dict[str, Any]:
-    ids = analytics.filter_question_ids(payload.kp, payload.types, payload.difficulty, payload.mode, payload.limit)
+    eid = db.resolve_exam(payload.exam_id)
+    limit = payload.limit
+    ids = analytics.filter_question_ids(
+        payload.kp, payload.types, payload.difficulty, payload.mode, limit, eid)
     if not ids:
         raise HTTPException(400, "当前筛选条件下没有可练习的题目，请放宽条件")
     sid = uuid.uuid4().hex[:12]
     filters = {
         "kp": payload.kp, "types": payload.types, "difficulty": payload.difficulty,
-        "mode": payload.mode, "limit": payload.limit,
+        "mode": payload.mode, "limit": limit, "duration_min": payload.duration_min,
     }
     db.execute(
-        "INSERT INTO sessions(id,mode,filters,question_ids,created_at) VALUES(?,?,?,?,?)",
-        (sid, payload.mode, json.dumps(filters, ensure_ascii=False), json.dumps(ids), db.now()),
+        "INSERT INTO sessions(id,exam_id,mode,filters,question_ids,duration_sec,created_at)"
+        " VALUES(?,?,?,?,?,?,?)",
+        (sid, eid, payload.mode, json.dumps(filters, ensure_ascii=False),
+         json.dumps(ids), max(0, payload.duration_min) * 60, db.now()),
     )
     return {
-        "session_id": sid, "mode": payload.mode, "mode_label": MODE_LABEL.get(payload.mode, payload.mode),
+        "session_id": sid, "exam": eid, "mode": payload.mode,
+        "mode_label": MODE_LABEL.get(payload.mode, payload.mode),
         "total": len(ids), "question_ids": ids, "filters": filters,
+        "duration_sec": max(0, payload.duration_min) * 60,
     }
 
 
 @router.get("/sessions")
-def list_sessions(limit: int = 10) -> Dict[str, Any]:
-    rows = db.query("SELECT * FROM sessions ORDER BY created_at DESC LIMIT ?", (limit,))
+def list_sessions(limit: int = 10, exam: Optional[str] = None) -> Dict[str, Any]:
+    eid = db.resolve_exam(exam)
+    rows = db.query("SELECT * FROM sessions WHERE exam_id=? ORDER BY created_at DESC LIMIT ?", (eid, limit))
     out = []
     for r in rows:
         ids = json.loads(r["question_ids"])
         done = db.query_one(
-            "SELECT COUNT(DISTINCT question_id) c, SUM(is_correct) ok FROM attempts WHERE session_id=?", (r["id"],))
+            "SELECT COUNT(DISTINCT question_id) c, SUM(is_correct) ok, SUM(score) sc"
+            " FROM attempts WHERE session_id=?", (r["id"],))
         out.append({
             "id": r["id"], "mode": r["mode"], "mode_label": MODE_LABEL.get(r["mode"], r["mode"]),
             "total": len(ids), "answered": int(done["c"] or 0) if done else 0,
             "correct": int(done["ok"] or 0) if done else 0,
-            "created_at": r["created_at"], "filters": json.loads(r["filters"] or "{}"),
+            "score": int(done["sc"] or 0) if done else 0,
+            "created_at": r["created_at"], "finished_at": r["finished_at"],
+            "filters": json.loads(r["filters"] or "{}"),
         })
-    return {"items": out}
+    return {"items": out, "exam": eid}
 
 
 @router.get("/sessions/{session_id}")
@@ -68,11 +93,23 @@ def get_session(session_id: str) -> Dict[str, Any]:
             "user_answer": json.loads(a["user_answer"]), "is_correct": bool(a["is_correct"]),
         }
     return {
-        "id": row["id"], "mode": row["mode"], "mode_label": MODE_LABEL.get(row["mode"], row["mode"]),
+        "id": row["id"], "exam": row["exam_id"], "mode": row["mode"],
+        "mode_label": MODE_LABEL.get(row["mode"], row["mode"]),
         "total": len(ids), "question_ids": ids, "answered": latest,
         "correct": sum(1 for v in latest.values() if v["is_correct"]),
-        "created_at": row["created_at"], "filters": json.loads(row["filters"] or "{}"),
+        "duration_sec": int(row["duration_sec"] or 0),
+        "created_at": row["created_at"], "finished_at": row["finished_at"],
+        "filters": json.loads(row["filters"] or "{}"),
     }
+
+
+@router.post("/sessions/{session_id}/finish")
+def finish_session(session_id: str) -> Dict[str, Any]:
+    row = db.query_one("SELECT id FROM sessions WHERE id=?", (session_id,))
+    if not row:
+        raise HTTPException(404, "练习不存在")
+    db.execute("UPDATE sessions SET finished_at=? WHERE id=? AND finished_at IS NULL", (db.now(), session_id))
+    return {"finished": True}
 
 
 @router.post("/attempts")
@@ -80,16 +117,13 @@ def submit_attempt(payload: AnswerSubmit) -> Dict[str, Any]:
     row = db.query_one("SELECT * FROM questions WHERE id=?", (payload.question_id,))
     if not row:
         raise HTTPException(404, "题目不存在")
-    answer = grading.load_answer(row)
-    user = grading.normalize_answer(row["type"], payload.user_answer)
-    if not user:
-        raise HTTPException(400, "请先选择答案")
-    correct = grading.is_correct(row["type"], answer, user)
+    graded = _grade_one(row, payload.user_answer)
     db.execute(
         "INSERT INTO attempts(session_id,question_id,user_answer,is_correct,score,duration_ms,created_at)"
         " VALUES(?,?,?,?,?,?,?)",
-        (payload.session_id, payload.question_id, json.dumps(user, ensure_ascii=False),
-         1 if correct else 0, row["score"] if correct else 0, max(0, payload.duration_ms), db.now()),
+        (payload.session_id, payload.question_id, json.dumps(graded["user"], ensure_ascii=False),
+         1 if graded["correct"] else 0, row["score"] if graded["correct"] else 0,
+         max(0, payload.duration_ms), db.now()),
     )
     kp = db.query_one("SELECT name FROM knowledge_points WHERE id=?", (row["kp_id"],))
     wrong_total = db.query_one(
@@ -97,16 +131,63 @@ def submit_attempt(payload: AnswerSubmit) -> Dict[str, Any]:
     wrong_latest = db.query_one(
         "SELECT is_correct FROM attempts WHERE question_id=? ORDER BY id DESC LIMIT 1", (payload.question_id,))
     return {
-        "correct": correct,
-        "user_answer": user,
-        "answer": answer,
+        "correct": graded["correct"],
+        "user_answer": graded["user"],
+        "answer": graded["answer"],
         "answer_text": row["answer_text"],
         "explanation": row["explanation"],
         "kp": {"id": row["kp_id"], "name": kp["name"] if kp else row["kp_id"]},
-        "score": row["score"] if correct else 0,
+        "score": row["score"] if graded["correct"] else 0,
+        "grade": graded["detail"],
         "detail": dict(grading.question_out(row, True)),
         "stats": {
             "wrong_count": int(wrong_total["c"] or 0) if wrong_total else 0,
             "mastered": bool(wrong_latest and wrong_latest["is_correct"]),
         },
+    }
+
+
+@router.post("/attempts/batch")
+def submit_batch(payload: BatchSubmit) -> Dict[str, Any]:
+    """模拟考试交卷：一次性判分并落库，返回逐题结果与总分。"""
+    items = []
+    correct_count = 0
+    score_total = 0
+    score_full = 0
+    for item in payload.items:
+        row = db.query_one("SELECT * FROM questions WHERE id=?", (item.question_id,))
+        if not row:
+            continue
+        score_full += int(row["score"] or 0)
+        try:
+            graded = _grade_one(row, item.user_answer)
+        except HTTPException:
+            items.append({"question_id": item.question_id, "answered": False,
+                          "correct": False, "user_answer": [], "answer": grading.load_answer(row),
+                          "answer_text": row["answer_text"], "explanation": row["explanation"]})
+            continue
+        db.execute(
+            "INSERT INTO attempts(session_id,question_id,user_answer,is_correct,score,duration_ms,created_at)"
+            " VALUES(?,?,?,?,?,?,?)",
+            (payload.session_id, item.question_id, json.dumps(graded["user"], ensure_ascii=False),
+             1 if graded["correct"] else 0, row["score"] if graded["correct"] else 0,
+             max(0, item.duration_ms), db.now()),
+        )
+        if graded["correct"]:
+            correct_count += 1
+            score_total += int(row["score"] or 0)
+        items.append({
+            "question_id": item.question_id, "answered": True, "correct": graded["correct"],
+            "user_answer": graded["user"], "answer": graded["answer"], "answer_text": row["answer_text"],
+            "explanation": row["explanation"], "grade": graded["detail"],
+            "score": int(row["score"] or 0) if graded["correct"] else 0,
+        })
+    if payload.session_id:
+        db.execute("UPDATE sessions SET finished_at=? WHERE id=? AND finished_at IS NULL",
+                   (db.now(), payload.session_id))
+    return {
+        "total": len(payload.items), "graded": len(items), "correct": correct_count,
+        "score": score_total, "score_full": score_full,
+        "accuracy": round(correct_count * 100.0 / len(items), 1) if items else 0.0,
+        "items": items,
     }

@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router';
 import Icon from '../components/Icon.vue';
 import MarkdownView from '../components/MarkdownView.vue';
 import { api, streamAI } from '../api.js';
-import { store, kpList, refreshStats, aiReady } from '../store.js';
+import { store, kpList, refreshStats, aiReady, activeExamName, qTypes } from '../store.js';
 import { pct, VERIFY_LABEL } from '../utils.js';
 
 const router = useRouter();
@@ -15,7 +15,11 @@ const planHint = ref('');
 
 const overview = computed(() => store.overview || {});
 const kps = computed(() => store.knowledge?.items || kpList.value);
-const kpCount = computed(() => kpList.value.length || 15);
+const kpCount = computed(() => kpList.value.length);
+const typeSummary = computed(() => qTypes.value
+  .filter((t) => t.count)
+  .map((t) => `${t.label.replace('题', '')} ${t.count}`)
+  .join(' · '));
 
 // 「数据说明」全部由后端元数据推导，避免题库扩充后文案与实际不一致
 const dataNote = computed(() => {
@@ -105,7 +109,8 @@ onMounted(load);
       <div>
         <h2>{{ greeting }}，今天练几道？</h2>
         <p>
-          题库已按 {{ kpCount }} 个知识点组织，每道题都带原文依据。练习后可让模型生成解析、讲解错题或安排复习计划。
+          当前考试：<b>{{ activeExamName }}</b> · {{ overview.total_questions || 0 }} 题、{{ kpCount }} 个知识点。
+          练习后可让模型生成解析、讲解错题或安排复习计划。
         </p>
         <div class="hero-actions">
           <button class="btn btn-primary" @click="goPractice({ mode: 'sequence', limit: 20, auto: 1 })">
@@ -113,6 +118,9 @@ onMounted(load);
           </button>
           <button class="btn" @click="goPractice({ mode: 'random', limit: 10, auto: 1 })">
             <Icon name="refresh" :size="14" /> 随机 10 题
+          </button>
+          <button class="btn" @click="goPractice({ mode: 'exam', limit: 50, duration: 60, auto: 1 })">
+            <Icon name="clock" :size="14" /> 模拟考试
           </button>
           <button class="btn" @click="goPractice({ mode: 'weak', auto: 1 })">
             <Icon name="target" :size="14" /> 攻克薄弱项
@@ -140,7 +148,7 @@ onMounted(load);
       <div class="card stat">
         <div class="stat-label"><Icon name="book" :size="13" /> 题库总量</div>
         <div class="stat-value">{{ overview.total_questions || 0 }}<small>题</small></div>
-        <div class="stat-foot">单选 {{ overview.by_type?.single || 0 }} · 多选 {{ overview.by_type?.multiple || 0 }} · 判断 {{ overview.by_type?.judge || 0 }}</div>
+        <div class="stat-foot">{{ typeSummary || '暂无题目' }}</div>
       </div>
       <div class="card stat">
         <div class="stat-label"><Icon name="target" :size="13" /> 已练覆盖</div>
@@ -240,14 +248,12 @@ onMounted(load);
         <span class="card-sub">{{ store.meta?.app?.version ? `v${store.meta.app.version}` : '' }}</span>
       </div>
       <div class="small muted" style="line-height: 1.9">
-        共 <b>{{ dataNote.total }}</b> 题、{{ kpCount }} 个知识点，每个知识点均覆盖单选 / 多选 / 判断。
-        题目来源：<b>考试资料/</b> 培训材料
-        {{ dataNote.origins.docs || 0 }} 题（其中
-        {{ dataNote.verify.ai || 0 }} 题为 AI 依据原文扩写），
-        <span class="mono">题库/学习资料.xlsx</span> 作为出题风格参考 {{ dataNote.origins.sample || 0 }} 题。
+        {{ activeExamName }}：共 <b>{{ dataNote.total }}</b> 题、{{ kpCount }} 个知识点，题型构成 {{ typeSummary || '—' }}。
+        其中原文依据 {{ dataNote.origins.docs || 0 }} 题、导入 {{ dataNote.origins.import || 0 }} 题、手动录入 {{ dataNote.origins.custom || 0 }} 题。
       </div>
       <div class="small muted" style="line-height: 1.9; margin-top: 6px">
-        每道题均记录来源文件、页码/行号与原文引文，并标注核对状态：{{ dataNote.statuses.join(' / ') }}，便于逐题追溯复核。
+        导入题会记录来源行号，原文题记录文件与引文，核对状态：{{ dataNote.statuses.join(' / ') || '—' }}。
+        统计口径为每题最近一次作答结果；多场考试的数据相互独立，可在左侧「考试科目」切换。
       </div>
     </div>
   </div>

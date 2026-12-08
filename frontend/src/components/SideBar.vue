@@ -1,11 +1,15 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import Icon from './Icon.vue';
-import { store, aiReady, aiLabel, toggleTheme, totalQuestions } from '../store.js';
+import {
+  store, aiReady, aiLabel, toggleTheme, totalQuestions,
+  examList, activeExam, activeExamName, switchExam, toast,
+} from '../store.js';
 
 const route = useRoute();
 const router = useRouter();
+const switching = ref(false);
 
 const navs = computed(() => [
   { path: '/dashboard', label: '概览', icon: 'home' },
@@ -27,6 +31,25 @@ const providerLabel = computed(() => {
   if (!ai) return '模型';
   return ai.provider === 'local' ? '本地部署' : ai.provider === 'api' ? 'API 通道' : '未启用';
 });
+
+async function onExamChange(event) {
+  const id = event.target.value;
+  if (!id || id === activeExam.value) return;
+  switching.value = true;
+  try {
+    await switchExam(id);
+    toast(`已切换到「${activeExamName.value}」`, 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    switching.value = false;
+  }
+}
+
+function go(path) {
+  router.push(path);
+  store.sidebarOpen = false;
+}
 </script>
 
 <template>
@@ -35,8 +58,21 @@ const providerLabel = computed(() => {
       <div class="brand-mark">题</div>
       <div class="brand-text">
         <div class="brand-name">智能刷题</div>
-        <div class="brand-sub">转正考试 · 备考</div>
+        <div class="brand-sub">{{ activeExamName }}</div>
       </div>
+      <button class="side-close" title="收起菜单" @click="store.sidebarOpen = false">
+        <Icon name="x" :size="16" />
+      </button>
+    </div>
+
+    <div class="side-exam">
+      <div class="side-label">考试科目</div>
+      <select class="select side-exam-select" :value="activeExam" :disabled="switching" @change="onExamChange">
+        <option v-for="e in examList" :key="e.id" :value="e.id">
+          {{ e.name }}（{{ e.question_count }} 题）
+        </option>
+        <option v-if="!examList.length" value="">暂无考试</option>
+      </select>
     </div>
 
     <div class="side-section">
@@ -45,7 +81,7 @@ const providerLabel = computed(() => {
         <button
           v-for="item in navs" :key="item.path"
           class="nav-item" :class="{ 'router-link-active': route.path === item.path }"
-          @click="router.push(item.path)"
+          @click="go(item.path)"
         >
           <Icon :name="item.icon" :size="16" class="nav-ico" />
           <span>{{ item.label }}</span>
@@ -59,14 +95,14 @@ const providerLabel = computed(() => {
       <nav class="nav">
         <button
           class="nav-item" :class="{ 'router-link-active': route.path === '/models' }"
-          @click="router.push('/models')"
+          @click="go('/models')"
         >
           <Icon name="layers" :size="16" class="nav-ico" />
           <span>模型与密钥</span>
         </button>
         <button
           class="nav-item" :class="{ 'router-link-active': route.path === '/settings' }"
-          @click="router.push('/settings')"
+          @click="go('/settings')"
         >
           <Icon name="gear" :size="16" class="nav-ico" />
           <span>设置</span>
@@ -75,7 +111,7 @@ const providerLabel = computed(() => {
     </div>
 
     <div class="side-foot">
-      <div class="ai-status" @click="router.push('/models')">
+      <div class="ai-status" @click="go('/models')">
         <div class="ai-status-top">
           <i class="dot" :class="aiState.cls" />
           <span>{{ providerLabel }} · {{ aiState.text }}</span>

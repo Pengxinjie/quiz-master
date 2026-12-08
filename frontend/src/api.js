@@ -48,7 +48,17 @@ export const api = {
   createSession: (payload) => request('/api/sessions', { method: 'POST', body: payload }),
   session: (id) => request(`/api/sessions/${id}`),
   sessions: () => request('/api/sessions?limit=8'),
+  finishSession: (id) => request(`/api/sessions/${id}/finish`, { method: 'POST' }),
   attempt: (payload) => request('/api/attempts', { method: 'POST', body: payload }),
+  batchAttempt: (payload) => request('/api/attempts/batch', { method: 'POST', body: payload }),
+  exams: () => request('/api/exams'),
+  createExam: (body) => request('/api/exams', { method: 'POST', body }),
+  updateExam: (id, body) => request(`/api/exams/${id}`, { method: 'PUT', body }),
+  deleteExam: (id) => request(`/api/exams/${id}`, { method: 'DELETE' }),
+  activateExam: (id) => request(`/api/exams/${id}/activate`, { method: 'POST' }),
+  tags: () => request('/api/questions/tags'),
+  saveNote: (id, content) => request(`/api/questions/${id}/note`, { method: 'PUT', body: { content } }),
+  saveTags: (id, content) => request(`/api/questions/${id}/tags`, { method: 'PUT', body: { content } }),
   aiConfig: () => request('/api/ai/config'),
   saveAiConfig: (payload) => request('/api/ai/config', { method: 'PUT', body: payload }),
   testAi: (payload) => request('/api/ai/test', { method: 'POST', body: payload || {} }),
@@ -63,9 +73,10 @@ export const api = {
   sendFeedback: (body) => request('/api/feedback', { method: 'POST', body }),
   updateFeedback: (id, status) => request(`/api/feedback/${id}`, { method: 'PATCH', body: { status } }),
   deleteFeedback: (id) => request(`/api/feedback/${id}`, { method: 'DELETE' }),
-  importBank: (file) => request(`/api/import?filename=${encodeURIComponent(file.name)}`, {
-    method: 'POST', raw: file, headers: { 'Content-Type': 'application/octet-stream' },
-  }),
+  importBank: (file, exam = '') => request(
+    `/api/import?filename=${encodeURIComponent(file.name)}${exam ? `&exam=${encodeURIComponent(exam)}` : ''}`,
+    { method: 'POST', raw: file, headers: { 'Content-Type': 'application/octet-stream' } },
+  ),
   imports: () => request('/api/imports'),
 };
 

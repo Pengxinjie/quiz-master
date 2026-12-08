@@ -5,9 +5,13 @@ import Icon from '../components/Icon.vue';
 import AiExplain from '../components/AiExplain.vue';
 import QuestionFeedback from '../components/QuestionFeedback.vue';
 import { api } from '../api.js';
-import { store, kpList, kpName, refreshStats, toast, savePractice, restorePractice } from '../store.js';
 import {
-  TYPE_LABEL, TYPE_TAG, DIFF_LABEL, DIFF_TAG, MODE_LABEL, MODE_DESC, VERIFY_LABEL, VERIFY_TAG, pct,
+  store, kpList, kpName, qTypes, activeExam, activeExamName,
+  refreshStats, toast, savePractice, restorePractice,
+} from '../store.js';
+import {
+  TYPE_LABEL, TYPE_TAG, DIFF_LABEL, DIFF_TAG, MODE_LABEL, MODE_DESC, VERIFY_LABEL, VERIFY_TAG,
+  pct, clockText,
 } from '../utils.js';
 
 const route = useRoute();
@@ -15,28 +19,39 @@ const router = useRouter();
 
 const MODES = ['sequence', 'random', 'wrong', 'unanswered', 'bookmark', 'weak'];
 const AMOUNTS = [10, 20, 30, 50];
+const EXAM_AMOUNTS = [20, 50, 100];
+const EXAM_MINUTES = [30, 60, 90, 120];
 
 const phase = ref('setup');       // setup | quiz | result
 const cfg = reactive({
-  mode: 'sequence', limit: 20, types: ['single', 'multiple', 'judge'], kp: [], difficulty: [],
+  mode: 'sequence', limit: 20, types: ['single', 'multiple', 'judge', 'blank', 'short'],
+  kp: [], difficulty: [], durationMin: 60,
 });
 const customAmount = ref('');
 const starting = ref(false);
 const submitting = ref(false);
-const typeCounts = reactive({ single: 0, multiple: 0, judge: 0 });
+const typeCounts = reactive({ single: 0, multiple: 0, judge: 0, blank: 0, short: 0 });
 
 // 当前练习会话
-const session = ref(null);        // { sessionId, questionIds, index, answers, cache, startedAt }
+const session = ref(null);
 const current = ref(null);
 const pending = ref([]);
 const loadingQuestion = ref(false);
+const autoSubmitting = ref(false);
 
 const kps = computed(() => kpList.value);
+const types = computed(() => (qTypes.value.length
+  ? qTypes.value
+  : Object.keys(TYPE_LABEL).map((v) => ({ value: v, label: TYPE_LABEL[v], count: 0 }))));
+const isExam = computed(() => (session.value?.mode === 'exam'));
 const answeredCount = computed(() => (session.value ? Object.keys(session.value.answers).length : 0));
 const correctCount = computed(() => (session.value
   ? Object.values(session.value.answers).filter((a) => a.correct).length : 0));
 const currentId = computed(() => session.value?.questionIds?.[session.value.index]);
 const currentAnswer = computed(() => (currentId.value ? session.value?.answers?.[currentId.value] : null));
+// 已判分（普通练习提交后 / 模拟考试交卷后）
+const revealed = computed(() => !!currentAnswer.value && !currentAnswer.value.pending);
+const locked = computed(() => revealed.value);
 const progressWidth = computed(() => (session.value ? (session.value.index / session.value.questionIds.length) * 100 : 0));
 
 // 当前题作答计时（精确到秒，可暂停）
@@ -48,7 +63,6 @@ function accMs(id) {
   return (s && id && s.acc?.[id]) || 0;
 }
 
-// 该题已开始过、但当前没有正在跑的计时段，即处于暂停状态
 const paused = computed(() => {
   const s = session.value;
   const id = currentId.value;
@@ -61,7 +75,7 @@ const currentSeconds = computed(() => {
   const id = currentId.value;
   if (!s || !id) return 0;
   const ans = s.answers?.[id];
-  if (ans && ans.seconds !== undefined) return ans.seconds;
+  if (ans && !ans.pending && ans.seconds !== undefined) return ans.seconds;
   const base = s.started?.[id];
   const acc = accMs(id);
   if (!base) return Math.floor(acc / 1000);
@@ -76,7 +90,7 @@ function elapsedMsOf(id) {
 function togglePause() {
   const s = session.value;
   const id = currentId.value;
-  if (!s || !id || s.answers?.[id] || loadingQuestion.value) return;
+  if (!s || !id || revealed.value || loadingQuestion.value) return;
   if (!s.acc) s.acc = {};
   const base = s.started?.[id] || 0;
   if (base) {
@@ -89,21 +103,34 @@ function togglePause() {
   savePractice(s);
 }
 
-function fmtDuration(sec) {
-  const total = Math.max(0, Math.floor(Number(sec) || 0));
-  const m = Math.floor(total / 60);
-  const s = total % 60;
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
+// 模拟考试倒计时
+const remainingSec = computed(() => {
+  const s = session.value;
+  if (!s || !isExam.value || !s.durationSec || !s.startedAt) return 0;
+  return Math.max(0, Math.round((s.startedAt + s.durationSec * 1000 - now.value) / 1000));
+});
+
+const hasAnswer = computed(() => {
+  const q = current.value;
+  if (!q) return false;
+  if (q.type === 'blank') {
+    const need = q.blank_count || 1;
+    for (let i = 0; i < need; i += 1) if (!String(pending.value[i] || '').trim()) return false;
+    return true;
+  }
+  if (q.type === 'short') return !!String(pending.value[0] || '').trim();
+  return pending.value.length > 0;
+});
 
 watch(currentAnswer, () => { /* 提交后由 loadQuestion 触发重绘 */ });
 
 function presetFromQuery() {
   const q = route.query;
-  if (q.mode && MODES.includes(q.mode)) cfg.mode = q.mode;
-  if (q.limit) cfg.limit = Math.max(1, Math.min(200, Number(q.limit)));
+  if (q.mode && (MODES.includes(q.mode) || q.mode === 'exam')) cfg.mode = q.mode;
+  if (q.limit) cfg.limit = Math.max(1, Math.min(500, Number(q.limit)));
   if (q.kp) cfg.kp = String(q.kp).split(',').filter(Boolean);
   if (q.types) cfg.types = String(q.types).split(',').filter((t) => TYPE_LABEL[t]);
+  if (q.duration) cfg.durationMin = Math.max(1, Math.min(600, Number(q.duration)));
 }
 
 onMounted(async () => {
@@ -123,7 +150,7 @@ onMounted(async () => {
   } else if (restored?.finished) {
     savePractice(null);
   }
-  loadTypeCounts();
+  syncTypeCounts();
   if (route.query.auto && phase.value === 'setup') await start();
 });
 
@@ -132,18 +159,20 @@ onBeforeUnmount(() => {
   if (ticker) { clearInterval(ticker); ticker = null; }
 });
 
-async function loadTypeCounts() {
-  try {
-    const [s, m, j] = await Promise.all([
-      api.questions({ page_size: 1, type: 'single' }),
-      api.questions({ page_size: 1, type: 'multiple' }),
-      api.questions({ page_size: 1, type: 'judge' }),
-    ]);
-    typeCounts.single = s.total;
-    typeCounts.multiple = m.total;
-    typeCounts.judge = j.total;
-  } catch (e) { /* 统计失败不影响练习 */ }
+function syncTypeCounts() {
+  types.value.forEach((t) => { typeCounts[t.value] = t.count || 0; });
 }
+
+watch(types, syncTypeCounts, { immediate: true });
+
+watch(activeExam, () => {
+  if (phase.value !== 'setup') {
+    savePractice(null);
+    session.value = null;
+    current.value = null;
+    phase.value = 'setup';
+  }
+});
 
 function toggleInArray(arr, value) {
   const idx = arr.indexOf(value);
@@ -152,7 +181,7 @@ function toggleInArray(arr, value) {
 
 function toggleType(value) {
   if (value === 'all') {
-    cfg.types = ['single', 'multiple', 'judge'];
+    cfg.types = types.value.map((t) => t.value);
     return;
   }
   toggleInArray(cfg.types, value);
@@ -165,8 +194,17 @@ function setAmount(n) {
 }
 
 function applyCustomAmount() {
-  const n = Math.max(1, Math.min(200, Number(customAmount.value) || 0));
+  const n = Math.max(1, Math.min(500, Number(customAmount.value) || 0));
   if (n) cfg.limit = n;
+}
+
+function pickMode(mode) {
+  cfg.mode = mode;
+  if (mode === 'exam') {
+    cfg.limit = 50;
+    cfg.durationMin = 60;
+    cfg.kp = [];
+  }
 }
 
 async function start() {
@@ -174,7 +212,8 @@ async function start() {
   starting.value = true;
   try {
     const created = await api.createSession({
-      mode: cfg.mode, limit: cfg.limit, types: cfg.types, kp: cfg.kp, difficulty: cfg.difficulty,
+      mode: cfg.mode, limit: cfg.limit, types: cfg.types, kp: cfg.kp,
+      difficulty: cfg.difficulty, duration_min: cfg.mode === 'exam' ? cfg.durationMin : 0,
     });
     session.value = {
       sessionId: created.session_id,
@@ -187,6 +226,7 @@ async function start() {
       started: {},
       acc: {},
       startedAt: Date.now(),
+      durationSec: created.duration_sec || 0,
       finished: false,
     };
     savePractice(session.value);
@@ -210,12 +250,13 @@ async function loadQuestion(index) {
       session.value.cache[id] = await api.question(id, 0);   // 练习态不返回答案
     }
     if (!session.value.acc) session.value.acc = {};
-    // 回到未作答的题即视为继续作答，恢复计时
-    if (!session.value.answers[id] && !session.value.started[id]) {
+    const ans = session.value.answers[id];
+    const suspended = !!ans && !ans.pending;   // 已判分
+    if (!suspended && !session.value.started?.[id]) {
+      // 回到未作答的题即视为继续作答，恢复计时
       session.value.started[id] = Date.now();
     }
     current.value = session.value.cache[id];
-    const ans = session.value.answers[id];
     if (ans) pending.value = [...ans.user];
   } catch (e) {
     toast(e.message, 'err');
@@ -225,7 +266,7 @@ async function loadQuestion(index) {
 }
 
 function pickOption(key) {
-  if (currentAnswer.value) return;
+  if (locked.value) return;
   const q = current.value;
   if (q.type === 'multiple') {
     toggleInArray(pending.value, key);
@@ -234,8 +275,52 @@ function pickOption(key) {
   }
 }
 
+function setBlank(i, value) {
+  const next = [...pending.value];
+  while (next.length < i) next.push('');
+  next[i] = value;
+  pending.value = next;
+}
+
+function setShort(value) {
+  pending.value = [value];
+}
+
+function requireAnswer() {
+  if (!hasAnswer.value) {
+    toast('请先作答', 'err');
+    return false;
+  }
+  return true;
+}
+
+/** 模拟考试：只记录答案，不判分 */
+function saveExamAnswer() {
+  if (!requireAnswer()) return;
+  const q = current.value;
+  session.value.answers[q.id] = {
+    user: [...pending.value], correct: null, pending: true, seconds: currentSeconds.value,
+  };
+  session.value.acc[q.id] = elapsedMsOf(q.id);
+  session.value.started[q.id] = 0;
+  savePractice(session.value);
+}
+
+async function nextQuestion() {
+  if (isExam.value) saveExamAnswer();
+  const total = session.value.questionIds.length;
+  if (session.value.index + 1 >= total) {
+    if (isExam.value) await submitExam();
+    else finish();
+    return;
+  }
+  session.value.index += 1;
+  savePractice(session.value);
+  await loadQuestion(session.value.index);
+}
+
 async function submit() {
-  if (!pending.value.length || submitting.value) return;
+  if (!requireAnswer() || submitting.value) return;
   submitting.value = true;
   const q = current.value;
   const elapsedMs = elapsedMsOf(q.id);
@@ -248,6 +333,7 @@ async function submit() {
     });
     session.value.answers[q.id] = {
       user: res.user_answer, correct: res.correct, answer: res.answer, answer_text: res.answer_text,
+      explanation: res.explanation, grade: res.grade,
       seconds: Math.max(0, Math.round(elapsedMs / 1000)),
     };
     if (session.value.acc) session.value.acc[q.id] = elapsedMs;
@@ -263,24 +349,55 @@ async function submit() {
   }
 }
 
-async function next() {
-  const total = session.value.questionIds.length;
-  if (session.value.index + 1 >= total) {
-    finish();
-    return;
+/** 交卷：批量判分，进入结果页 */
+async function submitExam() {
+  if (submitting.value || autoSubmitting.value) return;
+  const s = session.value;
+  if (!s) return;
+  autoSubmitting.value = true;
+  submitting.value = true;
+  try {
+    const items = Object.entries(s.answers)
+      .filter(([, ans]) => ans.pending)
+      .map(([qid, ans]) => ({ question_id: qid, user_answer: ans.user, duration_ms: (ans.seconds || 0) * 1000 }));
+    if (!items.length) {
+      toast('还没有作答任何题目', 'err');
+      return;
+    }
+    const res = await api.batchAttempt({ session_id: s.sessionId, items });
+    const byId = Object.fromEntries(res.items.map((it) => [it.question_id, it]));
+    s.answers = Object.fromEntries(Object.entries(s.answers).map(([qid, ans]) => {
+      const graded = byId[qid];
+      if (!graded) return [qid, ans];
+      return [qid, {
+        user: graded.user_answer, correct: graded.correct, answer: graded.answer,
+        answer_text: graded.answer_text, explanation: graded.explanation,
+        seconds: ans.seconds, grade: graded.grade,
+      }];
+    }));
+    s.score = res.score;
+    s.scoreFull = res.score_full;
+    s.examAccuracy = res.accuracy;
+    s.finished = true;
+    savePractice(s);
+    phase.value = 'result';
+    refreshStats().catch(() => {});
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    submitting.value = false;
+    autoSubmitting.value = false;
   }
-  session.value.index += 1;
-  savePractice(session.value);
-  await loadQuestion(session.value.index);
 }
 
 async function jump(index) {
+  if (isExam.value && phase.value === 'quiz') saveExamAnswer();
   session.value.index = index;
   savePractice(session.value);
   await loadQuestion(index);
 }
 
-function finish() {
+async function finish() {
   session.value.finished = true;
   savePractice(session.value);
   phase.value = 'result';
@@ -302,7 +419,7 @@ async function retryWrong() {
     session.value = {
       sessionId: created.session_id, mode: 'wrong', modeLabel: '错题重练',
       questionIds: created.question_ids, index: 0, answers: {}, cache: {}, started: {}, acc: {},
-      startedAt: Date.now(), finished: false,
+      startedAt: Date.now(), durationSec: 0, finished: false,
     };
     savePractice(session.value);
     phase.value = 'quiz';
@@ -313,6 +430,9 @@ async function retryWrong() {
 }
 
 function exitPractice() {
+  if (isExam.value && phase.value === 'quiz' && answeredCount.value) {
+    if (!window.confirm('考试尚未交卷，退出后本次作答不会判分，确定退出？')) return;
+  }
   savePractice(null);
   session.value = null;
   phase.value = 'setup';
@@ -328,7 +448,8 @@ function handleKey(e) {
   }
   if (e.key === 'Enter') {
     e.preventDefault();
-    if (currentAnswer.value) next(); else submit();
+    if (locked.value) nextQuestion();
+    else if (hasAnswer.value) (isExam.value ? nextQuestion() : submit());
     return;
   }
   const n = Number(e.key);
@@ -340,6 +461,14 @@ function handleKey(e) {
 
 onMounted(() => { document.onkeydown = handleKey; });
 
+// 倒计时归零自动交卷
+watch(remainingSec, (val) => {
+  if (phase.value === 'quiz' && isExam.value && val === 0 && !autoSubmitting.value) {
+    toast('考试时间到，正在自动交卷', 'err');
+    submitExam();
+  }
+});
+
 // 结果统计
 const result = computed(() => {
   if (!session.value) return null;
@@ -350,17 +479,20 @@ const result = computed(() => {
   const accuracy = answers.length ? (correct / answers.length) * 100 : 0;
   return {
     total, answered: answers.length, correct, wrongIds, accuracy,
+    unanswered: total - answers.length,
+    score: session.value.score,
+    scoreFull: session.value.scoreFull,
     used: Math.round((Date.now() - (session.value.startedAt || Date.now())) / 1000),
   };
 });
 
 function isCorrectOpt(q, key) {
   const ans = session.value?.answers?.[q.id];
-  return ans && ans.answer.includes(key);
+  return ans && (ans.answer || []).includes(key);
 }
 function isWrongPick(q, key) {
   const ans = session.value?.answers?.[q.id];
-  return ans && !ans.correct && ans.user.includes(key);
+  return ans && ans.correct === false && (ans.user || []).includes(key);
 }
 </script>
 
@@ -371,7 +503,9 @@ function isWrongPick(q, key) {
       <div class="page-head">
         <div>
           <h1 class="page-title">开始练习</h1>
-          <p class="page-desc">按知识点、题型、题量自由组卷；不选知识点即覆盖全部</p>
+          <p class="page-desc">
+            当前考试：<b>{{ activeExamName }}</b> · 按知识点、题型、题量自由组卷；不选知识点即覆盖全部
+          </p>
         </div>
         <div class="head-actions">
           <button class="btn" @click="() => { cfg.mode = 'weak'; cfg.limit = 20; cfg.kp = []; start(); }">
@@ -389,8 +523,11 @@ function isWrongPick(q, key) {
             <div class="setup-head"><span class="setup-label">练习模式</span></div>
             <div class="setup-hint">{{ MODE_DESC[cfg.mode] }}</div>
             <div class="chip-row">
-              <button v-for="m in MODES" :key="m" class="chip" :class="{ on: cfg.mode === m }" @click="cfg.mode = m">
+              <button v-for="m in MODES" :key="m" class="chip" :class="{ on: cfg.mode === m }" @click="pickMode(m)">
                 {{ MODE_LABEL[m] }}
+              </button>
+              <button class="chip chip-exam" :class="{ on: cfg.mode === 'exam' }" @click="pickMode('exam')">
+                {{ MODE_LABEL.exam }}
               </button>
             </div>
           </div>
@@ -400,27 +537,45 @@ function isWrongPick(q, key) {
               <span class="setup-label">题量</span>
               <span class="small muted">当前 {{ cfg.limit }} 题</span>
             </div>
-            <div class="setup-hint">支持 1 ~ 200 题，题库共 {{ store.overview?.total_questions || 0 }} 题</div>
+            <div class="setup-hint">支持 1 ~ 500 题</div>
             <div class="chip-row">
-              <button v-for="n in AMOUNTS" :key="n" class="chip" :class="{ on: cfg.limit === n && !customAmount }" @click="setAmount(n)">
+              <button
+                v-for="n in (cfg.mode === 'exam' ? EXAM_AMOUNTS : AMOUNTS)" :key="n" class="chip"
+                :class="{ on: cfg.limit === n && !customAmount }" @click="setAmount(n)"
+              >
                 {{ n }} 题
               </button>
               <input
-                v-model="customAmount" class="input amount-input" type="number" min="1" max="200"
+                v-model="customAmount" class="input amount-input" type="number" min="1" max="500"
                 placeholder="自定义" @input="applyCustomAmount" @keydown.stop
               />
+            </div>
+          </div>
+
+          <div v-if="cfg.mode === 'exam'" class="setup-block">
+            <div class="setup-head">
+              <span class="setup-label">考试时长</span>
+              <span class="small muted">{{ cfg.durationMin }} 分钟</span>
+            </div>
+            <div class="setup-hint">倒计时结束后自动交卷</div>
+            <div class="chip-row">
+              <button
+                v-for="m in EXAM_MINUTES" :key="m" class="chip" :class="{ on: cfg.durationMin === m }"
+                @click="cfg.durationMin = m"
+              >{{ m }} 分钟</button>
             </div>
           </div>
 
           <div class="setup-block">
             <div class="setup-head"><span class="setup-label">题型</span><span class="small muted">可多选</span></div>
             <div class="chip-row">
-              <button class="chip" :class="{ on: cfg.types.length === 3 }" @click="toggleType('all')">全部题型</button>
+              <button class="chip" :class="{ on: cfg.types.length === types.length }" @click="toggleType('all')">全部题型</button>
               <button
-                v-for="t in ['single', 'multiple', 'judge']" :key="t" class="chip"
-                :class="{ on: cfg.types.includes(t) && cfg.types.length < 3 }" @click="toggleType(t)"
+                v-for="t in types" :key="t.value" class="chip"
+                :class="{ on: cfg.types.includes(t.value) && cfg.types.length < types.length }"
+                @click="toggleType(t.value)"
               >
-                {{ TYPE_LABEL[t] }}<span class="chip-count">{{ typeCounts[t] }}</span>
+                {{ t.label }}<span class="chip-count">{{ t.count }}</span>
               </button>
             </div>
           </div>
@@ -460,11 +615,15 @@ function isWrongPick(q, key) {
         <div class="grid">
           <div class="card card-pad">
             <div class="card-head"><div class="card-title"><Icon name="list" :size="15" /> 本次练习</div></div>
+            <div class="row-between small" style="padding: 4px 0"><span class="muted">考试</span><b>{{ activeExamName }}</b></div>
             <div class="row-between small" style="padding: 4px 0"><span class="muted">模式</span><b>{{ MODE_LABEL[cfg.mode] }}</b></div>
             <div class="row-between small" style="padding: 4px 0"><span class="muted">题量</span><b>{{ cfg.limit }} 题</b></div>
+            <div v-if="cfg.mode === 'exam'" class="row-between small" style="padding: 4px 0">
+              <span class="muted">时长</span><b>{{ cfg.durationMin }} 分钟</b>
+            </div>
             <div class="row-between small" style="padding: 4px 0">
               <span class="muted">题型</span>
-              <b style="text-align: right">{{ cfg.types.length === 3 ? '全部' : cfg.types.map((t) => TYPE_LABEL[t]).join('、') }}</b>
+              <b style="text-align: right">{{ cfg.types.length === types.length ? '全部' : cfg.types.map((t) => TYPE_LABEL[t]).join('、') }}</b>
             </div>
             <div class="row-between small" style="padding: 4px 0">
               <span class="muted">知识点</span>
@@ -476,10 +635,10 @@ function isWrongPick(q, key) {
             <button class="btn btn-primary btn-lg btn-block" :disabled="starting" @click="start">
               <span v-if="starting" class="spinner" />
               <Icon v-else name="play" :size="14" />
-              开始练习
+              {{ cfg.mode === 'exam' ? '开始考试' : '开始练习' }}
             </button>
             <p class="small muted" style="margin-top: 9px; line-height: 1.6">
-              练习中可用 1-9 选答案、Enter 提交；每题提交后展示解析与原文依据。
+              练习中可用 1-9 选答案、Enter 提交；模拟考试交卷后统一判分。
             </p>
           </div>
 
@@ -496,7 +655,7 @@ function isWrongPick(q, key) {
               <div class="muted">建议用「错题重练」先把这些知识点的错题消化掉。</div>
             </div>
             <div v-else class="small muted" style="line-height: 1.8">
-              还没有作答记录。建议先从「顺序练习 · 20 题」热身，系统会自动记录错题。
+              本考试还没有作答记录。建议先做一组顺序练习热身，系统会自动记录错题与进度。
             </div>
           </div>
         </div>
@@ -506,9 +665,12 @@ function isWrongPick(q, key) {
     <!-- ================= 答题 ================= -->
     <template v-else-if="phase === 'quiz' && session">
       <div class="quiz-bar">
-        <span class="tag tag-blue">{{ MODE_LABEL[session.mode] }}</span>
+        <span class="tag" :class="isExam ? 'tag-purple' : 'tag-blue'">{{ MODE_LABEL[session.mode] }}</span>
         <span class="small muted">第 {{ session.index + 1 }} / {{ session.questionIds.length }} 题</span>
         <div class="progress"><i :style="{ width: `${progressWidth}%` }" /></div>
+        <span v-if="isExam" class="exam-countdown" :class="{ urgent: remainingSec <= 300 }">
+          <Icon name="clock" :size="12" /> {{ clockText(remainingSec) }}
+        </span>
         <span class="small muted">已答 {{ answeredCount }} · 正确 {{ correctCount }}</span>
         <button class="btn btn-sm btn-ghost" @click="exitPractice"><Icon name="arrowLeft" :size="13" /> 退出</button>
       </div>
@@ -530,13 +692,13 @@ function isWrongPick(q, key) {
               </span>
               <span class="q-id">{{ current.id }} · {{ current.score }} 分</span>
               <span
-                class="q-timer" :class="{ done: !!currentAnswer, paused }"
-                :title="currentAnswer ? '本题作答用时' : (paused ? '计时已暂停' : '本题作答计时中')"
+                class="q-timer" :class="{ done: revealed, paused }"
+                :title="revealed ? '本题作答用时' : (paused ? '计时已暂停' : '本题作答计时中')"
               >
-                <Icon name="clock" :size="11" /> {{ fmtDuration(currentSeconds) }}
+                <Icon name="clock" :size="11" /> {{ clockText(currentSeconds) }}
               </span>
               <button
-                v-if="!currentAnswer" class="btn btn-sm btn-ghost q-pause"
+                v-if="!revealed && !isExam" class="btn btn-sm btn-ghost q-pause"
                 :title="paused ? '继续计时（空格）' : '暂停计时（空格）'" @click.stop="togglePause"
               >
                 <Icon :name="paused ? 'play' : 'pause'" :size="11" /> {{ paused ? '继续' : '暂停' }}
@@ -547,16 +709,22 @@ function isWrongPick(q, key) {
             <p v-if="current.type === 'multiple'" class="small muted" style="margin-top: 7px">
               多选题：选出全部正确项后提交（少选、多选均判错）
             </p>
+            <p v-else-if="current.type === 'blank'" class="small muted" style="margin-top: 7px">
+              填空题：共 {{ current.blank_count || 1 }} 空，逐空填写，全部正确才得分
+            </p>
+            <p v-else-if="current.type === 'short'" class="small muted" style="margin-top: 7px">
+              简答题：写出关键要点即可，交卷后按关键词命中率判分
+            </p>
 
             <div v-if="current.type === 'judge'" class="judge-grid">
               <button
                 v-for="o in [{ key: 'T', text: '正确' }, { key: 'F', text: '错误' }]" :key="o.key"
                 class="judge-btn"
                 :class="{
-                  sel: !currentAnswer && pending.includes(o.key),
-                  correct: currentAnswer && isCorrectOpt(current, o.key),
-                  wrong: currentAnswer && isWrongPick(current, o.key),
-                  locked: !!currentAnswer,
+                  sel: !locked && pending.includes(o.key),
+                  correct: revealed && isCorrectOpt(current, o.key),
+                  wrong: revealed && isWrongPick(current, o.key),
+                  locked: locked,
                 }"
                 @click="pickOption(o.key)"
               >
@@ -564,49 +732,79 @@ function isWrongPick(q, key) {
               </button>
             </div>
 
+            <div v-else-if="current.type === 'blank'" class="blank-list">
+              <label
+                v-for="i in (current.blank_count || 1)" :key="i" class="blank-item"
+                :class="{
+                  ok: revealed && currentAnswer?.grade?.blanks?.[i - 1]?.ok,
+                  no: revealed && currentAnswer?.grade?.blanks && !currentAnswer.grade.blanks[i - 1]?.ok,
+                }"
+              >
+                <span class="blank-no">{{ i }}</span>
+                <input
+                  class="input blank-input" :value="pending[i - 1] || ''" :disabled="locked"
+                  :placeholder="`第 ${i} 空`" @input="setBlank(i - 1, $event.target.value)" @keydown.stop
+                />
+              </label>
+            </div>
+
+            <div v-else-if="current.type === 'short'" class="short-wrap">
+              <textarea
+                class="textarea short-input" rows="5" :value="pending[0] || ''" :disabled="locked"
+                placeholder="写下你的要点，尽量覆盖关键概念…" @input="setShort($event.target.value)" @keydown.stop
+              />
+              <div class="small muted" style="margin-top: 6px">{{ (pending[0] || '').length }} 字</div>
+            </div>
+
             <div v-else class="opt-list">
               <div
                 v-for="o in current.options" :key="o.key"
                 class="opt"
                 :class="{
-                  sel: !currentAnswer && pending.includes(o.key),
-                  correct: currentAnswer && isCorrectOpt(current, o.key),
-                  wrong: currentAnswer && isWrongPick(current, o.key),
-                  dim: currentAnswer && !isCorrectOpt(current, o.key) && !isWrongPick(current, o.key),
-                  locked: !!currentAnswer,
+                  sel: !locked && pending.includes(o.key),
+                  correct: revealed && isCorrectOpt(current, o.key),
+                  wrong: revealed && isWrongPick(current, o.key),
+                  dim: revealed && !isCorrectOpt(current, o.key) && !isWrongPick(current, o.key),
+                  locked: locked,
                 }"
                 @click="pickOption(o.key)"
               >
                 <span class="opt-key">{{ o.key }}</span>
                 <span class="opt-text">{{ o.text }}</span>
-                <span
-                  v-if="currentAnswer && isCorrectOpt(current, o.key)" class="opt-mark" style="color: var(--green)"
-                >正确答案</span>
-                <span
-                  v-else-if="currentAnswer && isWrongPick(current, o.key)" class="opt-mark" style="color: var(--red)"
-                >你的选择</span>
+                <span v-if="revealed && isCorrectOpt(current, o.key)" class="opt-mark" style="color: var(--green)">正确答案</span>
+                <span v-else-if="revealed && isWrongPick(current, o.key)" class="opt-mark" style="color: var(--red)">你的选择</span>
               </div>
             </div>
 
             <div class="q-actions">
               <span class="spacer" />
-              <button
-                v-if="!currentAnswer" class="btn btn-primary" :disabled="!pending.length || submitting" @click="submit"
-              >
-                <span v-if="submitting" class="spinner" /> 提交答案
-              </button>
-              <button v-else class="btn btn-primary" @click="next">
-                {{ session.index + 1 >= session.questionIds.length ? '查看结果' : '下一题' }}
-                <Icon name="arrowRight" :size="14" />
-              </button>
+              <template v-if="isExam">
+                <button v-if="!revealed" class="btn btn-primary" :disabled="!hasAnswer" @click="nextQuestion">
+                  {{ session.index + 1 >= session.questionIds.length ? '保存并交卷' : '保存并下一题' }}
+                  <Icon name="arrowRight" :size="14" />
+                </button>
+                <button v-else class="btn btn-primary" @click="nextQuestion">
+                  {{ session.index + 1 >= session.questionIds.length ? '查看结果' : '下一题' }}
+                  <Icon name="arrowRight" :size="14" />
+                </button>
+              </template>
+              <template v-else>
+                <button v-if="!revealed" class="btn btn-primary" :disabled="!hasAnswer || submitting" @click="submit">
+                  <span v-if="submitting" class="spinner" /> 提交答案
+                </button>
+                <button v-else class="btn btn-primary" @click="nextQuestion">
+                  {{ session.index + 1 >= session.questionIds.length ? '查看结果' : '下一题' }}
+                  <Icon name="arrowRight" :size="14" />
+                </button>
+              </template>
             </div>
 
-            <div v-if="currentAnswer" class="answer-panel">
+            <div v-if="revealed" class="answer-panel">
               <div class="banner" :class="currentAnswer.correct ? 'ok' : 'no'">
                 <Icon :name="currentAnswer.correct ? 'check' : 'x'" :size="16" />
-                {{ currentAnswer.correct ? `回答正确 · +${current.score} 分` : `回答错误 · 正确答案：${currentAnswer.answer_text}` }}
+                <template v-if="currentAnswer.correct">回答正确 · +{{ current.score }} 分</template>
+                <template v-else>回答错误 · 正确答案：{{ currentAnswer.answer_text || current.answer_text }}</template>
               </div>
-              <div class="seg-title"><Icon name="book" :size="12" /> 解析</div>
               <div class="explain-text">{{ current.explanation || '暂无解析' }}</div>
               <div v-if="current.source?.file" class="source-box">
                 <div class="source-head">
@@ -636,7 +834,8 @@ function isWrongPick(q, key) {
               v-for="(id, i) in session.questionIds" :key="id" class="sheet-cell"
               :class="{
                 ok: session.answers[id]?.correct,
-                no: session.answers[id] && !session.answers[id].correct,
+                no: session.answers[id] && session.answers[id].correct === false,
+                done: session.answers[id]?.pending,
                 cur: i === session.index,
               }"
               @click="jump(i)"
@@ -645,11 +844,17 @@ function isWrongPick(q, key) {
           <div class="legend">
             <span><i style="background: var(--green-soft)" />正确</span>
             <span><i style="background: var(--red-soft)" />错误</span>
+            <span v-if="isExam"><i style="background: var(--blue-soft)" />已答</span>
             <span><i style="background: var(--surface-hover)" />未做</span>
           </div>
           <div class="divider" />
-          <button class="btn btn-sm btn-block" @click="finish">结束并查看结果</button>
-          <p class="small muted" style="margin-top: 8px; line-height: 1.6">快捷键：1-9 选项 · Enter 提交/下一题 · 空格 暂停/继续计时</p>
+          <button v-if="isExam" class="btn btn-sm btn-primary btn-block" :disabled="submitting || !answeredCount" @click="submitExam">
+            <Icon name="check" :size="13" /> 交卷（{{ answeredCount }}/{{ session.questionIds.length }}）
+          </button>
+          <button v-else class="btn btn-sm btn-block" @click="finish">结束并查看结果</button>
+          <p class="small muted" style="margin-top: 8px; line-height: 1.6">
+            {{ isExam ? '交卷后统一判分，未作答题目不计分' : '快捷键：1-9 选项 · Enter 提交/下一题 · 空格 暂停/继续计时' }}
+          </p>
         </div>
       </div>
     </template>
@@ -658,14 +863,18 @@ function isWrongPick(q, key) {
     <template v-else-if="phase === 'result' && session && result">
       <div class="card" style="margin-bottom: 14px">
         <div class="result-hero">
-          <div class="small muted">本次练习完成</div>
+          <div class="small muted">{{ isExam ? `${MODE_LABEL.exam}完成` : '本次练习完成' }} · {{ activeExamName }}</div>
           <div
-            class="result-score"
-            :style="{ color: result.accuracy >= 80 ? 'var(--green)' : result.accuracy >= 60 ? 'var(--orange)' : 'var(--red)' }"
+            v-if="isExam && result.scoreFull"
+            class="result-score" style="color: var(--blue)"
           >
+            {{ result.score }}<span>/{{ result.scoreFull }}</span>
+          </div>
+          <div v-else class="result-score"
+            :style="{ color: result.accuracy >= 80 ? 'var(--green)' : result.accuracy >= 60 ? 'var(--orange)' : 'var(--red)' }">
             {{ Math.round(result.accuracy) }}<span>%</span>
           </div>
-          <div class="small muted">正确率</div>
+          <div class="small muted">{{ isExam ? `得分 · 正确率 ${Math.round(result.accuracy)}%` : '正确率' }}</div>
           <div class="result-meta">
             <div><b>{{ result.answered }}</b><span>已作答</span></div>
             <div><b style="color: var(--green)">{{ result.correct }}</b><span>答对</span></div>
@@ -690,13 +899,13 @@ function isWrongPick(q, key) {
         </div>
         <div v-for="id in result.wrongIds" :key="id" style="padding: 10px 0; border-top: 1px dashed var(--line)">
           <div class="row wrap" style="gap: 6px; margin-bottom: 4px">
-            <span class="tag" :class="TYPE_TAG[session.cache[id].type]">{{ TYPE_LABEL[session.cache[id].type] }}</span>
-            <span class="small muted">{{ kpName(session.cache[id].kp) }}</span>
+            <span class="tag" :class="TYPE_TAG[session.cache[id]?.type]">{{ TYPE_LABEL[session.cache[id]?.type] }}</span>
+            <span class="small muted">{{ kpName(session.cache[id]?.kp) }}</span>
           </div>
-          <div style="font-size: 13.5px">{{ session.cache[id].stem }}</div>
+          <div style="font-size: 13.5px">{{ session.cache[id]?.stem }}</div>
           <div class="small" style="margin-top: 4px">
-            <span style="color: var(--red)">你的答案：{{ session.answers[id].user.join('') }}</span>
-            <span class="muted">　正确：{{ session.answers[id].answer_text }}</span>
+            <span style="color: var(--red)">你的答案：{{ (session.answers[id].user || []).join(' / ') || '未作答' }}</span>
+            <span class="muted">　正确：{{ session.answers[id].answer_text || (session.answers[id].answer || []).join(' / ') }}</span>
           </div>
         </div>
       </div>
