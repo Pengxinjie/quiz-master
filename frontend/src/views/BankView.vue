@@ -6,7 +6,9 @@ import AiExplain from '../components/AiExplain.vue';
 import QuestionEditor from '../components/QuestionEditor.vue';
 import { api } from '../api.js';
 import { store, kpList, kpName, qTypes, activeExam, activeExamName, toast } from '../store.js';
-import { TYPE_LABEL, TYPE_TAG, DIFF_LABEL, DIFF_TAG, VERIFY_LABEL, VERIFY_TAG, debounce } from '../utils.js';
+import {
+  TYPE_LABEL, TYPE_TAG, DIFF_LABEL, DIFF_TAG, VERIFY_LABEL, VERIFY_TAG, debounce, highlight, escapeHtml,
+} from '../utils.js';
 
 const router = useRouter();
 const route = useRoute();
@@ -132,7 +134,20 @@ function onDeleted() {
   toast('题目已删除', 'ok');
 }
 
+function stemHtml(q) {
+  const kw = (query.search || '').trim();
+  return kw ? highlight(q.stem, kw.split(/\s+/)) : escapeHtml(q.stem);
+}
+
 onMounted(() => { load(); loadTags(); });
+
+// 由快速搜题跳转过来时，带上关键词直接筛选
+watch(() => route.query.search, (kw) => {
+  if (kw === undefined) return;
+  query.search = String(kw);
+  page.value = 1;
+  load();
+}, { immediate: true });
 
 // 从反馈页点「修题」跳过来时，直接打开对应题目
 watch(() => route.query.q, (id) => { if (id) openById(String(id)); }, { immediate: true });
@@ -211,7 +226,7 @@ watch(activeExam, () => {
               <template v-if="q.wrong_count"> · 错 {{ q.wrong_count }} 次</template>
             </span>
           </div>
-          <div class="q-row-stem">{{ q.stem }}</div>
+          <div class="q-row-stem" v-html="stemHtml(q)" />
 
           <div v-if="expanded === q.id" class="q-row-detail" @click.stop>
             <div v-if="isChoice(q.type) && q.type !== 'judge'" class="opt-list" style="margin-top: 0; gap: 2px">

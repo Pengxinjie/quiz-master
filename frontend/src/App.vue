@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import SideBar from './components/SideBar.vue';
 import Icon from './components/Icon.vue';
+import QuickSearch from './components/QuickSearch.vue';
 import { store, bootstrap, checkHealth, toast } from './store.js';
 
 const route = useRoute();
@@ -26,6 +27,10 @@ onMounted(async () => {
 });
 
 const probing = ref(false);
+
+function openSearch() {
+  window.dispatchEvent(new CustomEvent('qb:quick-search'));
+}
 
 async function probeModel() {
   if (probing.value) return;
@@ -57,6 +62,9 @@ async function probeModel() {
           <div v-if="subtitle" class="topbar-sub">{{ subtitle }}</div>
         </div>
         <div class="topbar-actions">
+          <button class="btn btn-sm btn-ghost qs-trigger" title="快速搜题（⌘/Ctrl + K）" @click="openSearch">
+            <Icon name="search" :size="14" /> <span>搜题</span><kbd>⌘K</kbd>
+          </button>
           <button class="btn btn-sm btn-ghost" title="探测当前默认模型的连通性" @click="probeModel">
             <Icon name="refresh" :size="14" /> 检测连接
           </button>
@@ -89,6 +97,8 @@ async function probeModel() {
         </router-view>
       </main>
     </div>
+
+    <QuickSearch />
 
     <div class="toast-root">
       <div v-for="t in store.toasts" :key="t.id" class="toast" :class="t.type">

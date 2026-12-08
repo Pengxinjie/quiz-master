@@ -1373,3 +1373,60 @@ html[data-theme='dark'] .hero::after {
   background: linear-gradient(120deg, var(--blue-soft), transparent 70%);
 }
 .resume-banner .grow { flex: 1; }
+
+/* ============================ 快速搜题 ============================ */
+.qs-trigger kbd {
+  font-size: 10.5px; font-family: inherit; color: var(--text-3);
+  border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; margin-left: 2px;
+}
+.qs-mask {
+  position: fixed; inset: 0; z-index: 130;
+  background: rgba(0, 0, 0, 0.42); backdrop-filter: blur(4px);
+  display: flex; align-items: flex-start; justify-content: center; padding: 9vh 20px 20px;
+}
+.qs-panel {
+  width: min(740px, 100%); max-height: 74vh; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.qs-head {
+  display: flex; align-items: center; gap: 9px; padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.qs-input {
+  flex: 1; border: none; outline: none; background: transparent;
+  font-size: 15px; color: var(--text); height: 34px; font-family: inherit;
+}
+.qs-kbd {
+  font-size: 10.5px; color: var(--text-3);
+  border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; white-space: nowrap;
+}
+.qs-body { overflow-y: auto; padding: 6px; }
+.qs-tip { padding: 14px 16px; color: var(--text-2); font-size: 13px; line-height: 1.8; }
+.qs-tip ul { margin: 8px 0 0 18px; padding: 0; color: var(--text-3); }
+.qs-loading, .qs-empty { padding: 26px 16px; text-align: center; color: var(--text-3); font-size: 13.5px; }
+.qs-item {
+  display: block; width: 100%; text-align: left; border: none; background: none;
+  padding: 10px 12px; border-radius: 10px; cursor: pointer;
+  transition: background 140ms var(--ease);
+}
+.qs-item.on { background: var(--blue-soft); }
+.qs-item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.qs-snippet { font-size: 13.5px; margin-top: 4px; line-height: 1.62; color: var(--text); }
+.qs-snippet mark, .q-row-stem mark {
+  background: rgba(255, 196, 0, 0.32); color: inherit; border-radius: 3px; padding: 0 2px;
+}
+html[data-theme='dark'] .qs-snippet mark, html[data-theme='dark'] .q-row-stem mark {
+  background: rgba(255, 214, 10, 0.28);
+}
+.qs-answer { font-size: 12.5px; color: var(--text-3); margin-top: 3px; }
+.qs-foot {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-top: 1px solid var(--line);
+}
+
+@media (max-width: 800px) {
+  .qs-mask { padding: 6vh 10px 10px; }
+  .qs-panel { max-height: 82vh; }
+  .qs-trigger span, .qs-trigger kbd { display: none; }
+}

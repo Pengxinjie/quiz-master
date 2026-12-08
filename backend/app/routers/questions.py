@@ -1,5 +1,6 @@
-"""题库接口：筛选、详情、收藏、笔记、标签。"""
+"""题库接口：筛选、详情、收藏、笔记、标签、快速检索。"""
 import json
+import re
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, HTTPException, Query
@@ -96,6 +97,113 @@ def list_questions(
     ]
     return {"total": int(total["c"]) if total else 0, "page": page, "page_size": page_size,
             "exam": eid, "items": items}
+
+
+def _snippet(text: str, terms: List[str], width: int = 52) -> str:
+    """取命中词附近的一小段，供前端展示并高亮。"""
+    raw = (text or "").replace("\n", " ")
+    if not raw:
+        return ""
+    lower = raw.lower()
+    pos = -1
+    for term in terms:
+        pos = lower.find(term.lower())
+        if pos >= 0:
+            break
+    if pos < 0:
+        return raw[: width * 2]
+    start = max(0, pos - width // 2)
+    return ("" if start == 0 else "…") + raw[start:start + width * 2] + ("…" if start + width * 2 < len(raw) else "")
+
+
+def _rank(row: Any, terms: List[str]) -> int:
+    """题干命中权重最高，其次答案/知识点/标签，最后解析。"""
+    stem = (row["stem"] or "").lower()
+    answer = f"{row['answer_text']} {row['answer']}".lower()
+    tail = f"{row['explanation']} {row['tags']}".lower()
+    score = 0
+    for term in terms:
+        t = term.lower()
+        if t in stem:
+            score += 6 + (2 if stem.startswith(t) else 0)
+        if t in answer:
+            score += 3
+        if t in tail:
+            score += 1
+    return score
+
+
+@router.get("/search")
+def search_questions(
+    q: str = Query(..., min_length=1, description="关键词，空格分隔多个"),
+    exam: Optional[str] = None,
+    type: Optional[str] = Query(None, description="限定题型，逗号分隔"),
+    limit: int = 20,
+) -> Dict[str, Any]:
+    """快速搜题：多关键词 AND 匹配题干、选项、答案、解析、标签与知识点。"""
+    eid = db.resolve_exam(exam)
+    terms = [t for t in re.split(r"\s+", q.strip()) if t][:6]
+    if not terms:
+        return {"q": q, "terms": [], "total": 0, "items": []}
+
+    where = ["q.exam_id = ?"]
+    params: List[Any] = [eid]
+    if type:
+        picked = [x for x in type.split(",") if x]
+        where.append("q.type IN (%s)" % ",".join("?" * len(picked)))
+        params += picked
+    for term in terms:
+        like = f"%{term}%"
+        where.append(
+            "(q.stem LIKE ? OR q.options LIKE ? OR q.answer_text LIKE ? OR q.answer LIKE ?"
+            " OR q.explanation LIKE ? OR q.tags LIKE ? OR k.name LIKE ?)"
+        )
+        params += [like] * 7
+
+    clause = " AND ".join(where)
+    total_row = db.query_one(
+        f"SELECT COUNT(*) c FROM questions q LEFT JOIN knowledge_points k ON k.id=q.kp_id WHERE {clause}",
+        params)
+    rows = db.query(
+        f"{LATEST} SELECT q.*, k.name AS kp_name, r.is_correct AS last_correct"
+        " FROM questions q LEFT JOIN knowledge_points k ON k.id=q.kp_id"
+        " LEFT JOIN ranked r ON r.question_id=q.id AND r.rn=1"
+        f" WHERE {clause} LIMIT 300",
+        params,
+    )
+    ranked = sorted(rows, key=lambda r: (_rank(r, terms), -(len(r["stem"] or ""))), reverse=True)
+    # 题库里存在重复题干（不同题号），检索时按题干去重，避免同一条出现多次
+    seen, deduped = set(), []
+    for r in scored_guard(ranked, terms):
+        key = re.sub(r"[\s\W_]+", "", (r["stem"] or "").lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(r)
+    if len(rows) < 300:
+        total_row = {"c": len(deduped)}
+    items = []
+    for r in deduped[: max(1, min(limit, 100))]:
+        items.append({
+            "id": r["id"],
+            "type": r["type"],
+            "kp": r["kp_id"],
+            "kp_name": r["kp_name"] or r["kp_id"],
+            "difficulty": r["difficulty"],
+            "snippet": _snippet(r["stem"], terms),
+            "answer_text": r["answer_text"],
+            "tags": json.loads(r["tags"] or "[]"),
+            "last_correct": None if r["last_correct"] is None else bool(r["last_correct"]),
+            "score": _rank(r, terms),
+            "matched": next((t for t in terms if t.lower() in (r["stem"] or "").lower()), ""),
+        })
+    return {"q": q, "terms": terms, "total": int(total_row["c"]) if total_row else 0, "items": items}
+
+
+def scored_guard(rows: List[Any], terms: List[str]) -> List[Any]:
+    """过滤掉完全没命中的行（理论上 SQL 已过滤，留作兜底）。"""
+    hit = [r for r in rows if _rank(r, terms) > 0]
+    return hit or rows
 
 
 @router.get("/tags")

@@ -39,6 +39,7 @@ const PATHS = {
   upload2: '<path d="M12 16.5V4"/><path d="m6.6 9.6 5.4-5.4 5.4 5.4"/><path d="M4 17v2.6A1.4 1.4 0 0 0 5.4 21h13.2a1.4 1.4 0 0 0 1.4-1.4V17"/>',
   info: '<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.6v.1"/>',
   pause: '<path d="M9 4.8v14.4"/><path d="M15 4.8v14.4"/>',
+  search: '<circle cx="11" cy="11" r="6.6"/><path d="m16.2 16.2 4.2 4.2"/>',
 };
 
 const html = computed(() => PATHS[props.name] || '');

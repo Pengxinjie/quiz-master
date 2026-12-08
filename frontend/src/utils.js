@@ -101,3 +101,20 @@ export async function imageToDataURL(file, maxSize = 1280, quality = 0.82) {
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL('image/jpeg', quality);
 }
+
+/** 转义 HTML，避免高亮时注入 */
+export function escapeHtml(text) {
+  return String(text ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+/** 关键词高亮（先转义再包 <mark>），用于搜索结果 */
+export function highlight(text, terms = []) {
+  let out = escapeHtml(text);
+  terms.filter(Boolean).forEach((term) => {
+    const safe = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out = out.replace(new RegExp(`(${safe})`, 'gi'), '<mark>$1</mark>');
+  });
+  return out;
+}

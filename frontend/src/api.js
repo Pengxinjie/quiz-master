@@ -48,6 +48,9 @@ export const api = {
   ),
   questions: (query) => request(`/api/questions?${new URLSearchParams(query)}`),
   question: (id, reveal = 1) => request(`/api/questions/${id}?reveal=${reveal}`),
+  searchQuestions: (q, limit = 20, type = '') => request(
+    `/api/questions/search?q=${encodeURIComponent(q)}&limit=${limit}${type ? `&type=${encodeURIComponent(type)}` : ''}`,
+  ),
   questionsBatch: (ids, reveal = 1) => request(
     `/api/questions/batch?ids=${encodeURIComponent(ids.join(','))}&reveal=${reveal}`,
   ),
