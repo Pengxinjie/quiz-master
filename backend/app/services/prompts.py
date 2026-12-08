@@ -22,6 +22,19 @@ def _answer_text(question: Dict[str, Any]) -> str:
     return question.get("answer_text") or "".join(question.get("answer") or [])
 
 
+def _keys_text(question: Dict[str, Any], keys: List[str]) -> str:
+    """把 A/T 之类的键位翻成人话，避免模型把 T 当成“正确”而误判学员答对。"""
+    if not keys:
+        return "未作答"
+    qtype = question.get("type")
+    if qtype == "judge":
+        return "正确" if "T" in keys else "错误"
+    if qtype in ("single", "multiple"):
+        mapping = {o["key"]: o["text"] for o in question.get("options") or []}
+        return "；".join(f"{k}（{mapping[k]}）" if k in mapping else k for k in keys)
+    return "；".join(str(k) for k in keys)
+
+
 def question_context(question: Dict[str, Any], kp_name: str = "") -> str:
     src = question.get("source") or {}
     lines = [
@@ -31,6 +44,8 @@ def question_context(question: Dict[str, Any], kp_name: str = "") -> str:
     ]
     if question.get("type") != "judge":
         lines.append("选项：\n" + _option_lines(question))
+    else:
+        lines.append("说明：判断题的 T 表示“正确”，F 表示“错误”。")
     lines.append(f"正确答案：{_answer_text(question)}")
     if question.get("explanation"):
         lines.append(f"题库解析（已校对，可作为事实依据）：{question['explanation']}")
@@ -41,16 +56,19 @@ def question_context(question: Dict[str, Any], kp_name: str = "") -> str:
 
 def explain_messages(question: Dict[str, Any], kp_name: str, mode: str, user_answer: List[str]) -> List[Dict[str, str]]:
     ctx = question_context(question, kp_name)
-    picked = "、".join(user_answer) if user_answer else "未作答"
+    picked = _keys_text(question, user_answer)
     if mode == "hint":
         user = (
-            f"{ctx}\n\n学员作答：{picked}\n"
+            f"{ctx}\n\n学员选择：{picked}\n"
             "请只给一条“解题思路提示”，点出题干关键词与判断依据，不要直接说出正确选项。80 字以内。"
         )
     elif mode == "wrong":
         user = (
-            f"{ctx}\n\n学员作答：{picked}（错误）\n"
-            "请按以下结构讲解：①错在哪（针对学员选的选项）②正确答案的依据 ③一句话记忆点。260 字以内。"
+            f"{ctx}\n\n"
+            f"学员选择：{picked}\n"
+            f"正确答案：{_answer_text(question)}\n"
+            "本题系统判定为「学员答错」。请严格按此判定讲解，不要说“你选对了”。\n"
+            "结构：①指出学员选择与正确答案的差异（错在哪）②正确答案的依据 ③一句话记忆点。260 字以内。"
         )
     elif mode == "extend":
         user = f"{ctx}\n\n请围绕该知识点补充 2 个易混淆点或延伸考点，并各用一句话说明区别。200 字以内。"

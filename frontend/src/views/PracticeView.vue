@@ -421,6 +421,13 @@ const wrongReview = computed(() => review.value.filter((q) => {
 }));
 
 const isChoiceType = (q) => ['single', 'multiple', 'judge'].includes(q.type);
+
+// 判断题的 T/F 要翻成中文，避免结果页出现 "T / 错误" 这种看不懂的对照
+function fmtPicked(q, keys = []) {
+  if (!keys || !keys.length) return '未作答';
+  if (q?.type === 'judge') return keys.includes('T') ? '正确' : '错误';
+  return keys.join(' / ');
+}
 const reviewAns = (q) => session.value?.answers?.[q.id];
 const ansLabel = (q) => {
   const a = reviewAns(q);
@@ -1016,7 +1023,7 @@ function isWrongPick(q, key) {
 
           <div class="review-ans">
             <span class="tag tag-red">你的答案</span>
-            {{ (session.answers[q.id]?.user || []).join(' / ') || '未作答' }}
+            {{ fmtPicked(q, session.answers[q.id]?.user) }}
             <span class="tag tag-green" style="margin-left: 8px">正确答案</span>
             {{ q.type === 'judge' ? ((q.answer || [])[0] === 'T' ? '正确' : '错误') : (q.answer_text || (q.answer || []).join(' / ')) }}
           </div>
@@ -1078,7 +1085,7 @@ function isWrongPick(q, key) {
             </div>
             <div class="review-ans">
               <span class="tag" :class="ansClass(q)">你的答案</span>
-              {{ (session.answers[q.id]?.user || []).join(' / ') || '未作答' }}
+              {{ fmtPicked(q, session.answers[q.id]?.user) }}
             </div>
             <div class="explain-text" style="margin-top: 6px">
               {{ q.explanation || '该题题库中没有解析，可让 AI 现场讲一遍，或到题库页补充解析。' }}
