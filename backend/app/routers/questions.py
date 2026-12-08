@@ -18,6 +18,32 @@ WITH ranked AS (
 """
 
 
+def _bank_filter_ids(status: str, exam_id: str) -> List[str]:
+    """按题目自身属性筛选：多选答案是否全选、判断题答案是否为“错”。
+
+    不依赖作答记录，扫全库所有题目。
+    """
+    out: List[str] = []
+    for row in db.query("SELECT id, type, options, answer FROM questions WHERE exam_id=?", (exam_id,)):
+        try:
+            options = json.loads(row["options"] or "[]")
+            answer = json.loads(row["answer"] or "[]")
+        except json.JSONDecodeError:
+            continue
+        if status in ("multi_not_all", "multi_all"):
+            if row["type"] != "multiple" or not options:
+                continue
+            full = len(answer) >= len(options)
+            if status == "multi_all" and full:
+                out.append(row["id"])
+            elif status == "multi_not_all" and not full:
+                out.append(row["id"])
+        elif status == "judge_false":
+            if row["type"] == "judge" and answer and answer[0] == "F":
+                out.append(row["id"])
+    return out
+
+
 @router.get("")
 def list_questions(
     exam: Optional[str] = Query(None, description="考试 id，缺省用当前激活考试"),
@@ -72,12 +98,21 @@ def list_questions(
         want = 1 if status == "correct" else 0
         where.append(f"q.id IN (SELECT question_id FROM ranked WHERE rn=1 AND is_correct={want})")
     elif status == "partial":
-        # 多选题只选了部分正确项（少选）：判分口径与「错题本 → 多选少选」一致
+        # 我做过、且只选了部分正确项的多选题
         picked = [x["id"] for x in analytics.partial_multiple(500, eid)["items"]]
         if not picked:
             return {"total": 0, "page": page, "page_size": page_size, "exam": eid, "items": []}
         where.append("q.id IN (%s)" % ",".join("?" * len(picked)))
         params += picked
+    elif status in ("multi_not_all", "multi_all", "judge_false"):
+        picked = _bank_filter_ids(status, eid)
+        if not picked:
+            return {"total": 0, "page": page, "page_size": page_size, "exam": eid, "items": []}
+        where.append("q.id IN (%s)" % ",".join("?" * len(picked)))
+        params += picked
+    elif status == "judge_wrong":
+        where.append("q.type = 'judge'")
+        where.append("q.id IN (SELECT question_id FROM ranked WHERE rn=1 AND is_correct=0)")
 
     clause = " AND ".join(where)
     total = db.query_one(f"{LATEST} SELECT COUNT(*) c FROM questions q WHERE {clause}", params)

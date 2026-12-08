@@ -20,7 +20,9 @@ const pageSize = 20;
 const loading = ref(true);
 const expanded = ref('');
 const tags = ref([]);
-const partialCount = ref(0);
+const counts = reactive({
+  partial: 0, multi_not_all: 0, multi_all: 0, judge_wrong: 0, judge_false: 0,
+});
 const query = reactive({ search: '', kp: '', type: '', tag: '', status: 'all', origin: '', verify: '' });
 const edits = reactive({});       // { [qid]: { note, tags } }
 const savingId = ref('');
@@ -61,14 +63,29 @@ async function loadTags() {
   }
 }
 
-async function loadPartialCount() {
-  try {
-    const res = await api.partialQuestions(1);
-    partialCount.value = res.total || 0;
-  } catch (e) {
-    partialCount.value = 0;
-  }
+async function loadFacets() {
+  const keys = Object.keys(counts);
+  await Promise.all(keys.map(async (key) => {
+    try {
+      const res = await api.questions({
+        status: key, page: 1, page_size: 1, exam: activeExam.value,
+      });
+      counts[key] = res.total || 0;
+    } catch (e) {
+      counts[key] = 0;
+    }
+  }));
 }
+
+// 每个筛选的判定口径，显示在列表上方
+const STATUS_HINT = {
+  partial: '我做过、且只选了部分正确项的多选题（选错项不算）',
+  multi_not_all: '全部多选题中，正确答案没有覆盖所有选项的题（答案数 < 选项数）',
+  multi_all: '全部多选题中，所有选项都是正确答案的题（答案数 = 选项数）',
+  judge_wrong: '判断题中，最近一次作答错误的题',
+  judge_false: '全部判断题中，正确答案为「错误」的题',
+};
+const statusHint = computed(() => STATUS_HINT[query.status] || '');
 
 const reload = debounce(() => { page.value = 1; load(); }, 260);
 
@@ -149,7 +166,7 @@ function stemHtml(q) {
   return kw ? highlight(q.stem, kw.split(/\s+/)) : escapeHtml(q.stem);
 }
 
-onMounted(() => { load(); loadTags(); loadPartialCount(); });
+onMounted(() => { load(); loadTags(); loadFacets(); });
 
 // 由快速搜题跳转过来时，带上关键词直接筛选
 watch(() => route.query.search, (kw) => {
@@ -200,7 +217,11 @@ watch(activeExam, () => {
         <option value="all">全部状态</option>
         <option value="unanswered">未做过</option>
         <option value="wrong">最近做错</option>
-        <option value="partial">多选少选{{ partialCount ? `（${partialCount}）` : '' }}</option>
+        <option value="partial">我做少选的多选题{{ counts.partial ? `（${counts.partial}）` : '' }}</option>
+        <option value="multi_not_all">多选·答案未全选{{ counts.multi_not_all ? `（${counts.multi_not_all}）` : '' }}</option>
+        <option value="multi_all">多选·答案全选（所有选项都对）{{ counts.multi_all ? `（${counts.multi_all}）` : '' }}</option>
+        <option value="judge_wrong">判断题·最近答错{{ counts.judge_wrong ? `（${counts.judge_wrong}）` : '' }}</option>
+        <option value="judge_false">判断题·答案为“错”{{ counts.judge_false ? `（${counts.judge_false}）` : '' }}</option>
         <option value="correct">最近做对</option>
         <option value="bookmarked">已收藏</option>
         <option value="noted">有笔记</option>
@@ -216,6 +237,16 @@ watch(activeExam, () => {
 
     <div v-if="query.status === 'partial'" class="small muted" style="margin-bottom: 8px">
       当前筛选：多选题中只选了部分正确项（少选）的题，共 {{ total }} 题；选错项的题不在此列。
+    </div>
+    <div v-else-if="query.status === 'judge_wrong'" class="small muted" style="margin-bottom: 8px">
+      当前筛选：判断题中最近一次作答错误的题，共 {{ total }} 题。
+    </div>
+    <div v-else-if="query.status === 'judge_false'" class="small muted" style="margin-bottom: 8px">
+      当前筛选：正确答案为「错误」的判断题，共 {{ total }} 题（只看题目内容，与是否做错无关）。
+    </div>
+
+    <div v-if="statusHint" class="small muted" style="margin-bottom: 8px">
+      当前筛选：{{ statusHint }} · 共 {{ total }} 题
     </div>
 
     <div class="card list-card">
